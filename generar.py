@@ -980,7 +980,7 @@ class PDF:
             return f"{refs[0]} 0 R", total
         return "[" + " ".join(f"{k} 0 R" for k in refs) + "]", total
 
-    def stream(self, num, dic, chunks, compress=True, level=6, parms=""):
+    def stream(self, num, dic, chunks, compress=True, level=6, parms="", compresor=None):
         """Escribe un stream a partir de un iterable de trozos, con /Length indirecto. `parms`, el diccionario
         /DecodeParms del filtro: si /Filter va como array, él también (MuPDF y PDFKit no lo aplican si no)."""
         lref = self.alloc()
@@ -995,7 +995,7 @@ class PDF:
         self.f.write(head.encode("latin-1"))
         start = self.f.tell()
         raw = 0
-        z = zlib.compressobj(level) if compress else None
+        z = compresor or (zlib.compressobj(level) if compress else None)
         for c in chunks:
             if isinstance(c, str):
                 c = c.encode("latin-1")
@@ -1645,8 +1645,17 @@ def gigapixel_params(semilla):
     c1 = tuple(r.randint(60, 180) for _ in range(3))
     c2 = tuple(min(250, v + r.randint(50, 70)) for v in c1)
     fina = (r.randint(5, 75) / 100, r.randint(5, 75) / 100, 0.2, 0.2, c1, c2)
-    return dict(frec=frec, col=tuple(col), calle=r.randint(400, 900), ruido=r.randrange(2**31), fondo=fondo,
-                margen=r.randint(4, 7) / 100, piezas=piezas, fina=fina)
+    prm = dict(frec=frec, col=tuple(col), calle=r.randint(400, 900), ruido=r.randrange(2**31), fondo=fondo,
+               margen=r.randint(4, 7) / 100, piezas=piezas, fina=fina)
+    if gigapixel_mixto(semilla):
+        # Franja lisa: filas enteras de un solo color, como los blancos de un escaneo. Siempre del mismo alto y fuera de
+        # la zona fina.
+        while True:
+            y = r.randint(6, 90) / 100
+            if y + GIGAPIXEL_FRANJA + 0.01 < fina[1] or y > fina[1] + fina[3] + 0.01:
+                break
+        prm["franja"] = (y, tuple(r.randint(40, 215) for _ in range(3)))
+    return prm
 
 
 def gigapixel_chunks(side, rows=128, seed=2, prm=None):
@@ -1677,6 +1686,9 @@ def gigapixel_chunks(side, rows=128, seed=2, prm=None):
         rgb[streets] = 235
         if prm.get("fina"):
             gigapixel_fina(rgb, y0, side, prm["fina"], noise)
+        if prm.get("franja"):
+            a, b = (min(max(int(v * side) - y0, 0), h) for v in (prm["franja"][0], prm["franja"][0] + GIGAPIXEL_FRANJA))
+            rgb[a:b] = prm["franja"][1]
         yield rgb.tobytes()
         if (y0 // rows) % 40 == 0:
             pct = 100 * (y0 + h) / side
@@ -1740,6 +1752,210 @@ def gigapixel_fina(rgb, y0, side, fina, noise):
         rgb[a - y0:b - y0, x0:x1, c] = np.where(par, c2[c], c1[c]).astype(np.uint8) + noise[a - y0:b - y0, x0:x1]
 
 
+class DeflateMixto:
+    """Un flujo zlib escrito como lo escribirían varios compresores distintos: la norma (RFC 1951) deja elegir en cada
+    bloque, y hay de todo. Quien descomprime en varios hilos busca dónde empieza un bloque dentro de su trozo; si solo
+    conoce los que escribe zlib por defecto, o reserva para un trozo un tamaño fijo, aquí tiene que seguir con uno.
+
+    Cada `CICLO` lleva los mismos megas de cada clase; la semilla (`r`) solo cambia el orden. Con `ctypes`, porque el
+    módulo zlib de Python no deja cambiar de nivel y de estrategia a mitad del flujo."""
+    # clase: (nivel, estrategia, megas de cada tramo). Estrategias de zlib: 0 la normal, 1 filtrada, 2 solo Huffman,
+    # 3 repeticiones de un byte, 4 códigos fijos.
+    CLASES = {
+        "rapido": (1, 0, (8, 8, 6, 6, 4, 4, 3, 2, 2, 1, 1, 0.5, 0.5)),
+        "nivel6": (6, 0, (4, 3, 2, 1)),
+        "filtrado": (4, 1, (3, 2, 1)),
+        "repeticiones": (1, 3, (4, 3, 2, 1)),     # sin distancias largas: solo la distancia 1
+        "huffman": (1, 2, (3, 2, 1)),             # sin distancias
+        "fijo": (1, 4, (3, 2, 1.5, 1, 0.5)),      # códigos fijos, sin tablas
+        "sin_comprimir": (0, 0, (3, 2, 1.5, 1, 0.5)),
+        "gigante": (None, None, (3, 2, 1)),       # un solo bloque de megas, sin ningún comienzo dentro
+    }
+
+    def __init__(self, r):
+        import ctypes
+        import ctypes.util
+        c = self.c = ctypes
+
+        class ZStream(c.Structure):
+            _fields_ = [("next_in", c.c_void_p), ("avail_in", c.c_uint), ("total_in", c.c_ulong),
+                        ("next_out", c.c_void_p), ("avail_out", c.c_uint), ("total_out", c.c_ulong),
+                        ("msg", c.c_char_p), ("state", c.c_void_p), ("zalloc", c.c_void_p), ("zfree", c.c_void_p),
+                        ("opaque", c.c_void_p), ("data_type", c.c_int), ("adler", c.c_ulong), ("reserved", c.c_ulong)]
+
+        ruta = ctypes.util.find_library("z")
+        if not ruta:
+            raise RuntimeError("no encuentro zlib (libz), que hace falta para escribir el gigapixel")
+        self.lib = c.CDLL(ruta)
+        self.lib.zlibVersion.restype = c.c_char_p
+        self.z = ZStream()
+        self.sal = c.create_string_buffer(1 << 20)
+        self.r, self.cola, self.queda, self.clase = r, [], 0, None
+        self.adler, self.ultimo, self.cabecera = 1, b"", b"\x78\x01"
+        self.cuenta = dict.fromkeys(self.CLASES, 0)
+        self._ok(self.lib.deflateInit2_(c.byref(self.z), 1, 8, -15, 9, 0, self.lib.zlibVersion(), c.sizeof(self.z)))
+
+    def _ok(self, codigo, valen=(0,)):
+        if codigo not in valen:
+            raise RuntimeError(f"zlib da el error {codigo}")
+        return codigo
+
+    def _vaciar(self, llamar):
+        """Lo que escribe zlib al repetir `llamar` hasta que le sobra sitio en la salida."""
+        res = []
+        while True:
+            self.z.next_out, self.z.avail_out = self.c.addressof(self.sal), len(self.sal)
+            self._ok(llamar(), (0, 1, -5))  # Z_OK, Z_STREAM_END o Z_BUF_ERROR: no había nada más que hacer
+            n = len(self.sal) - self.z.avail_out
+            res.append(self.c.string_at(self.sal, n))
+            if self.z.avail_out:
+                return b"".join(res)
+
+    def _deflate(self, datos, flush):
+        buf = self.c.create_string_buffer(datos, len(datos)) if datos else None
+        self.z.next_in, self.z.avail_in = self.c.addressof(buf) if buf else None, len(datos)
+        return self._vaciar(lambda: self.lib.deflate(self.c.byref(self.z), flush))
+
+    def _siguiente(self):
+        """Pasa al tramo siguiente; devuelve lo que se escribe al cerrar el bloque."""
+        if not self.cola:
+            self.cola = [(k, m) for k, (_, _, megas) in self.CLASES.items() for m in megas]
+            self.r.shuffle(self.cola)
+        self.clase, megas = self.cola.pop()
+        self.queda = int(megas * 2 ** 20)
+        nivel, estrategia, _ = self.CLASES[self.clase]
+        if nivel is None:
+            return b""
+        self.z.next_in, self.z.avail_in = None, 0
+        return self._vaciar(lambda: self.lib.deflateParams(self.c.byref(self.z), nivel, estrategia))
+
+    def compress(self, datos):
+        res, self.cabecera = [self.cabecera], b""
+        self.adler = zlib.adler32(datos, self.adler)
+        i = 0
+        while i < len(datos):
+            if not self.queda:
+                res.append(self._siguiente())
+            t = datos[i:i + self.queda]
+            i += len(t)
+            self.queda -= len(t)
+            self.cuenta[self.clase] += len(t)
+            res.append(self._gigante(t) if self.clase == "gigante" else self._deflate(t, 0))
+        return b"".join(res)
+
+    def _gigante(self, t):
+        """`t` en un solo bloque dinámico, todo literales, metido en el flujo de zlib sin alinear a byte."""
+        c, lib = self.c, self.lib
+        res = [self._deflate(b"", 5)]              # Z_BLOCK: cierra el bloque y no escribe nada más
+        bytes_, bits = c.c_uint(), c.c_int()
+        self._ok(lib.deflatePending(c.byref(self.z), c.byref(bytes_), c.byref(bits)))
+        n = bits.value                             # los bits que zlib guarda del último byte
+        b, total = bloque_literales(t, n)
+        if n:                                      # se completa ese byte
+            self._ok(lib.deflatePrime(c.byref(self.z), 8 - n, b[0] >> n))
+            res.append(self._deflate(b"", 5))
+            b = b[1:]
+            total -= 8
+        res.append(b[:total // 8])
+        if total % 8:
+            self._ok(lib.deflatePrime(c.byref(self.z), total % 8, b[total // 8]))
+        d = t[-32768:]                             # lo que ya ha pasado, para que lo siguiente pueda copiar de ahí
+        self._ok(lib.deflateSetDictionary(c.byref(self.z), d, len(d)))
+        return b"".join(res)
+
+    def flush(self):
+        res = self._deflate(b"", 4)
+        self.lib.deflateEnd(self.c.byref(self.z))
+        return res + struct.pack(">I", self.adler)
+
+
+def largos_huffman(cuentas, tope):
+    """Los largos (de `tope` bits como mucho) de un código de Huffman completo para esas cuentas."""
+    import heapq
+    cuentas = [int(v) for v in cuentas]
+    while True:
+        monton = [(v, i, (i,)) for i, v in enumerate(cuentas) if v]
+        heapq.heapify(monton)
+        largos = [0] * len(cuentas)
+        while len(monton) > 1:
+            (a, i, x), (b, _, y) = heapq.heappop(monton), heapq.heappop(monton)
+            for k in x + y:
+                largos[k] += 1
+            heapq.heappush(monton, (a + b, i, x + y))
+        if max(largos) <= tope:
+            return largos
+        cuentas = [(v + 1) // 2 if v else 0 for v in cuentas]
+
+
+def codigos_huffman(largos):
+    """Los códigos canónicos (RFC 1951 §3.2.2), ya con los bits del revés, como van en el flujo."""
+    codigo, res = 0, [0] * len(largos)
+    for n in range(1, max(largos) + 1):
+        for k, v in enumerate(largos):
+            if v == n:
+                res[k] = int(format(codigo, f"0{n}b")[::-1], 2)
+                codigo += 1
+        codigo <<= 1
+    return res
+
+
+def bloque_literales(datos, desde):
+    """Un bloque Deflate dinámico (no el último) con `datos` en literales, empezando en el bit `desde` de un byte.
+    Devuelve los bytes y cuántos bits llevan, contando los `desde` primeros, a cero."""
+    s = np.frombuffer(datos, np.uint8)
+    cuentas = np.bincount(s, minlength=257)
+    cuentas[256] = 1
+    lit = largos_huffman(cuentas, 15)
+    if sum(1 for v in lit if v) < 2 or max(lit) < 1:  # con un solo valor, zlib también añade otro
+        lit[0 if not lit[0] else 1] = 1
+    seq = lit + [1, 1]                                # y dos distancias que no se usan, como hace zlib
+    lc = largos_huffman(np.bincount(seq, minlength=19), 7)
+    cc = codigos_huffman(lc)
+    orden = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]
+    ultimo = max(k for k in range(19) if lc[orden[k]])
+    ultimo = max(ultimo, 3)
+    valor, n = 0, desde
+    for v, b in [(0, 1), (2, 2), (0, 5), (1, 5), (ultimo + 1 - 4, 4)] + [(lc[k], 3) for k in orden[:ultimo + 1]] \
+            + [(cc[v], lc[v]) for v in seq]:
+        valor |= v << n
+        n += b
+    cl, ll = np.array(codigos_huffman(lit), np.int64), np.array(lit, np.int64)
+    sim = np.append(s.astype(np.int64), 256)
+    largo = ll[sim]
+    pos = n + np.concatenate([[0], np.cumsum(largo)[:-1]])
+    total = int(pos[-1] + largo[-1])
+    v = cl[sim] << (pos & 7)
+    k = pos >> 3
+    sal = np.zeros(total // 8 + 4, np.int64)
+    for j in range(3):                                # los bits no se pisan: sumar es lo mismo que juntar
+        sal += np.bincount(k + j, weights=(v >> 8 * j) & 255, minlength=len(sal)).astype(np.int64)
+    cab = np.frombuffer(valor.to_bytes(n // 8 + 1, "little"), np.uint8)
+    sal[:len(cab)] += cab
+    return sal[:total // 8 + 1].astype(np.uint8).tobytes(), total
+
+
+GIGAPIXEL_MIXTO_REG = os.path.join(RAIZ, "out", "gigapixel_mixto.json")
+GIGAPIXEL_FRANJA = 0.04  # alto de la franja lisa, en fracción de la imagen
+
+
+def gigapixel_mixto(semilla):
+    """Si el gigapixel de esa semilla lleva el Flate de varias clases y la franja lisa (desde el 26-12-2026)."""
+    if semilla is None or not os.path.exists(GIGAPIXEL_MIXTO_REG):
+        return False
+    return semilla in json.load(open(GIGAPIXEL_MIXTO_REG))
+
+
+def registrar_gigapixel_mixto(semilla):
+    """Lo apunta. Ojo: regenerar el gigapixel de una semilla de antes también la apunta."""
+    registro = json.load(open(GIGAPIXEL_MIXTO_REG)) if os.path.exists(GIGAPIXEL_MIXTO_REG) else []
+    if semilla not in registro:
+        os.makedirs(os.path.dirname(GIGAPIXEL_MIXTO_REG), exist_ok=True)
+        tmp = GIGAPIXEL_MIXTO_REG + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(sorted(registro + [semilla]), f)
+        os.replace(tmp, GIGAPIXEL_MIXTO_REG)
+
+
 GIGAPIXEL_FONDO = "0.10 0.12 0.16"
 GIGAPIXEL_MARGEN = 0.05  # fracción de la página a cada lado de la imagen
 # Piezas lisas encima de la imagen, en fracciones de la página: (x, y, ancho, alto, color)
@@ -1761,6 +1977,8 @@ def gen_gigapixel(out, lado=46341, pluma=None):
     p = PDF(out, pluma=pluma)
     catalog, pages, page = p.ids(3)
     img = p.alloc()
+    if pluma:
+        registrar_gigapixel_mixto(pluma.semilla)
     prm = gigapixel_params(pluma.semilla if pluma else None)
     trozos = gigapixel_chunks(lado, prm=prm if pluma else None)
     dic = (f"/Type /XObject /Subtype /Image /Width {lado} /Height {lado} "
@@ -1770,7 +1988,7 @@ def gen_gigapixel(out, lado=46341, pluma=None):
     if pluma:  # con predictor PNG
         trozos = gigapixel_predictor(trozos, lado, pluma.r)
         parms = f"<< /Predictor 15 /Colors 3 /BitsPerComponent 8 /Columns {lado} >>"
-    raw, comp = p.stream(img, dic, trozos, level=1, parms=parms)
+    raw, comp = p.stream(img, dic, trozos, level=1, parms=parms, compresor=DeflateMixto(pluma.r) if pluma else None)
     pt = lado * 72 / 300  # 300 ppp
     dibujo = f"q {pt:.2f} 0 0 {pt:.2f} 0 0 cm /Im Do Q"
     if pluma:
