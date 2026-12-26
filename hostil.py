@@ -1926,6 +1926,144 @@ def recortes_disjuntos():
                                    + b"1 0 0 rg 0 0 500 500 re f Q 0 1 0 rg 420 420 60 60 re f"), 1)
 
 
+def tt_compuesto_bucle(n=1000):
+    """Una fuente TrueType con cien letras de mil piezas, y en cada pieza un programa que salta siempre hacia atrás. Se llama
+    DFKaiShu, una de las que hay que montar con sus programas para que salgan bien: el tope por programa se multiplica por las
+    piezas (PelicanoPDF 0.2.0)."""
+    t = _tablas_noto(b"GSUB", b"GPOS", b"GDEF", b"gasp", b"name")
+    cuantos = struct.unpack(">H", t[b"maxp"][4:6])[0]
+    if struct.unpack(">h", t[b"head"][50:52])[0]:
+        loca = struct.unpack(">%dI" % (cuantos + 1), t[b"loca"])
+    else:
+        loca = [2 * v for v in struct.unpack(">%dH" % (cuantos + 1), t[b"loca"])]
+    glifos = [t[b"glyf"][a:b] for a, b in zip(loca, loca[1:])]
+    prog = bytes.fromhex("B8FFFD1C")
+    glifos[-1] = (struct.pack(">hhhhhHH", 1, 0, 0, 500, 500, 3, len(prog)) + prog + b"\x01" * 4
+                  + struct.pack(">8h", 0, 500, 0, -500, 0, 0, 500, 0))
+    piezas = b"".join(struct.pack(">HHhh", 0x23 if i < n - 1 else 0x03, cuantos - 1, 0, 0) for i in range(n))
+    for k in range(30, 130):
+        glifos[k] = struct.pack(">hhhhh", -1, 0, 0, 500, 500) + piezas
+    glyf, pos = b"", []
+    for x in glifos:
+        pos.append(len(glyf))
+        glyf += x + b"\0" * (-len(x) % 4)
+    t[b"glyf"], t[b"loca"] = glyf, struct.pack(">%dI" % (cuantos + 1), *pos, len(glyf))
+    t[b"head"] = t[b"head"][:50] + b"\0\1" + t[b"head"][52:]
+    t[b"maxp"] = t[b"maxp"][:26] + struct.pack(">HH", 64, n) + t[b"maxp"][30:]
+    letras = bytes(range(65, 91)) + bytes(range(97, 123))
+    return _con_ttf(t, b"DFKaiShu-SB-Estd-BF", b"BT /F 20 Tf 50 250 Td (" + letras + b") Tj ET")
+
+
+def _tablas_noto(*fuera):
+    """Las tablas de la Noto Sans de fuentes/, menos las de `fuera`."""
+    ttf = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fuentes", "NotoSans-Regular.ttf"), "rb").read()
+    t = {}
+    for k in range(struct.unpack(">H", ttf[4:6])[0]):
+        nombre, _, pos, largo = struct.unpack(">4sIII", ttf[12 + 16 * k:28 + 16 * k])
+        if nombre not in fuera:
+            t[nombre] = ttf[pos:pos + largo]
+    return t
+
+
+def _con_ttf(t, nombre, contenido):
+    """Una página con una fuente TrueType hecha con esas tablas."""
+    cab, datos = struct.pack(">IHHHH", 0x10000, len(t), 128, 3, 16 * len(t) - 128), b""
+    for k in sorted(t):
+        cab += struct.pack(">4sIII", k, 0, 12 + 16 * len(t) + len(datos), len(t[k]))
+        datos += t[k] + b"\0" * (-len(t[k]) % 4)
+    o = pagina_simple(b"0 0 1 rg 20 20 60 60 re f " + contenido, recursos=b"/Font << /F 5 0 R >>")
+    o[5] = (b"<< /Type /Font /Subtype /TrueType /BaseFont /" + nombre + b" /FirstChar 32 /LastChar 126 /Widths ["
+            + b"600 " * 95 + b"] /Encoding /WinAnsiEncoding /FontDescriptor 6 0 R >>")
+    o[6] = (b"<< /Type /FontDescriptor /FontName /" + nombre + b" /Flags 32 /FontBBox [0 -200 1000 900] /ItalicAngle 0 "
+            b"/Ascent 900 /Descent -200 /CapHeight 700 /StemV 80 /FontFile2 7 0 R >>")
+    o[7] = flujo_flate(zlib.compress(cab + datos, 9), b"/Length1 %d " % len(cab + datos))
+    return ensamblar(o, 1)
+
+
+def forms_cruzados(n=12000):
+    """PDF válido: doce mil Forms cuyos recursos nombran a otros doce mil, y solo se dibuja uno. Quien los recorre todos antes de
+    pintar, para saber qué usan, hace 144 millones de visitas (Solstice 0.4.0)."""
+    o = pagina_simple(b"0 0 1 rg 20 20 60 60 re f /G Do", recursos=b"/XObject << /G 5 0 R >>")
+    o[5] = flujo(b"1 0 0 rg 100 100 300 300 re f", b"/Type /XObject /Subtype /Form /BBox [0 0 500 500] "
+                 b"/Group << /S /Transparency /I true >> /Resources 6 0 R ")
+    for k in (0, 1):
+        o[6 + k] = b"<< /XObject << " + b" ".join(b"/X%d %d 0 R" % (i, 8 + k * n + i) for i in range(n)) + b" >> >>"
+    for i in range(n):
+        o[8 + i] = flujo(b"n", b"/Type /XObject /Subtype /Form /BBox [0 0 9 9] /Resources 7 0 R ")
+        o[8 + n + i] = flujo(b"n", b"/Type /XObject /Subtype /Form /BBox [0 0 9 9] /Resources << >> ")
+    return ensamblar(o, 1)
+
+
+def _con_jpeg(jpg, w, h, espacio=b"/DeviceRGB"):
+    o = pagina_simple(b"0 0 1 rg 20 20 60 60 re f q 400 0 0 400 50 50 cm /I Do Q", recursos=b"/XObject << /I 5 0 R >>")
+    o[5] = flujo(jpg, b"/Type /XObject /Subtype /Image /Width %d /Height %d /BitsPerComponent 8 /ColorSpace %s "
+                 b"/Filter /DCTDecode " % (w, h, espacio))
+    return ensamblar(o, 1)
+
+
+def _seg_jpeg(marca, datos):
+    return b"\xff" + bytes([marca]) + struct.pack(">H", 2 + len(datos)) + datos
+
+
+def _marco_jpeg(marca, w, h, factores):
+    return _seg_jpeg(marca, struct.pack(">BHHB", 8, h, w, len(factores)) + b"".join(bytes([k + 1, f, 0]) for k, f in enumerate(factores)))
+
+
+_JPEG_TABLAS = (b"\xff\xd8" + _seg_jpeg(0xDB, b"\0" + bytes([16] * 64))
+                + _seg_jpeg(0xC4, b"\0" + bytes([0, 2] + [0] * 14) + b"\0\1") + _seg_jpeg(0xC4, b"\x10" + bytes([0, 2] + [0] * 14) + b"\0\1"))
+
+
+def jpeg_dos_marcos():
+    """Un JPEG progresivo con dos cabeceras de marco: la primera, de 16 x 16, y tras un barrido otra de 4.096 x 4.096. Quien reserva con
+    la primera y descodifica con la segunda se sale (Thorpedf 1.1.0)."""
+    barrido = _seg_jpeg(0xDA, b"\1\1\0" + b"\0\0\0") + b"\x55" * 64
+    return _con_jpeg(_JPEG_TABLAS + _marco_jpeg(0xC2, 16, 16, [0x11]) + barrido + _marco_jpeg(0xC2, 4096, 4096, [0x11]) + barrido
+                     + b"\x55" * 4096 + b"\xff\xd9", 16, 16, b"/DeviceGray")
+
+
+def jpeg_muestreo():
+    """Un JPEG con el primer componente a 4 x 4 y los otros dos a 3 x 1 y 1 x 3: son factores legales que casi nadie escribe, y quien
+    reserva para 2 x 2 se sale (Thorpedf 1.1.0)."""
+    barrido = _seg_jpeg(0xDA, b"\3\1\0\2\0\3\0" + b"\0\x3f\0") + b"\x55" * 4096
+    return _con_jpeg(_JPEG_TABLAS + _marco_jpeg(0xC0, 100, 100, [0x44, 0x31, 0x13]) + barrido + b"\xff\xd9", 100, 100)
+
+
+def a85_zetas(millones=300):
+    """Un contenido Flate cuyo resultado es ASCII85 con 300 millones de `z`, y cada una son cuatro bytes a cero: 300 kilobytes que
+    se hacen 1,2 gigas en dos pasos (Thorpedf 1.1.0)."""
+    z = zlib.compressobj(9)
+    b = b"".join(z.compress(b"z" * 1000000) for _ in range(millones)) + z.compress(b"~>") + z.flush()
+    o = pagina_simple(b"0 0 1 rg 20 20 60 60 re f")
+    o[4] = flujo(b, b"/Filter [/FlateDecode /ASCII85Decode] ")
+    return ensamblar(o, 1)
+
+
+def predictor_desborda():
+    """Un predictor PNG con 2^29 colores de ocho bits y ocho columnas: el ancho de la fila en bits, 2^35, da cero en 32 bits
+    (Thorpedf 1.1.0)."""
+    o = pagina_simple(b"0 0 1 rg 20 20 60 60 re f q 400 0 0 400 50 50 cm /I Do Q", recursos=b"/XObject << /I 5 0 R >>")
+    o[5] = flujo_flate(zlib.compress(bytes(range(256)) * 16), b"/Type /XObject /Subtype /Image /Width 8 /Height 8 /BitsPerComponent 8 "
+                       b"/ColorSpace /DeviceRGB /DecodeParms << /Predictor 15 /Colors 536870912 /BitsPerComponent 8 /Columns 8 >> ")
+    return ensamblar(o, 1)
+
+
+def objeto_da_la_vuelta():
+    """El /Contents de la página es el objeto 4.294.967.300, que en 32 bits es el 4; y el 4 es una lista que se apunta a sí misma con
+    otro número igual de grande (Thorpedf 1.1.0)."""
+    o = pagina_simple(b"")
+    o[3] = b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 500 500] /Resources << >> /Contents 4294967300 0 R >>"
+    o[4] = b"[4294967300 0 R 5 0 R 8589934596 0 R]"
+    o[5] = flujo(b"0 0 1 rg 20 20 60 60 re f")
+    return ensamblar(o, 1)
+
+
+def jbig2_mmr_quieto():
+    """Una región JBIG2 en MMR, de 4.096 filas, con todos los datos a cero: no hay ningún código que empiece así, y quien no cuenta
+    con ello ni avanza ni sale (Thorpedf 1.1.0)."""
+    pagina = _segmento(0, 48, struct.pack(">IIIIBH", 4096, 4096, 0, 0, 0, 0))
+    return _con_jbig2(pagina + _segmento(1, 38, struct.pack(">IIIIB", 4096, 4096, 0, 0, 0) + b"\1" + b"\0" * 64), 4096, 4096)
+
+
 CASOS = {
     "arbol_ciclo":        ("estructura",   "El árbol de páginas se contiene a sí mismo (ciclo en /Kids).", arbol_ciclo),
     "arbol_hondo":        ("estructura",   "Árbol de páginas degenerado de 50.000 niveles (desborde de pila).", arbol_hondo),
@@ -2069,6 +2207,14 @@ CASOS = {
     "un_bloque": ("descompresion", "Un solo bloque Deflate de 24 MB que se infla a 25 GB (goPDF, Teseo).", un_bloque),
     "tinta_dominio": ("imagen", "Imagen de dos tintas con una función de tres entradas (goPDF).", tinta_dominio),
     "recortes_disjuntos": ("interprete", "PDF válido: dos recortes redondos que no se tocan (Solstice).", recortes_disjuntos),
+    "tt_compuesto_bucle": ("fuente", "Fuente TrueType con letras de mil piezas y un programa que no acaba en cada una (PelicanoPDF).", tt_compuesto_bucle),
+    "forms_cruzados": ("interprete", "PDF válido: doce mil Forms que nombran a otros doce mil, y solo se dibuja uno (tiempo cuadrático; Solstice).", forms_cruzados),
+    "jpeg_dos_marcos": ("imagen", "JPEG progresivo con dos cabeceras de marco de tamaños distintos (Thorpedf).", jpeg_dos_marcos),
+    "jpeg_muestreo": ("imagen", "JPEG con factores de muestreo de 4 × 4, 3 × 1 y 1 × 3 (Thorpedf).", jpeg_muestreo),
+    "a85_zetas": ("descompresion", "Contenido Flate y ASCII85 con 300 millones de `z`: 1,2 gigas de ceros (Thorpedf).", a85_zetas),
+    "predictor_desborda": ("descompresion", "Predictor PNG con 2^29 colores: la fila mide cero en 32 bits (Thorpedf).", predictor_desborda),
+    "objeto_da_la_vuelta": ("estructura", "Contenido en el objeto 4.294.967.300, que en 32 bits es el 4 (Thorpedf).", objeto_da_la_vuelta),
+    "jbig2_mmr_quieto": ("imagen", "JBIG2 en MMR con todos los datos a cero (bucle que no avanza; Thorpedf).", jbig2_mmr_quieto),
 }
 
 

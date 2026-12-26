@@ -911,6 +911,14 @@
       un_bloque: "Ein einziger Deflate-Block von 24 MB, der auf 25 GB anschwillt (goPDF, Teseo).",
       tinta_dominio: "Bild mit zwei Farben und einer Funktion mit drei Eingängen (goPDF).",
       recortes_disjuntos: "Gültiges PDF: zwei runde Clips, die sich nicht berühren (Solstice).",
+      tt_compuesto_bucle: "TrueType-Schrift mit Buchstaben aus tausend Teilen und in jedem ein Programm, das nie endet (PelicanoPDF).",
+      forms_cruzados: "Gültiges PDF: zwölftausend Forms, die weitere zwölftausend nennen, und nur eine wird gezeichnet (quadratische Zeit; Solstice).",
+      jpeg_dos_marcos: "Progressives JPEG mit zwei verschieden großen Frame-Headern (Thorpedf).",
+      jpeg_muestreo: "JPEG mit Abtastfaktoren von 4 × 4, 3 × 1 und 1 × 3 (Thorpedf).",
+      a85_zetas: "Flate- und ASCII85-Inhalt mit 300 Millionen `z`: 1,2 GB Nullen (Thorpedf).",
+      predictor_desborda: "PNG-Prädiktor mit 2^29 Farben: die Zeile misst in 32 Bit null (Thorpedf).",
+      objeto_da_la_vuelta: "Inhalt im Objekt 4.294.967.300, das in 32 Bit die 4 ist (Thorpedf).",
+      jbig2_mmr_quieto: "JBIG2 in MMR mit lauter Nullen als Daten (Schleife, die nicht vorankommt; Thorpedf).",
     },
 
     notasEst: {

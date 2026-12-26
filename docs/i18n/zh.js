@@ -921,6 +921,14 @@
       un_bloque: "单独一个 24 MB 的 Deflate 块，膨胀到 25 GB（goPDF、Teseo）。",
       tinta_dominio: "双色墨水图像，配的函数却要三个输入（goPDF）。",
       recortes_disjuntos: "合法 PDF：两个互不相交的圆形裁剪（Solstice）。",
+      tt_compuesto_bucle: "TrueType 字体：字母由上千个部件组成，每个部件都运行一个永不结束的程序（PelicanoPDF）。",
+      forms_cruzados: "合法 PDF：一万二千个 Form 引用另外一万二千个，却只绘制其中一个（平方级耗时；Solstice）。",
+      jpeg_dos_marcos: "渐进式 JPEG，带有两个尺寸不同的帧头（Thorpedf）。",
+      jpeg_muestreo: "采样因子为 4 × 4、3 × 1 和 1 × 3 的 JPEG（Thorpedf）。",
+      a85_zetas: "Flate 加 ASCII85 的内容，含 3 亿个 `z`：1.2 GB 的零（Thorpedf）。",
+      predictor_desborda: "带 2^29 种颜色分量的 PNG 预测器：行宽在 32 位下变成零（Thorpedf）。",
+      objeto_da_la_vuelta: "内容位于对象 4,294,967,300，在 32 位下就是对象 4（Thorpedf）。",
+      jbig2_mmr_quieto: "MMR 编码的 JBIG2，数据全为零（永不前进的循环；Thorpedf）。",
     },
 
     notasEst: {

@@ -912,6 +912,14 @@
       un_bloque: "Un solo blocco Deflate da 24 MB che si gonfia fino a 25 GB (goPDF, Teseo).",
       tinta_dominio: "Immagine a due inchiostri con una funzione a tre ingressi (goPDF).",
       recortes_disjuntos: "PDF valido: due ritagli rotondi che non si toccano (Solstice).",
+      tt_compuesto_bucle: "Font TrueType con lettere da mille pezzi e in ognuno un programma che non finisce mai (PelicanoPDF).",
+      forms_cruzados: "PDF valido: dodicimila Form che ne nominano altri dodicimila, e se ne disegna uno solo (tempo quadratico; Solstice).",
+      jpeg_dos_marcos: "JPEG progressivo con due intestazioni di frame di dimensioni diverse (Thorpedf).",
+      jpeg_muestreo: "JPEG con fattori di campionamento di 4 × 4, 3 × 1 e 1 × 3 (Thorpedf).",
+      a85_zetas: "Contenuto Flate e ASCII85 con 300 milioni di `z`: 1,2 GB di zeri (Thorpedf).",
+      predictor_desborda: "Predittore PNG con 2^29 colori: la riga misura zero in 32 bit (Thorpedf).",
+      objeto_da_la_vuelta: "Contenuto nell'oggetto 4.294.967.300, che in 32 bit è il 4 (Thorpedf).",
+      jbig2_mmr_quieto: "JBIG2 in MMR con tutti i dati a zero (ciclo che non avanza; Thorpedf).",
     },
 
     notasEst: {
