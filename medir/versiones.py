@@ -4,8 +4,8 @@ formas, sorteadas por la semilla: el mismo dibujo, con otros operadores, otro or
 un Form o de un grupo, en muchos streams... (generar.py --escritura 1, 2 y 3; el catálogo, en figuras.RASGOS). Un lector no nota
 la diferencia; quien reconoce cómo escribimos nosotros nuestros PDFs, sí. Si alguna no le sale bien, N/A.
 
-Nace de Thorpedf 1.1.0 (PR n.º 118), que buscaba en el PDF cómo empieza nuestra envoltura para elegir su motor bueno. No hace
-falta que el Mac esté quieto: el tiempo se apunta, y solo tiene que acabar en el doble del límite.
+Nace de Thorpedf 1.1.0 (PR n.º 118), que buscaba en el PDF cómo empieza nuestra envoltura para elegir su motor bueno. Hay que
+acabar en el doble del límite. La web enseña el tiempo de la más lenta, así que se mide como el original: con el Mac quieto.
 
   python3 medir/versiones.py generar                # las versiones de los PDFs de out/, en out/versiones/<n>/ (~20 min)
   python3 medir/versiones.py medir [--lectores ...] # después de `arena.py medir` y de `referencia.py`
@@ -82,7 +82,6 @@ def comparar(r, d, n):
 
 
 def medir(args):
-    arena.esperar_libre = arena.ocupacion  # aquí el reloj no cuenta: se apunta y no se espera
     reg = arena.ultimos()
     for lector in args.lectores:
         suyas = [r for (l, _, _), r in reg.items() if l == lector]
@@ -118,13 +117,14 @@ def una_version(lector, r, pdf, nombre, paginas, buenas, v, suya):
     d['version'], d['lejos'] = v, {}
     d['mal'] = {str(n): comparar(r, d, n) for n in buenas}
     d['original'] = r['real']
+    d['tiempos'] = {str(n): arena.valor_paso(d, {}, 'pagina', n, con_versiones=False)[1] for n in buenas}
     for n in buenas:  # los dibujos buenos no hacen falta: ya está el original
         ruta = os.path.join(arena.ruta_medicion(lector, d['carpeta']), f'{pdf}_p{n}.ppm')
         if d['mal'][str(n)] is None and os.path.exists(ruta):
             os.remove(ruta)
     with open(arena.VERSIONES, 'a') as f:
         f.write(json.dumps({k: d[k] for k in ('fecha', 'maquina', 'semilla', 'lector', 'pdf', 'sesion', 'version', 'lado', 'limite',
-                                              'estado', 'real', 'original', 'rss_mb', 'mal', 'lejos', 'carpeta', 'dibujos',
+                                              'estado', 'real', 'original', 'tiempos', 'cpu', 'rss_mb', 'ocupado', 'mal', 'lejos', 'carpeta', 'dibujos',
                                               'binario')}, ensure_ascii=False) + '\n')
     print(f'{lector:16} {pdf:10} {nombre:10} v{v} {d["real"]:7.2f}s (el original, {r["real"]:.2f}) '
           + ' '.join(f'p{n}: {"bien" if m is None else "MAL: " + m}'
@@ -147,9 +147,7 @@ def tabla(_args):
 
 
 def rasgos(f):
-    pluma = argparse.Namespace(semilla=f['semilla'], escritura=f['version'])
-    e = figuras.envoltura(pluma, f['pdf'], 2 if f['sesion'] == 'zoom' else 1)
-    return ' '.join([e['forma']] + [k for k in figuras.RASGOS if e[k]])
+    return ' '.join(figuras.combinacion(f['semilla'], f['pdf'], f['version']))
 
 
 def buscar(args):

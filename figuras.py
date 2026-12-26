@@ -11,6 +11,7 @@ encima y debajo de él, con las que no puede quien solo sabe dibujar nuestros mo
 Lo usan igual generar.py (que las escribe), medir/referencia.py (que las pinta sobre la respuesta) y medir/arena.py (que
 mira si salen: `peores`).
 """
+import argparse
 import functools
 import json
 import math
@@ -305,6 +306,12 @@ def envoltura(pluma, monstruo, pagina=1):
     una, otra = ({k: r.random() < 0.5 for k in RASGOS} for _ in range(2))
     formas = r.sample(FORMAS, 3)
     return {**({k: not x for k, x in una.items()} if v == 2 else una if v == 1 else otra), "forma": formas[v - 1]}
+
+
+def combinacion(semilla, monstruo, version):
+    """Cómo va escrita una versión, en palabras: la forma y los rasgos puestos. En babel, los de su primera página."""
+    e = envoltura(argparse.Namespace(semilla=semilla, escritura=version), monstruo)
+    return [e["forma"], *(k for k in RASGOS if e[k])]
 
 
 def neutros(e, caja):

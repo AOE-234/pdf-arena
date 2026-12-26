@@ -3832,6 +3832,9 @@ def main():
     for m in todo:
         path = os.path.join(a.out, f"singularidad_{m}{a.sufijo}.pdf")
         print(f"Generando {path} ...", flush=True)
+        if a.escritura and m != "pergamino":
+            import figuras
+            print(f"  versión {a.escritura}: {', '.join(figuras.combinacion(semilla, m, a.escritura))}", flush=True)
         t = time.time()
         pluma = Pluma(semilla, m, a.escritura)
         if m == "fractal":

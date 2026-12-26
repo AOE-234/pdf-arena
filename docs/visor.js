@@ -214,6 +214,16 @@ function paso(r, cual) {
   };
 }
 
+// De qué versión del monstruo es el tiempo (la más lenta) o el N/A, y cómo generarla en casa. '' si no se midieron versiones.
+function versionTxt(r) {
+  const v = r && r.version;
+  if (!v) return '';
+  const que = v.rasgos.join(', ');
+  return r.clase === 'na' ? t('versionMal', v.n, que) : v.n ? t('versionLenta', v.n, que, fmtS(v.original)) : t('versionOriginal');
+}
+const versionOrden = (r, pdf) => `python3 generar.py ${pdf} --semilla ${r.version.semilla} --escritura ${r.version.n}`;
+const versionHtml = (r, pdf) => (r && r.version ? `<span class="motivo version">${esc(versionTxt(r))}${r.version.n ? ` <code>${versionOrden(r, pdf).split(/ (?=--)/).map(x => `<span>${esc(x)}</span>`).join(' ')}</code>` : ''}</span>` : '');
+
 function acumulado(r, cual) {
   if (!r) return { css: 'lim', html: '—', clave: null };
   const v = cual === 'cpu' ? r.cpu : r.rss_mb;
@@ -555,7 +565,8 @@ function seccionRendimiento() {
           // El motivo, a un clic: la página del monstruo lo enseña entero.
           return `<td class="na" title="${esc(c.motivo)}"><a class="etiqueta-na" href="${anclaSes(SESIONES[i])}">N/A<span class="sr"> · ${esc(c.motivo || '')}</span></a>${tt}</td>`;
         }
-        return `<td class="${c.css}${best}">${c.html}</td>`;
+        const ver = metrica === 'abrir' ? '' : versionTxt(res(f.l.id, SESIONES[i].pdf, SESIONES[i].id));
+        return `<td class="${c.css}${best}"${ver ? ` title="${esc(ver)}"` : ''}>${c.html}</td>`;
       }).join('')}
     </tr>`).join('');
 
@@ -637,8 +648,8 @@ function seccionPrueba(p) {
       </tr>`;
       }
       const celdaPag = f.pag.ok
-        ? `<td class="${f.pag.s === mPag ? 'mejor' : ''}">${f.pag.html}${barraLog(Math.max(f.pag.s, 0.001), 0.001, lim)}</td>`
-        : `<td class="${f.pag.css}">${f.pag.html}${f.pag.motivo ? `<span class="motivo">${esc(f.pag.motivo)}</span>` : ''}</td>`;
+        ? `<td class="${f.pag.s === mPag ? 'mejor' : ''}">${f.pag.html}${barraLog(Math.max(f.pag.s, 0.001), 0.001, lim)}${versionHtml(r, p.id)}</td>`
+        : `<td class="${f.pag.css}">${f.pag.html}${f.pag.motivo ? `<span class="motivo">${esc(f.pag.motivo)}</span>` : ''}${versionHtml(r, p.id)}</td>`;
       const celdaAbr = f.abr.ok
         ? `<td class="${f.abr.s === mAbr ? 'mejor' : ''}">${f.abr.html}</td>`
         : `<td class="${f.abr.css}"${f.abr.motivo ? ` title="${esc(f.abr.motivo)}"` : ''}>${f.abr.html}</td>`;
@@ -2007,7 +2018,8 @@ function ficha(id) {
     const st = !r ? ['no', t('sinMedir')] : r.clase === 'ok' ? ['ok', t('bienEn', fmtS(r.pagina))] : r.clase === 'limite' ? ['lim', t('seLeAcaba')] : ['na', 'N/A'];
     const extra = r && r.clase === 'ok' && r.dif != null ? `<small>${t('aDeRespuesta', fmtDif(r.dif))}</small>`
       : r && r.clase === 'na' && r.motivo ? `<small>${esc(motivoTr(r.motivo))}</small>` : '';
-    return `<a href="${anclaSes(s)}"><b>${esc(etiquetaSes(s))}</b><span class="st ${st[0]}">${esc(st[1])}</span>${extra}</a>`;
+    const ver = versionTxt(r);
+    return `<a href="${anclaSes(s)}"${ver ? ` title="${esc(r.version.n ? `${ver} · ${versionOrden(r, s.pdf)}` : ver)}"` : ''}><b>${esc(etiquetaSes(s))}</b><span class="st ${st[0]}">${esc(st[1])}</span>${extra}${ver && r.version.n ? `<small>${esc(ver)}</small>` : ''}</a>`;
   }).join('');
   // Las latencias de interactividad solo cuentan si el dibujo sale bien: las demás, tachadas, como en su tabla.
   const it = l.it ? I.subpruebas.map(s => {

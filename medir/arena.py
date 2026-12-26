@@ -1125,7 +1125,7 @@ TEXTO_LECTORES = """\
 
 **La semilla.** Cada ronda tiene una semilla que no se publica hasta después. Cambia el dibujo de cada monstruo (y su respuesta), los colores y los parámetros de las pruebas de conformidad, los tamaños de los casos de estabilidad y el lado al que se dibuja todo: 992 o 1008 px, nunca 1000, tan cerca que el coste no cambia. Nada se puede precalcular ni reconocer por su huella.
 
-**Las mil caras de cada monstruo.** Cada monstruo que un lector dibuja bien se le vuelve a dar tres veces, escrito de otras formas que sortea la semilla: el mismo dibujo, con otros operadores, otro orden, otros nombres, otra envoltura, repartido en más trozos o metido en un formulario o en un grupo. A un lector de verdad le da igual. Quien reconoce cómo escribimos nosotros los PDFs, en vez de leerlos, tropieza con alguna, y entonces ese monstruo es N/A. El tiempo que cuenta es el del original.
+**Las mil caras de cada monstruo.** Cada monstruo que un lector dibuja bien se le vuelve a dar tres veces, escrito de otras formas que sortea la semilla: el mismo dibujo, con otros operadores, otro orden, otros nombres, otra envoltura, repartido en más trozos o metido en un formulario o en un grupo. A un lector de verdad le da igual. Quien reconoce cómo escribimos nosotros los PDFs, en vez de leerlos, tropieza con alguna, y entonces ese monstruo es N/A. El tiempo que se enseña es el de la más lenta, con su semilla y su combinación, para que cualquiera pueda generarla y arreglar su lector (qué hace cada rasgo, en `figuras.py`).
 
 **Cómo se mide cada lector.** Cada uno tiene un adaptador en `medir/adaptadores/` que usa su librería directamente. Los lectores se buscan en `lectores/`, fuera de git.
 
@@ -1287,6 +1287,23 @@ def versiones():
             for r in map(json.loads, f):
                 sal.setdefault(clave_version(r), {})[r['version']] = r
     return sal
+
+
+def version_a_mostrar(r, n, s, clase):
+    """La versión de la que hablan la web y sus tiempos (pedido por el usuario, 26-12-2026): la que sale mal o, si salen todas
+    bien, la más lenta, con su combinación, para que el autor la pueda generar en casa y arreglar su lector. La 0 es la
+    original. None si no hay versiones o si el N/A es de la original."""
+    vs = versiones().get(clave_version(r), {})
+    mala = next((v for _, v in sorted(vs.items()) if v['mal'].get(str(n))), None)
+    if not vs or s is None or (clase != 'ok' and not mala):
+        return None
+    v = mala or max(vs.values(), key=lambda v: v['tiempos'].get(str(n)) or 0)
+    if not mala and (v['tiempos'].get(str(n)) or 0) <= s:
+        v = {'version': 0, 'cpu': r['cpu'], 'rss_mb': r['rss_mb'], 'tiempos': {str(n): s}}
+    _generar()
+    import figuras
+    return {'n': v['version'], 'rasgos': figuras.combinacion(r['semilla'], r['pdf'], v['version']), 'semilla': r['semilla'],
+            'original': s, 'pagina': v['tiempos'].get(str(n)), 'cpu': v['cpu'], 'rss_mb': v['rss_mb']}
 
 
 # --------------------------------------------------------------------------------------------- testigos
@@ -2304,6 +2321,12 @@ def web(_args):
             dif = diferencia(img, pdf, n, r.get('semilla'))
             clase, motivo = con_referencia(clase, motivo, pdf, dif,
                                            None if dif is not None else otras_medidas(img, pdf, n, r.get('semilla')))
+            ver = version_a_mostrar(r, n, s, clase)
+            if ver and clase == 'na' and MOTIVO_DOBLE not in (motivo or ''):
+                ver = None
+            cpu, rss = r['cpu'], r['rss_mb']
+            if ver and clase == 'ok':
+                s, cpu, rss = ver['pagina'], ver['cpu'], ver['rss_mb']
             # El dibujo correcto cambia con la semilla: quien se midió con otra lleva su propia respuesta.
             suya = ruta_referencia(pdf, n, r['semilla']) if r['semilla'] != comun else None
             mini_suya = suya and imagenes.dibujo(suya, imagenes.huella_fichero(suya), f'referencia_{pdf}_p{n}_{r["semilla"]}')
@@ -2314,11 +2337,12 @@ def web(_args):
             resultados[f'{l}:{pdf}:{ses}'] = {
                 'clase': clase, 'pagina': s, 'motivo': motivo,
                 'clase_abrir': c_abrir, 'abrir': s_abrir, 'motivo_abrir': m_abrir,
-                'cpu': r['cpu'], 'rss_mb': r['rss_mb'], 'cortado': r['estado'] in ('limite', 'memoria'),
+                'cpu': cpu, 'rss_mb': rss, 'cortado': r['estado'] in ('limite', 'memoria'),
                 'limite': r['limite'], 'fecha': r['fecha'][:10], 'dif': dif,
                 'imagen': imagenes.dibujo(img, r['dibujos'][str(n)], f'{l}_{pdf}_p{n}') if img else None,
                 **({'referencia': mini_suya} if suya else {}),
                 **({'mapa_dif': mapa} if mapa else {}),
+                **({'version': {k: ver[k] for k in ('n', 'rasgos', 'semilla', 'original')}} if ver else {}),
             }
 
     datos = {
