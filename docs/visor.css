@@ -484,6 +484,9 @@ td.lim, .lim { color: var(--mute); }
 td.mejor { color: var(--mag); font-weight: 700; }
 .etiqueta-na { display: inline-block; padding: 0 6px; border-radius: 4px; background: var(--rojo-fondo); color: var(--rojo); font-weight: 700; font-size: 12.5px; }
 .motivo { display: block; margin-top: 3px; max-width: 34ch; white-space: normal; text-align: left; font-size: 12.5px; line-height: 1.35; color: var(--mute); }
+.version { font-weight: 400; }
+.version code span { white-space: nowrap; }
+.version code { display: block; margin-top: 2px; font-size: 11.5px; overflow-wrap: anywhere; user-select: all; }
 .barra { display: block; height: 4px; margin-top: 5px; background: var(--line); border-radius: 2px; min-width: 70px; }
 .barra i { display: block; height: 100%; background: var(--ink); border-radius: 2px; opacity: .55; }
 td.mejor .barra i { background: var(--mag); opacity: 1; }

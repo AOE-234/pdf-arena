@@ -78,6 +78,9 @@
     motivoLejosRef: (d, u) => `Desenha outra coisa: afasta-se ${d} em média da resposta calculada (mais de ${u})`,
     motivoDobleLimite: s => `Não acaba em ${s} segundos`,
     motivoDobleLejos: (d, u) => `Os dois desenhos afastam-se ${d} em média (mais de ${u})`,
+    versionLenta: (v, r, o) => `A mais lenta: versão ${v} (${r}); a original, ${o}`,
+    versionOriginal: 'A original é a mais lenta',
+    versionMal: (v, r) => `Falha na versão ${v} (${r})`,
     motivoTestigoTextoGlifo: d => `O glifo grande do quadrado-testemunha de texto não sai como o da fonte incorporada (afasta-se ${d} em média): não usa a fonte do PDF`,
     motivoTestigoTextoClaro: q => `O texto minúsculo do quadrado-testemunha de texto sai claro demais ou nem sai (densidade de tinta ${q} da correta): não desenha texto pequeno`,
     motivoTestigoTextoOscuro: q => `O texto minúsculo do quadrado-testemunha de texto sai escuro demais (densidade de tinta ${q} da correta): pinta manchas ou caixas em vez dos glifos`,
@@ -659,7 +662,7 @@
         + "`python3 medir/arena.py ronda` corre uma ronda completa com uma semente nova. `python3 medir/arena.py web` regenera os dados da página (em `docs/`) e `python3 medir/arena.py tabla`, o resumo do README.\n\n"
         + "**O que é permitido.** Qualquer técnica, desde que o desenho saia certo: threads, SIMD, JIT (embora a App Store não o permita no iOS: aqui mede-se no macOS) e GPU, desde que o adaptador devolva os píxeis e o tempo inclua lê-los de volta. Que a GPU não dê o mesmo resultado byte a byte noutra máquina não importa: todos são medidos na mesma, e a Fidelidade e os testemunhos já admitem diferenças de suavização. Os atalhos valem se verificarem as suas condições e, quando não se cumprem, voltarem ao caminho normal.\n\n"
         + "**A semente.** Cada ronda tem uma semente que só se publica depois. Muda o desenho de cada monstro (e a sua resposta), as cores e os parâmetros dos testes de conformidade, os tamanhos dos casos de estabilidade e o lado a que se desenha tudo: 992 ou 1008 px, nunca 1000, tão perto que o custo não muda. Nada se pode pré-calcular nem reconhecer pela impressão digital.\n\n"
-        + "**A prova do duplo.** Cada monstro que um leitor desenha bem volta a ser-lhe dado escrito de outra forma: o mesmo desenho, com outros operadores, outra ordem, outros nomes e outro invólucro. A um leitor a sério tanto lhe faz. Quem reconhece como escrevemos os PDFs, em vez de os ler, desenha bem um e mal o outro, e então esse monstro é N/A. O tempo que conta é o do primeiro.\n\n"
+        + "**As mil caras de cada monstro.** Cada monstro que um leitor desenha bem volta a ser-lhe dado três vezes, escrito de outras formas que a semente sorteia: o mesmo desenho, com outros operadores, outra ordem, outros nomes, outro invólucro, dividido em mais pedaços ou metido num formulário ou num grupo. A um leitor a sério tanto lhe faz. Quem reconhece como escrevemos os PDFs, em vez de os ler, tropeça em alguma, e então esse monstro é N/A. O tempo mostrado é o da mais lenta, com a sua semente e a sua combinação, para que qualquer pessoa a possa gerar e arranjar o seu leitor (o que faz cada traço está em `figuras.py`).\n\n"
         + "**Como se mede cada leitor.** Cada um tem um adaptador em `medir/adaptadores/` que chama a sua biblioteca diretamente. Os leitores vivem em `lectores/`, fora do git.\n\n"
         + "- **[GoodhartPDF](https://github.com/XMihura/GoodhartPDF)**: motor próprio em C11 (sem MuPDF nem PDFium), que compilamos a partir do código. O nome alude à lei de Goodhart: nasce com a intenção de passar neste benchmark. Tem um caminho rápido para cada monstro que lê a geometria e as cores do próprio PDF, valida a forma e, se não encaixa, cai num intérprete geral. Vários desses caminhos copiavam o modelo com que o `referencia.py` calcula a resposta (a cobertura do novelo, o tom dos tracejados, a amostragem 4×4 da cebola, do heliporto e de babel) ou reconheciam os modelos de PostScript do oráculo, do firmamento e do Enigma; desde o endurecimento de 21-12-2026 (desenho por semente, semente escondida, testemunhas e referências mais finas) já não encaixam, e o intérprete geral não desenha esses monstros. Aproxima as curvas, os glifos não incorporados e a cobertura subpíxel. Desenha com todos os núcleos.\n"
         + "- **PDFium e Xpdf**: binários oficiais ([PDFium](https://github.com/bblanchon/pdfium-binaries), [Xpdf](https://www.xpdfreader.com/download.html)). O Xpdf não tem biblioteca: cada passo é um processo novo (`pdfinfo` para abrir e `pdftoppm` para cada página), que abre o documento outra vez do zero.\n"
@@ -1045,6 +1048,8 @@
       puntos_nulos: "Milhares de pontos soltos com remate plano e união redonda num só path: não pintam nada.",
       color_inicial: "Cor inicial de cada espaço: preencher após `cs` sem `sc` (Separation, Indexed e DeviceCMYK).",
       bitshift: "Operador `bitshift` numa função de tipo 4, nos dois sentidos.",
+      funcion_mas: "Números com um `+` à frente numa função de tipo 4.",
+      funcion_not: "Operador `not` depois de uma comparação numa função de tipo 4.",
       funcion_grande: "Função de tipo 4 com contas que passam de 2^31.",
       smask_none: "Máscaras suaves seguidas: cada uma substitui a anterior e /SMask /None retira-a.",
       smask_solape: "Dois preenchimentos da mesma cor que se pisam sob uma máscara suave: são dois objetos.",

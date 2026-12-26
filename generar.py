@@ -92,6 +92,7 @@ Uso:
 Sin dependencias salvo numpy.
 """
 import argparse
+import base64
 import hashlib
 import hmac
 import itertools
@@ -314,7 +315,7 @@ class Pluma:
     TROZOS = re.compile(r"\((?:[^()\\]|\\.)*\)|<<|>>|<[0-9A-Fa-f\s]*>|[\[\]]|/[^\s\[\]<>()/]+|\{[^}]*\}|[^\s\[\]<>()/{]+")
 
     def __init__(self, semilla, monstruo, escritura=0):
-        """`escritura`: 0, el PDF que se cronometra; 1, su doble, con el mismo dibujo escrito de otra forma (`--escritura`)."""
+        """`escritura`: 0, el PDF que se cronometra; de 1 en adelante, el mismo dibujo escrito de otras formas (`--escritura`)."""
         self.semilla, self.escritura = semilla, escritura
         registrar_gemelos(semilla)  # antes de que nadie pida los parámetros del dibujo
         registrar_mixto(semilla)
@@ -554,6 +555,8 @@ class Pluma:
         return [texto[a:b] for a, b in zip([0] + cortes, cortes + [len(texto)])]
 
     # ---- funciones PostScript de tipo 4
+    CON_MAS = ("add", "sub", "mul", "div", "mod", "and", "lt", "le", "gt", "ge", "exch")  # tras un número: puede llevar `+`
+
     def postscript(self, texto, p=0.35):
         """Cambia operadores por otros equivalentes. Nunca deja menos trabajo que el original."""
         t = re.findall(r"[{}]|[^\s{}]+", texto)
@@ -594,11 +597,14 @@ class Pluma:
                 sal += [{"lt": "ge", "ge": "lt", "gt": "le", "le": "gt"}[a], "not"]
                 i += 1
             else:
-                # Los operandos de copy, index y roll tienen que seguir siendo enteros.
-                # Y sin `+` (26-12-2026): es legal, pero Poppler, Xpdf y Ghostscript no lo entienden en una función y
-                # la pierden entera, y que saliera o no lo decidía la semilla.
+                # Los operandos de copy, index y roll tienen que seguir siendo enteros. El `+`, más abajo.
                 sal.append(self.numero(a, False, False) if num.match(a) and "." in a else a)
                 i += 1
+        if self.escritura:
+            # Un `+` delante de un número es legal (§7.3.3), y Poppler, Xpdf y Ghostscript no lo entienden en una función.
+            # Para que no lo decida la semilla: nunca en el PDF que se cronometra y siempre en sus otras versiones.
+            sal = ["+" + x if num.match(x) and x[0] not in "+-" and ("." in x or y in self.CON_MAS) else x
+                   for x, y in zip(sal, sal[1:] + [""])]
         return " ".join(sal)
 
 
@@ -968,6 +974,14 @@ class PDF:
         if not self.pluma:
             return contenido, recursos
         import figuras
+        self.version = figuras.envoltura(self.pluma, monstruo, pagina)
+        if self.version["forma"] != "suelto":       # solo en las versiones: el monstruo entero, por grande que sea
+            x0, y0, x1, y1 = caja or (0, 0, ancho, ancho)
+            fm = self.alloc()
+            grupo = " /Group << /S /Transparency >>" if self.version["forma"] == "grupo" else ""
+            self.stream(fm, f"/Type /XObject /Subtype /Form /BBox [{x0:g} {y0:g} {x1:g} {y1:g}]{grupo} /Resources {recursos}",
+                        contenido, ascii85=self.version["ascii85"])
+            contenido, recursos = [self.c("/Fm Do")], f"<< /XObject << /Fm {fm} 0 R >> >>"
         antes, despues, recursos = figuras.escribir(self, monstruo, ancho, caja or (0, 0, ancho, ancho), recursos, pagina)
         if isinstance(contenido, list) and len(contenido) == 1:
             return [antes + contenido[0] + despues], recursos
@@ -993,6 +1007,9 @@ class PDF:
             num = self.alloc()
             return f"{num} 0 R", self.stream(num, "", chunks, level=level)[0]
         n = self.pluma.r.choice((1, 2, 3, 4))
+        version = getattr(self, "version", None) or {}
+        if version.get("trozos"):
+            n = 40
         if isinstance(chunks, list) and len(chunks) == 1:
             partes = [[t] for t in self.pluma.partir(chunks[0], n)]
         else:
@@ -1001,12 +1018,12 @@ class PDF:
         refs, total = [], 0
         for parte in partes:
             refs.append(self.alloc())
-            total += self.stream(refs[-1], "", parte, level=level)[0]
+            total += self.stream(refs[-1], "", parte, level=level, ascii85=version.get("ascii85"))[0]
         if n == 1 and self.pluma.si():
             return f"{refs[0]} 0 R", total
         return "[" + " ".join(f"{k} 0 R" for k in refs) + "]", total
 
-    def stream(self, num, dic, chunks, compress=True, level=6, parms="", compresor=None):
+    def stream(self, num, dic, chunks, compress=True, level=6, parms="", compresor=None, ascii85=False):
         """Escribe un stream a partir de un iterable de trozos, con /Length indirecto. `parms`, el diccionario
         /DecodeParms del filtro: si /Filter va como array, él también (MuPDF y PDFKit no lo aplican si no)."""
         lref = self.alloc()
@@ -1014,7 +1031,8 @@ class PDF:
         dic = f"<<{dic} /Length {lref} 0 R"
         if compress:
             lista = self.pluma and self.pluma.si()
-            dic += " /Filter [/FlateDecode]" if lista else " /Filter /FlateDecode"
+            dic += (" /Filter [/ASCII85Decode /FlateDecode]" if ascii85 else " /Filter [/FlateDecode]" if lista
+                    else " /Filter /FlateDecode")
             if parms:
                 dic += f" /DecodeParms [{parms}]" if lista else f" /DecodeParms {parms}"
         head = f"{num} 0 obj\n{self.pluma.dic(dic + '>>') if self.pluma else dic + '>>'}\nstream\n"
@@ -1022,13 +1040,23 @@ class PDF:
         start = self.f.tell()
         raw = 0
         z = compresor or (zlib.compressobj(level) if compress else None)
+        resto = b""
+
+        def poner(d, fin=False):
+            nonlocal resto
+            if not ascii85:
+                return self.f.write(d)
+            resto += d
+            if fin or len(resto) > 1 << 16:        # de cuatro en cuatro bytes, menos al final
+                n = len(resto) if fin else len(resto) // 4 * 4
+                self.f.write(base64.a85encode(resto[:n], wrapcol=120) + (b"~>" if fin else b"\n"))
+                resto = resto[n:]
         for c in chunks:
             if isinstance(c, str):
                 c = c.encode("latin-1")
             raw += len(c)
-            self.f.write(z.compress(c) if z else c)
-        if z:
-            self.f.write(z.flush())
+            poner(z.compress(c) if z else c)
+        poner(z.flush() if z else b"", True)
         length = self.f.tell() - start
         self.f.write(b"\nendstream\nendobj\n")
         self.obj(lref, str(length))
@@ -2086,6 +2114,11 @@ def gen_infinito(out, paginas=1_000_000, marcadores=True, fractal_pagina=5, objs
     cuerpos = [cuerpo]
     if pluma:
         cuerpo += " q {10:.6f} 0 0 {10:.6f} {11:.4f} {12:.4f} cm /Cs Do Q"
+        if pluma.escritura:     # las páginas son un millón: solo lo que cabe en una línea
+            e = figuras.envoltura(pluma, "infinito")
+            ini, fin = figuras.neutros(e, (-20000, -20000, 40000, 40000))
+            n = 1 + e["doble_q"]
+            cuerpo = " ".join(x for x in (*["q"] * n, ini, cuerpo, fin, *["Q"] * n) if x)
         # Los números de objeto no dicen nada: hay que seguir las referencias.
         barajar = np.random.default_rng(pluma.r.randrange(2 ** 63))
         nodo = (barajar.permutation(N) + nodes).tolist()
@@ -3788,7 +3821,7 @@ def main():
     ap.add_argument("--hojas", type=int, default=PERGAMINO_HOJAS, help="pergamino: número de páginas")
     ap.add_argument("--paso", type=int, default=HELIPUERTO_PASO, help="helipuerto: rejilla de los puntos, en unidades")
     ap.add_argument("--semilla", type=int, help="cómo se escriben los PDFs (por defecto, una nueva al azar)")
-    ap.add_argument("--escritura", type=int, default=0, help="1: el doble, el mismo dibujo escrito de otra forma")
+    ap.add_argument("--escritura", type=int, default=0, help="la versión: 0, la que se cronometra; 1 a 3, el mismo dibujo escrito de otras formas; de 4 en adelante, al azar")
     a = ap.parse_args()
     semilla = secrets.randbelow(10 ** 9) if a.semilla is None else a.semilla
     print(f"Semilla {semilla} (para repetirlos: --semilla {semilla})")
@@ -3799,6 +3832,9 @@ def main():
     for m in todo:
         path = os.path.join(a.out, f"singularidad_{m}{a.sufijo}.pdf")
         print(f"Generando {path} ...", flush=True)
+        if a.escritura and m != "pergamino":
+            import figuras
+            print(f"  versión {a.escritura}: {', '.join(figuras.combinacion(semilla, m, a.escritura))}", flush=True)
         t = time.time()
         pluma = Pluma(semilla, m, a.escritura)
         if m == "fractal":
