@@ -919,6 +919,8 @@
       predictor_desborda: "Prédicteur PNG à 2^29 couleurs : la ligne mesure zéro en 32 bits (Thorpedf).",
       objeto_da_la_vuelta: "Contenu dans l'objet 4 294 967 300, qui en 32 bits est le 4 (Thorpedf).",
       jbig2_mmr_quieto: "JBIG2 en MMR avec toutes les données à zéro (boucle qui n'avance pas ; Thorpedf).",
+      ocmd_cadena: "Cent mille calques optionnels en chaîne, chacun dans le suivant (pile ; GraimitoPDF).",
+      jbig2_citado: "JBIG2 de texte qui cite mille fois le même symbole de 8 192 × 8 192 (mémoire sans limite ; GraimitoPDF).",
     },
 
     notasEst: {

@@ -2064,6 +2064,34 @@ def jbig2_mmr_quieto():
     return _con_jbig2(pagina + _segmento(1, 38, struct.pack(">IIIIB", 4096, 4096, 0, 0, 0) + b"\1" + b"\0" * 64), 4096, 4096)
 
 
+def ocmd_cadena(n=100000):
+    """Contenido opcional: cien mil OCMD, cada uno con el siguiente en su /OCGs. No es un ciclo, así que recordar los ya visitados no
+    basta: quien baja por la cadena se queda sin pila (GraimitoPDF 0.1.3, layers.rs)."""
+    o = pagina_simple(b"/OC /X BDC 0 0 1 rg 50 50 400 400 re f EMC", recursos=b"/Properties << /X 7 0 R >>")
+    o[1] = b"<< /Type /Catalog /Pages 2 0 R /OCProperties << /OCGs [6 0 R] /D << /BaseState /ON /Order [6 0 R] >> >> >>"
+    o[6] = b"<< /Type /OCG /Name (Capa) >>"
+    for k in range(7, 7 + n):
+        o[k] = b"<< /Type /OCMD /OCGs %d 0 R >>" % (k + 1)
+    o[7 + n] = b"<< /Type /OCMD /OCGs 6 0 R >>"
+    return ensamblar(o, 1)
+
+
+def jbig2_citado(lado=8192, veces=1000):
+    """Una región JBIG2 de texto que cita mil veces el mismo diccionario, con un solo símbolo de 8.192 × 8.192: quien copia los
+    símbolos por cada cita pide 64 GB con dos kilobytes (GraimitoPDF 0.1.3, jbig2.rs)."""
+    pagina = _segmento(0, 48, struct.pack(">IIIIBH", 64, 64, 0, 0, 0, 0))
+    mmr = b"\xff" * (lado // 8)                                                    # cada fila blanca, un bit: V0
+    antes = "11111" + format(lado - 76, "032b") + "111110" + format(lado - 75, "032b") + "111111" + "110" + format(len(mmr) - 272, "016b")
+    antes += "0" * (-len(antes) % 8)
+    despues = "00000" + "00001" + "000000"                                         # exporta: cero no, uno sí
+    datos = int(antes, 2).to_bytes(len(antes) // 8, "big") + mmr + int(despues, 2).to_bytes(2, "big")
+    dicc = _segmento(1, 0, b"\0\1" + struct.pack(">II", 1, 1) + datos)
+    texto = struct.pack(">IIIIB", 64, 64, 0, 0, 0) + b"\0\0" + struct.pack(">I", 1) + bytes(64)
+    cita = (struct.pack(">IBI", 2, 6, 0xE0000000 | veces) + bytes((veces + 8) // 8) + b"\1" * veces + b"\1"
+            + struct.pack(">I", len(texto)) + texto)
+    return _con_jbig2(pagina + dicc + cita, 64, 64)
+
+
 CASOS = {
     "arbol_ciclo":        ("estructura",   "El árbol de páginas se contiene a sí mismo (ciclo en /Kids).", arbol_ciclo),
     "arbol_hondo":        ("estructura",   "Árbol de páginas degenerado de 50.000 niveles (desborde de pila).", arbol_hondo),
@@ -2215,6 +2243,8 @@ CASOS = {
     "predictor_desborda": ("descompresion", "Predictor PNG con 2^29 colores: la fila mide cero en 32 bits (Thorpedf).", predictor_desborda),
     "objeto_da_la_vuelta": ("estructura", "Contenido en el objeto 4.294.967.300, que en 32 bits es el 4 (Thorpedf).", objeto_da_la_vuelta),
     "jbig2_mmr_quieto": ("imagen", "JBIG2 en MMR con todos los datos a cero (bucle que no avanza; Thorpedf).", jbig2_mmr_quieto),
+    "ocmd_cadena": ("interprete", "Cien mil capas opcionales en cadena, cada una dentro de la siguiente (pila; GraimitoPDF).", ocmd_cadena),
+    "jbig2_citado": ("imagen", "JBIG2 de texto que cita mil veces el mismo símbolo de 8.192 × 8.192 (memoria sin tope; GraimitoPDF).", jbig2_citado),
 }
 
 

@@ -919,6 +919,8 @@
       predictor_desborda: "PNG predictor with 2^29 colours: the row measures zero in 32 bits (Thorpedf).",
       objeto_da_la_vuelta: "Content in object 4,294,967,300, which in 32 bits is object 4 (Thorpedf).",
       jbig2_mmr_quieto: "JBIG2 in MMR with all its data set to zero (a loop that never advances; Thorpedf).",
+      ocmd_cadena: "A hundred thousand optional layers in a chain, each inside the next (stack; GraimitoPDF).",
+      jbig2_citado: "JBIG2 text citing the same 8,192 × 8,192 symbol a thousand times (unbounded memory; GraimitoPDF).",
     },
 
     notasEst: {

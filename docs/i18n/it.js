@@ -920,6 +920,8 @@
       predictor_desborda: "Predittore PNG con 2^29 colori: la riga misura zero in 32 bit (Thorpedf).",
       objeto_da_la_vuelta: "Contenuto nell'oggetto 4.294.967.300, che in 32 bit è il 4 (Thorpedf).",
       jbig2_mmr_quieto: "JBIG2 in MMR con tutti i dati a zero (ciclo che non avanza; Thorpedf).",
+      ocmd_cadena: "Centomila livelli opzionali in catena, ognuno dentro il successivo (stack; GraimitoPDF).",
+      jbig2_citado: "JBIG2 di testo che cita mille volte lo stesso simbolo da 8.192 × 8.192 (memoria senza limite; GraimitoPDF).",
     },
 
     notasEst: {

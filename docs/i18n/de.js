@@ -919,6 +919,8 @@
       predictor_desborda: "PNG-Prädiktor mit 2^29 Farben: die Zeile misst in 32 Bit null (Thorpedf).",
       objeto_da_la_vuelta: "Inhalt im Objekt 4.294.967.300, das in 32 Bit die 4 ist (Thorpedf).",
       jbig2_mmr_quieto: "JBIG2 in MMR mit lauter Nullen als Daten (Schleife, die nicht vorankommt; Thorpedf).",
+      ocmd_cadena: "Hunderttausend optionale Ebenen in einer Kette, jede in der nächsten (Stack; GraimitoPDF).",
+      jbig2_citado: "JBIG2-Text, der dasselbe Symbol von 8.192 × 8.192 tausendmal zitiert (Speicher ohne Grenze; GraimitoPDF).",
     },
 
     notasEst: {
