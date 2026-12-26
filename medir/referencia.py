@@ -172,7 +172,7 @@ def ref_oraculo(dominio=g.ORACULO_DOM, trampas=False, semilla=None):
         z, c, idx = z[vivos], c[vivos], idx[vivos]
         if forma:  # generar.ORACULO_FORMAS
             x, y = z.real, z.imag
-            q, p = x * x - y * y, k * x * (np.abs(y) if forma == 'perpendicular' else y)
+            q, p = x * x - y * y, x * (np.abs(y) if forma == 'perpendicular' else y) * k  # en el orden del PDF: (xy)k
             z = (np.abs(q) if forma == 'celta' else q) + c.real + 1j * ((np.abs(p) if forma == 'barco' else p) + c.imag)
         else:
             z = z * z + c
@@ -659,6 +659,26 @@ def _muestrear(mips, tam, X, Y):
     return sp, sa
 
 
+def _cinta(poli, radio, ancho, alto):
+    """La parte de cada píxel de una rejilla de alto × ancho que tapa el trazo de la polilínea cerrada `poli` (en píxeles), de medio
+    grosor `radio`: la unión, que donde el trazo se cruza consigo mismo cuenta una vez (ISO 32000 §8.5.3.2). Por muestras separadas
+    como mucho un quinto del radio; las uniones entre tramos, redondas, que en curvas tan suaves dan lo mismo."""
+    m = int(np.ceil(5 / radio))                        # muestras por píxel, de lado
+    tocadas = []
+    for (ax, ay), (bx, by) in zip(poli, np.roll(poli, -1, axis=0)):
+        i0, i1 = max(0, math.ceil((min(ax, bx) - radio) * m - 0.5)), min(ancho * m - 1, math.floor((max(ax, bx) + radio) * m - 0.5))
+        j0, j1 = max(0, math.ceil((min(ay, by) - radio) * m - 0.5)), min(alto * m - 1, math.floor((max(ay, by) + radio) * m - 0.5))
+        if i0 > i1 or j0 > j1:
+            continue
+        x, y = np.meshgrid((np.arange(i0, i1 + 1) + 0.5) / m - ax, (np.arange(j0, j1 + 1) + 0.5) / m - ay)
+        dx, dy = bx - ax, by - ay
+        t = np.clip((x * dx + y * dy) / (dx * dx + dy * dy or 1), 0, 1)
+        jj, ii = np.nonzero((x - t * dx) ** 2 + (y - t * dy) ** 2 <= radio * radio)
+        tocadas.append((jj + j0).astype(np.int64) * (ancho * m) + ii + i0)
+    q = np.unique(np.concatenate(tocadas)) if tocadas else np.zeros(0, np.int64)
+    return np.bincount(q // (ancho * m) // m * ancho + q % (ancho * m) // m, minlength=ancho * alto).reshape(alto, ancho) / m ** 2
+
+
 def _fractal_hoja(prm, curvas, res, ss=8):
     """Las dos capas de la hoja del fractal (no es un grupo: se funden por separado), premultiplicadas, en una
     textura de res×res de su forma (0..1000): el sombreado de la ronda recortado por la roseta y su contorno de 0,8."""
@@ -673,18 +693,7 @@ def _fractal_hoja(prm, curvas, res, ss=8):
     col = np.stack([rr, gg, 1 - gg], -1) * dentro[..., None]
     a_sh = dentro.reshape(res, ss, res, ss).mean(axis=(1, 3)).astype(np.float32)
     p_sh = col.reshape(res, ss, res, ss, 3).mean(axis=(1, 3)).astype(np.float32)
-    # El contorno: su largo dentro de cada texel por su grosor (mucho menos que un texel).
-    seg = np.diff(np.vstack([poli, poli[:1]]), axis=0)
-    largo = np.hypot(*seg.T)
-    trozos = np.ceil(largo / (1000 / res) / 0.05).astype(int).clip(1)
-    q = np.repeat(poli, trozos, axis=0) + np.repeat(seg, trozos, axis=0) * \
-        np.concatenate([(np.arange(t) + 0.5) / t for t in trozos])[:, None]
-    lt = np.repeat(largo / trozos, trozos)
-    ix = np.clip((q[:, 0] * res / 1000).astype(int), 0, res - 1)
-    iy = np.clip(((1000 - q[:, 1]) * res / 1000).astype(int), 0, res - 1)
-    a_st = np.zeros((res, res))
-    np.add.at(a_st, (iy, ix), lt * 0.8 / (1000 / res) ** 2)
-    a_st = np.clip(a_st, 0, 1).astype(np.float32)
+    a_st = _cinta(np.stack([poli[:, 0], 1000 - poli[:, 1]], 1) * (res / 1000), 0.4 * res / 1000, res, res).astype(np.float32)
     p_st = (a_st[..., None] * np.array([0.12, 0.05, 0.25], np.float32)).astype(np.float32)
     return (p_sh, a_sh), (p_st, a_st)
 
@@ -940,23 +949,8 @@ def ref_fractal_testigo(semilla, curvas=300, n=None, ss=8):
     img[dentro] = np.stack([r, gg, 1 - gg], -1)[dentro]
     h, w = Y1 - Y0, X1 - X0
     img = img.reshape(h, ss, w, ss, 3).mean(axis=(1, 3))
-    # El contorno: 0,8 unidades de la forma, mucho menos de un píxel. Su cobertura en cada píxel es su largo dentro
-    # de él por su grosor.
-    seg = np.diff(np.vstack([poli, poli[:1]]), axis=0)
-    trozos = np.ceil(np.hypot(*seg.T) * (lado / 1000) / e / 0.05).astype(int).clip(1)
-    a = np.repeat(np.vstack([poli]), trozos, axis=0)
-    f = np.concatenate([(np.arange(m) + 0.5) / m for m in trozos])
-    d = np.repeat(seg, trozos, axis=0)
-    q = a + d * f[:, None]
-    largo = np.repeat(np.hypot(*seg.T) / trozos, trozos)
-    gxq = c * q[:, 0] - s_ * q[:, 1] + tx
-    gyq = s_ * q[:, 0] + c * q[:, 1] + ty
-    ix = np.floor(gxq / e).astype(int) - X0
-    iy = np.floor((5000 - gyq) / e).astype(int) - Y0
-    ok = (ix >= 0) & (ix < w) & (iy >= 0) & (iy < h)
-    cob = np.zeros((h, w))
-    np.add.at(cob, (iy[ok], ix[ok]), (largo[ok] * 0.8) * (lado / 1000) ** 2 / e ** 2)
-    cob = np.clip(cob, 0, 1)[..., None]
+    # El contorno: 0,8 unidades de la forma, mucho menos de un píxel.
+    cob = _cinta(pp - [X0, Y0], 0.4 * (lado / 1000) / e, w, h)[..., None]
     img = img * (1 - cob) + np.array([0.12, 0.05, 0.25]) * cob
     return (X0, Y0, X1, Y1), img
 

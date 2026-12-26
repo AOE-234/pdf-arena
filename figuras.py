@@ -236,17 +236,78 @@ def mezclar(recursos, rec):
     """Los recursos `rec` ({categoría: {nombre: valor}}) dentro del texto de un diccionario de recursos."""
     for cat, d in rec.items():
         nuevo = " ".join(f"{n} {v}" for n, v in d.items())
-        if f"{cat} <<" in recursos:
-            recursos = recursos.replace(f"{cat} <<", f"{cat} << {nuevo}", 1)
+        i = _categoria(recursos, cat)
+        if i is not None:
+            recursos = f"{recursos[:i]} {nuevo}{recursos[i:]}"
         else:
             i = recursos.rindex(">>")
             recursos = f"{recursos[:i]} {cat} << {nuevo} >> >>"
     return recursos
 
 
+def _categoria(recursos, cat):
+    """Dónde empieza lo de dentro del diccionario de esa categoría. Solo la del primer nivel: un patrón de sombreado
+    lleva dentro su propio /Shading."""
+    nivel, previo = 0, None
+    for m in re.finditer(r"<<|>>|/[^\s<>\[\]()/{}%]+|[^\s<>/]+", recursos):
+        if m[0] == "<<":
+            if nivel == 1 and previo == cat:
+                return m.end()
+            nivel += 1
+        elif m[0] == ">>":
+            nivel -= 1
+        previo = m[0]
+    return None
+
+
 def _junta(a, b):
     for cat, d in b.items():
         a.setdefault(cat, {}).update(d)
+
+
+def envoltura(pluma, monstruo, pagina):
+    """Cómo se escribe lo que envuelve al monstruo (desde el 26-12-2026): antes era siempre `W* n q 1 1 1 rg ... f Q`, y
+    con buscar eso un lector sabía que el PDF era nuestro (Thorpedf 1.1.0). Cada rasgo tiene dos formas equivalentes, que
+    dibujan lo mismo; el doble del monstruo (Pluma.escritura) lleva siempre la contraria en todos."""
+    r = random.Random(f"{pluma.semilla}:{monstruo}:{pagina}:envoltura")
+    rasgos = ("fuera",        # qué figuras de encima van en el Form: las de EN_FORM o las otras
+              "pinta",        # el fondo blanco se pinta con el mismo path del recorte (`W* f*`) o aparte
+              "al_final",     # el contorno de la página, detrás de los agujeros
+              "grande",       # y saliéndose de la página
+              "gris",         # el blanco, `1 g`
+              "doble_q")      # un `q` más alrededor del monstruo
+    e = {k: r.random() < 0.5 for k in rasgos}
+    # Los dos que hacen perder a algún lector su camino rápido no se sortean: con reloj, siempre la forma difícil (Teseo
+    # pasa de 0,3 a 13 s en el abismo con `doble_q` y de 0,1 a 4 en la malla con `pinta`).
+    e["pinta"] = e["doble_q"] = True
+    return {k: v != bool(pluma.escritura % 2) for k, v in e.items()}
+
+
+def _reescribir(pdf, ops, e):
+    """El contenido `ops`, escrito de otra forma por la Pluma (si `e` no es None: las rondas de antes no lo llevan)."""
+    texto = "\n".join(ops)
+    if e is None:
+        return texto
+    return pdf.pluma.escribir(pdf.pluma.variar(pdf.pluma.operaciones(texto), girar=False))
+
+
+def _envolver(pdf, e, ir, volver, c0, ancho, agujeros, antes, despues):
+    """Lo que va antes y después del monstruo, según `envoltura`."""
+    # Las figuras no se tocan entre sí: el orden da igual, y el Form va en cualquier sitio entre ellas.
+    antes, despues = (pdf.pluma.r.sample(x, len(x)) for x in (antes, despues))
+    m = round(ancho * 0.05, 3) if e["grande"] else 0
+    pagina_re = f"0 0 {co.nums(ancho, ancho)} re"
+    contorno = f"{co.nums(-m, -m, ancho + 2 * m, ancho + 2 * m)} re"
+    agujeros = pdf.pluma.r.sample(agujeros, len(agujeros))
+    camino = " ".join([*agujeros, contorno] if e["al_final"] else [contorno, *agujeros])
+    blanco = "1 g" if e["gris"] else "1 1 1 rg"
+    # Con `pinta`, el color vuelve al del principio (negro en DeviceGray): el monstruo puede contar con él.
+    recorte = f"{blanco} {camino} W* f* 0 g" if e["pinta"] else f"{camino} W* n q {blanco} {pagina_re} f Q"
+    mas = e["doble_q"]
+    ini = _reescribir(pdf, [f"q {ir}{co.nums(*c0)} rg {pagina_re} f", *antes, "Q", f"q {ir}{recorte}{volver}"
+                            + (" q" if mas else "")], e)
+    fin = _reescribir(pdf, [("Q " if mas else "") + f"Q q {ir}", *despues, "Q"], e)
+    return ini + "\n", "\n" + fin + "\n"
 
 
 def escribir(pdf, monstruo, ancho, caja, recursos, pagina=1):
@@ -256,23 +317,28 @@ def escribir(pdf, monstruo, ancho, caja, recursos, pagina=1):
     antes, despues, form, rec, rec_form, agujeros = [], [], [], {}, {}, []
     c0 = color_debajo(pdf.pluma.semilla, monstruo, pagina)
     x0, y0, x1, y1 = caja
+    mixto = generar.con_mixto(pdf.pluma.semilla)
+    e = envoltura(pdf.pluma, monstruo, pagina) if mixto else None
     ir = f"1 0 0 1 {co.nums(x0, y0)} cm " if x0 or y0 else ""
     for fig in todas(pdf.pluma.semilla, monstruo, pagina, ancho=ancho):
-        dentro = fig.tipo in EN_FORM and not fig.debajo
+        dentro = (fig.tipo in EN_FORM) != bool(mixto and e["fuera"]) and not fig.debajo
         esc = fig.dibujar(pdf=pdf, origen=(0, 0) if dentro else (x0, y0))[1]
         pdf.nombres_figuras |= esc.usados
-        (antes if fig.debajo else form if dentro else despues).extend(esc.ops)
+        (antes if fig.debajo else form if dentro else despues).append("\n".join(esc.ops))
         _junta(rec_form if dentro else rec, esc.rec)
         if fig.debajo:
             agujeros.append(esc.agujero)
     pagina_re = f"0 0 {co.nums(ancho, ancho)} re"
     fm = pdf.alloc()
     dic = f"/Type /XObject /Subtype /Form /BBox [0 0 {co.nums(ancho, ancho)}] /Resources << {co.Escena.dicc_recursos(rec_form)} >>"
-    pdf.small_stream(fm, dic, "\n".join(form))
+    pdf.small_stream(fm, dic, _reescribir(pdf, form, e))
     nombre = _Escena(random.Random(f"{pdf.pluma.semilla}:{monstruo}:{pagina}:nombre"), 1, 1, (1, 0, 0, 1, 0, 0), 1, pdf).nombre()
     pdf.nombres_figuras.add(nombre)
     _junta(rec, {"/XObject": {nombre: f"{fm} 0 R"}})
     volver = f" 1 0 0 1 {co.nums(-x0, -y0)} cm" if ir else ""
+    if mixto:
+        ini, fin = _envolver(pdf, e, ir, volver, c0, ancho, agujeros, antes, [*despues, f"{nombre} Do"])
+        return ini, fin, mezclar(recursos, rec)
     ini = "\n".join([f"q {ir}{co.nums(*c0)} rg {pagina_re} f", *antes, "Q",
                      # el recorte sigue puesto mientras dibuja el monstruo; el color y la matriz, no
                      f"q {ir}{pagina_re} {' '.join(agujeros)} W* n q 1 1 1 rg {pagina_re} f Q{volver}"])
@@ -290,7 +356,9 @@ def escribir_infinito(pdf):
         ops += esc.ops
         _junta(rec, esc.rec)
     fm = pdf.alloc()
-    pdf.small_stream(fm, f"/Type /XObject /Subtype /Form /BBox [0 0 1000 1000] /Resources << {co.Escena.dicc_recursos(rec)} >>", "\n".join(ops))
+    e = {} if generar.con_mixto(pdf.pluma.semilla) else None
+    pdf.small_stream(fm, f"/Type /XObject /Subtype /Form /BBox [0 0 1000 1000] /Resources << {co.Escena.dicc_recursos(rec)} >>",
+                     _reescribir(pdf, ops, e))
     return fm
 
 

@@ -142,6 +142,8 @@
     motivoMedidas: (w, h, W, H) => `No dibuja la página con sus medidas (${w} × ${h} px en vez de ${W} × ${H})`,
     motivoTamano: (w, h, l) => `No dibuja la página al tamaño pedido (${w} × ${h} px, con ${l} de lado mayor)`,
     motivoLejosRef: (d, u) => `Dibuja otra cosa: se aleja ${d} de media de la respuesta calculada (más de ${u})`,
+    motivoDobleLimite: s => `No acaba en ${s} segundos`,
+    motivoDobleLejos: (d, u) => `Los dos dibujos se alejan ${d} de media (más de ${u})`,
     motivoTestigoTextoGlifo: d => `El glifo grande del cuadro testigo de texto no sale como el de la fuente incrustada (se aleja ${d} de media): no usa la fuente del PDF`,
     motivoTestigoTextoClaro: q => `La letra diminuta del cuadro testigo de texto sale demasiado clara o no sale (densidad de tinta ${q} de la correcta): no dibuja el texto pequeño`,
     motivoTestigoTextoOscuro: q => `La letra diminuta del cuadro testigo de texto sale demasiado oscura (densidad de tinta ${q} de la correcta): pinta manchas o cajas en vez de los glifos`,

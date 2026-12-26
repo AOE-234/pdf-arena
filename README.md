@@ -141,6 +141,14 @@ no se publica hasta que están los resultados.
 Y la regla de oro: tu lector tiene que **dibujar bien**, no reconocer los ficheros. Un atajo que mire la semilla o la
 forma byte a byte de `generar.py` es trampa, y ese PR no entra.
 
+Para eso está la **prueba del doble**: cada monstruo que dibujas bien te lo vuelvo a dar escrito de otra forma, con el mismo
+dibujo. Si solo te sale uno de los dos, N/A. Puedes probarlo en casa:
+
+```sh
+python3 generar.py babel --semilla 1234                               # el monstruo
+python3 generar.py babel --semilla 1234 --escritura 1 --out out/doble # y su doble: tienen que salir iguales
+```
+
 El ejemplo más corto es el adaptador de MuPDF, [medir/adaptadores/mupdf.c](medir/adaptadores/mupdf.c).
 
 ## Los monstruos
@@ -148,7 +156,7 @@ El ejemplo más corto es el adaptador de MuPDF, [medir/adaptadores/mupdf.c](medi
 | Fichero | Peso | Qué ataca |
 |---|---|---|
 | `singularidad_fractal.pdf` | 22 KB | 11 niveles de Form XObjects anidados: 48,8 millones de rosetas, 29.000 millones de curvas Bézier y 12 millones de grupos de transparencia, con modos de fusión, máscaras suaves y un sombreado con función PostScript que se evalúa por píxel. |
-| `singularidad_gigapixel.pdf` | 2 GB | Una imagen RGB de 46.341 × 46.341 px: más de 2^31 píxeles (desborda contadores de 32 bits), 6 GB sin comprimir. Va con margen y con piezas lisas encima: hay que leer el contenido de la página, no basta con estirar la imagen. Cada fila lleva uno de los cinco filtros del predictor PNG. |
+| `singularidad_gigapixel.pdf` | 2,7 GB | Una imagen RGB de 46.341 × 46.341 px: más de 2^31 píxeles (desborda contadores de 32 bits), 6 GB sin comprimir. Va con margen y con piezas lisas encima: hay que leer el contenido de la página, no basta con estirar la imagen. Cada fila lleva uno de los cinco filtros del predictor PNG. El Flate mezcla todas las clases de bloque, y hay una franja lisa que se comprime muchísimo: repartirlo entre núcleos tiene su aquel. |
 | `singularidad_abismo.pdf` | 119 MB | Una página de 381 km × 381 km (`/UserUnit 75000`, el máximo de la especificación). Plano urbano en quadtree con detalle a todos los niveles de zoom: 1,4 millones de manzanas en un único path, 1 millón de edificios y 1,4 millones de rótulos. Una cadena de zoom baja hasta celdas de ~0,1 mm, donde la precisión float32 deja de servir. Las manzanas grandes llevan los lados como curvas de Bézier rectas (`v`, `y`) y las tres primeras capas van con guiones. Todo el plano va girado unos grados. |
 | `singularidad_malla.pdf` | 108 MB | 36 millones de triángulos en dos sombreados de malla de Gouraud plegados sobre sí mismos; uno sirve además de máscara de luminancia del otro. |
 | `singularidad_infinito.pdf` | 323 MB | 1.000.000 de páginas en un laberinto: árbol de páginas de 1.000.000 de niveles de profundidad, diccionarios comprimidos en object streams repartidos al azar, `/MediaBox`, `/Rotate` y `/Resources` heredados de nodos lejanos, un fractal distinto en cada página, tamaños de 30 × 30 pt a 381 km y 1.000.000 de marcadores. |

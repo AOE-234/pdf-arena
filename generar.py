@@ -115,6 +115,7 @@ RONDAS = os.path.join(RAIZ, "out", "rondas.json")
 LADOS = os.path.join(RAIZ, "out", "lados.json")
 OVILLO_AGUJAS_REG = os.path.join(RAIZ, "out", "ovillo_agujas.json")
 GEMELOS_REG = os.path.join(RAIZ, "out", "gemelos.json")
+MIXTO_REG = os.path.join(RAIZ, "out", "mixto.json")
 LADO_ARENA = 1000
 LADOS_SEMILLA = (992, 1008)
 
@@ -195,6 +196,26 @@ def registrar_gemelos(semilla):
         with open(tmp, "w") as f:
             json.dump(sorted(registro + [semilla]), f, indent=1)
         os.replace(tmp, GEMELOS_REG)
+
+
+def con_mixto(semilla):
+    """Si los PDFs de esa semilla llevan los cambios del 26-12-2026: el Flate del gigapixel escrito por compresores
+    distintos y con una franja lisa, y la fórmula del oráculo y del firmamento fija (antes, según la que tocara, a unos
+    lectores les costaba sesenta veces menos). Las semillas de antes no están en out/mixto.json."""
+    if semilla is None or not os.path.exists(MIXTO_REG):
+        return False
+    return semilla in json.load(open(MIXTO_REG))
+
+
+def registrar_mixto(semilla):
+    """Lo apunta. Ojo: regenerar una semilla de antes también la apunta."""
+    registro = json.load(open(MIXTO_REG)) if os.path.exists(MIXTO_REG) else []
+    if semilla not in registro:
+        os.makedirs(os.path.dirname(MIXTO_REG), exist_ok=True)
+        tmp = MIXTO_REG + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(sorted(registro + [semilla]), f, indent=1)
+        os.replace(tmp, MIXTO_REG)
 
 
 def a_pixel(v, lado, ancho):
@@ -292,10 +313,12 @@ class Pluma:
     """
     TROZOS = re.compile(r"\((?:[^()\\]|\\.)*\)|<<|>>|<[0-9A-Fa-f\s]*>|[\[\]]|/[^\s\[\]<>()/]+|\{[^}]*\}|[^\s\[\]<>()/{]+")
 
-    def __init__(self, semilla, monstruo):
-        self.semilla = semilla
+    def __init__(self, semilla, monstruo, escritura=0):
+        """`escritura`: 0, el PDF que se cronometra; 1, su doble, con el mismo dibujo escrito de otra forma (`--escritura`)."""
+        self.semilla, self.escritura = semilla, escritura
         registrar_gemelos(semilla)  # antes de que nadie pida los parámetros del dibujo
-        self.r = random.Random(f"{semilla}:{monstruo}")
+        registrar_mixto(semilla)
+        self.r = random.Random(f"{semilla}:{monstruo}" + (f":{escritura}" if escritura else ""))
         letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
         usados = set(RECURSOS) | {"T0", "H"}  # los de los cuadros testigo del abismo y del fractal, que no llevan alias
         self.alias = {}
@@ -311,8 +334,8 @@ class Pluma:
         return self.r.random() < p
 
     # ---- piezas
-    def numero(self, t, real=True):
-        """Otra forma de escribir exactamente el mismo número."""
+    def numero(self, t, real=True, mas=True):
+        """Otra forma de escribir exactamente el mismo número. `mas`: si vale un `+` delante."""
         if t[0] == "{":
             return t + "0" if t.endswith("f}") and self.si(0.3) else t
         signo, cifras = (t[0], t[1:]) if t[0] in "+-" else ("", t)
@@ -328,7 +351,7 @@ class Pluma:
                 cifras += "0"
             if self.si() and cifras.startswith("0.") and len(cifras) > 2:
                 cifras = cifras[1:]
-        if not signo and self.si(0.1):
+        if not signo and self.si(0.1) and mas:
             signo = "+"
         return signo + cifras
 
@@ -398,8 +421,9 @@ class Pluma:
                 + s + ">>").encode("latin-1")
 
     # ---- contenidos
-    def rect(self, x, y, w, h, x2=None, y2=None):
-        """Un rectángulo como `re` o con sus cuatro vértices, que según la especificación es lo mismo."""
+    def rect(self, x, y, w, h, x2=None, y2=None, girar=True):
+        """Un rectángulo como `re` o con sus cuatro vértices, que según la especificación es lo mismo. Sin `girar`, en
+        el sentido de `re`: en un path con más piezas, la regla no nula depende de él."""
         if x2 is None:
             x2, y2 = (format(Decimal(a) + Decimal(b), "f") for a, b in ((x, w), (y, h)))
         if self.si():
@@ -407,7 +431,7 @@ class Pluma:
         v = [(x, y), (x2, y), (x2, y2), (x, y2)]
         i = self.r.randrange(4)
         v = v[i:] + v[:i]
-        if self.si():
+        if self.si() and girar:
             v.reverse()
         return [(list(v[0]), "m")] + [(list(p), "l") for p in v[1:]] + [([], "h")]
 
@@ -452,14 +476,14 @@ class Pluma:
                     ([format(Decimal(t) / 2, "f") for t in args], "cm")]
         return [(args, "cm")]
 
-    def variar(self, ops):
+    def variar(self, ops, girar=True):
         sal = []
         for args, op in ops:
             fijos = not any("{" in t for t in args)
             if op == "cm":
                 sal += self.matriz(args)
             elif op == "re" and fijos:
-                sal += self.rect(*args)
+                sal += self.rect(*args, girar=girar)
             elif op in ("rg", "RG") and self.si():
                 may = op == "RG"
                 sal += [(["/DeviceRGB"], "CS" if may else "cs"),
@@ -471,7 +495,7 @@ class Pluma:
                 sal.append((["1", "0", "0", "1"] + args, "Tm"))
             elif op == "Tj":
                 t = args[0]
-                if fijos and self.si(0.4):
+                if fijos and self.si(0.4) and t[0] == "(" and "\\" not in t:  # los que ya van en hexadecimal, tal cual
                     t = "<" + t[1:-1].encode("latin-1").hex() + ">"
                 sal.append((["[", t, "]"], "TJ") if self.si(0.4) else ([t], "Tj"))
             elif op == "d" and self.si():
@@ -571,7 +595,9 @@ class Pluma:
                 i += 1
             else:
                 # Los operandos de copy, index y roll tienen que seguir siendo enteros.
-                sal.append(self.numero(a, False) if num.match(a) and "." in a else a)
+                # Y sin `+` (26-12-2026): es legal, pero Poppler, Xpdf y Ghostscript no lo entienden en una función y
+                # la pierden entera, y que saliera o no lo decidía la semilla.
+                sal.append(self.numero(a, False, False) if num.match(a) and "." in a else a)
                 i += 1
         return " ".join(sal)
 
@@ -1647,7 +1673,7 @@ def gigapixel_params(semilla):
     fina = (r.randint(5, 75) / 100, r.randint(5, 75) / 100, 0.2, 0.2, c1, c2)
     prm = dict(frec=frec, col=tuple(col), calle=r.randint(400, 900), ruido=r.randrange(2**31), fondo=fondo,
                margen=r.randint(4, 7) / 100, piezas=piezas, fina=fina)
-    if gigapixel_mixto(semilla):
+    if con_mixto(semilla):
         # Franja lisa: filas enteras de un solo color, como los blancos de un escaneo. Siempre del mismo alto y fuera de
         # la zona fina.
         while True:
@@ -1934,26 +1960,7 @@ def bloque_literales(datos, desde):
     return sal[:total // 8 + 1].astype(np.uint8).tobytes(), total
 
 
-GIGAPIXEL_MIXTO_REG = os.path.join(RAIZ, "out", "gigapixel_mixto.json")
 GIGAPIXEL_FRANJA = 0.04  # alto de la franja lisa, en fracción de la imagen
-
-
-def gigapixel_mixto(semilla):
-    """Si el gigapixel de esa semilla lleva el Flate de varias clases y la franja lisa (desde el 26-12-2026)."""
-    if semilla is None or not os.path.exists(GIGAPIXEL_MIXTO_REG):
-        return False
-    return semilla in json.load(open(GIGAPIXEL_MIXTO_REG))
-
-
-def registrar_gigapixel_mixto(semilla):
-    """Lo apunta. Ojo: regenerar el gigapixel de una semilla de antes también la apunta."""
-    registro = json.load(open(GIGAPIXEL_MIXTO_REG)) if os.path.exists(GIGAPIXEL_MIXTO_REG) else []
-    if semilla not in registro:
-        os.makedirs(os.path.dirname(GIGAPIXEL_MIXTO_REG), exist_ok=True)
-        tmp = GIGAPIXEL_MIXTO_REG + ".tmp"
-        with open(tmp, "w") as f:
-            json.dump(sorted(registro + [semilla]), f)
-        os.replace(tmp, GIGAPIXEL_MIXTO_REG)
 
 
 GIGAPIXEL_FONDO = "0.10 0.12 0.16"
@@ -1977,8 +1984,6 @@ def gen_gigapixel(out, lado=46341, pluma=None):
     p = PDF(out, pluma=pluma)
     catalog, pages, page = p.ids(3)
     img = p.alloc()
-    if pluma:
-        registrar_gigapixel_mixto(pluma.semilla)
     prm = gigapixel_params(pluma.semilla if pluma else None)
     trozos = gigapixel_chunks(lado, prm=prm if pluma else None)
     dic = (f"/Type /XObject /Subtype /Image /Width {lado} /Height {lado} "
@@ -2450,6 +2455,11 @@ def oraculo_params(semilla, monstruo="oraculo"):
     if con_gemelos(semilla):
         prm["forma"] = r.choice([n for n, f in ORACULO_FORMAS.items() if f[3 if firm else 2]])
         prm["coef"] = r.randint(190, 210) / 100
+        if con_mixto(semilla):
+            # Siempre la misma: es la única de las tres que no se abarata con las reescrituras de la Pluma (|a - b| y
+            # |b - a| son lo mismo, pero hay que saberlo para ver que el paso se repite). Con las otras, H1st0ry y
+            # PelicanoPDF tardaban 0,07 s en vez de 4 en el firmamento: decidía la suerte de la semilla.
+            prm["forma"] = "celta"
         (cx, cy), anchos = ORACULO_FORMAS[prm["forma"]][3 if firm else 2]
         w = float(np.interp(prm["coef"], (1.9, 2.0, 2.1), anchos))
         x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - w / 2, cy + w / 2
@@ -3778,6 +3788,7 @@ def main():
     ap.add_argument("--hojas", type=int, default=PERGAMINO_HOJAS, help="pergamino: número de páginas")
     ap.add_argument("--paso", type=int, default=HELIPUERTO_PASO, help="helipuerto: rejilla de los puntos, en unidades")
     ap.add_argument("--semilla", type=int, help="cómo se escriben los PDFs (por defecto, una nueva al azar)")
+    ap.add_argument("--escritura", type=int, default=0, help="1: el doble, el mismo dibujo escrito de otra forma")
     a = ap.parse_args()
     semilla = secrets.randbelow(10 ** 9) if a.semilla is None else a.semilla
     print(f"Semilla {semilla} (para repetirlos: --semilla {semilla})")
@@ -3789,7 +3800,7 @@ def main():
         path = os.path.join(a.out, f"singularidad_{m}{a.sufijo}.pdf")
         print(f"Generando {path} ...", flush=True)
         t = time.time()
-        pluma = Pluma(semilla, m)
+        pluma = Pluma(semilla, m, a.escritura)
         if m == "fractal":
             gen_fractal(path, a.profundidad, a.curvas, pluma)
         elif m == "abismo":

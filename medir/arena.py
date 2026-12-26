@@ -872,9 +872,9 @@ def borrar_restos():
             os.remove(ruta)
 
 
-def sesion(lector, pdf, nombre, paginas, limite, carpeta):
-    fichero = os.path.join(PDFS_DIR, f'singularidad_{pdf}.pdf')
-    semilla = semilla_de(pdf)
+def sesion(lector, pdf, nombre, paginas, limite, carpeta, pdfs_dir=PDFS_DIR):
+    fichero = os.path.join(pdfs_dir, f'singularidad_{pdf}.pdf')
+    semilla = semilla_de_ruta(fichero)
     prefijo = os.path.join(ruta_medicion(lector, carpeta), pdf)
     cmd = comando(lector, fichero, prefijo, paginas)
     if cmd is None:
@@ -952,7 +952,7 @@ def sesion(lector, pdf, nombre, paginas, limite, carpeta):
         if p.get('paso') == 'pagina' and 's' in p:
             p.update(juzgar(f'{prefijo}_p{p.get("n")}.ppm', pdf, semilla, p.get('n')))
     dibujos = {str(n): huella(f'{prefijo}_p{n}.ppm') for n in paginas if os.path.exists(f'{prefijo}_p{n}.ppm')}
-    if semilla_de(pdf) != semilla:
+    if semilla_de_ruta(fichero) != semilla:
         raise SystemExit(f'{os.path.relpath(fichero, RAIZ)} ha cambiado de semilla mientras se medía a {lector}')
     codigo = proc.returncode
     if sin_memoria.is_set():
@@ -1024,7 +1024,8 @@ MONSTRUOS = {
                  'no basta con estirar la imagen. Dentro de la imagen hay una zona de ajedrez de un píxel, que reducida '
                  'promediando sale lisa; la respuesta calculada (reducción con filtro de caja) cuenta para la Fidelidad. '
                  'Las filas llevan predictor PNG, cada una con uno de sus cinco filtros, como las de cualquier '
-                 'exportador.',
+                 'exportador.'
+                 ' El fichero comprimido mezcla las clases de bloque que escribe cualquier compresor (rápidos, sin comprimir, con códigos fijos, sin repeticiones, uno solo de varios megas) y la imagen lleva una franja lisa que se comprime muchísimo, como los blancos de un escaneo: quien reparte la descompresión entre núcleos no puede dar por hecho cómo son los trozos.',
     'abismo': 'Una página de 381 km × 381 km (`/UserUnit 75000`, el máximo de la especificación). Plano urbano en '
               'quadtree con detalle a todos los niveles de zoom: 1,4 millones de manzanas en un único path, 1 millón '
               'de edificios y 1,4 millones de rótulos. Una cadena de zoom baja hasta celdas de ~0,1 mm, donde la '
@@ -1113,6 +1114,8 @@ TEXTO_LECTORES = """\
 **Qué se permite.** Cualquier técnica, mientras el dibujo salga bien: hilos, SIMD, JIT (aunque la App Store no lo deje en iOS: aquí se mide en macOS) y GPU, siempre que el adaptador devuelva los píxeles y el tiempo incluya leerlos de vuelta. Que la GPU no dé el mismo resultado byte a byte en otra máquina no importa: todos se miden en la misma, y la Fidelidad y los testigos ya admiten las diferencias de suavizado. Las rutas rápidas valen si comprueban sus condiciones y, si no se cumplen, vuelven al camino normal.
 
 **La semilla.** Cada ronda tiene una semilla que no se publica hasta después. Cambia el dibujo de cada monstruo (y su respuesta), los colores y los parámetros de las pruebas de conformidad, los tamaños de los casos de estabilidad y el lado al que se dibuja todo: 992 o 1008 px, nunca 1000, tan cerca que el coste no cambia. Nada se puede precalcular ni reconocer por su huella.
+
+**La prueba del doble.** Cada monstruo que un lector dibuja bien se le vuelve a dar escrito de otra forma: el mismo dibujo, con otros operadores, otro orden, otros nombres y otra envoltura. A un lector de verdad le da igual. Quien reconoce cómo escribimos nosotros los PDFs, en vez de leerlos, dibuja bien uno y mal el otro, y entonces ese monstruo es N/A. El tiempo que cuenta es el del primero.
 
 **Cómo se mide cada lector.** Cada uno tiene un adaptador en `medir/adaptadores/` que usa su librería directamente. Los lectores se buscan en `lectores/`, fuera de git.
 
@@ -1221,7 +1224,7 @@ def unir(veredicto, motivo):
     return f'{veredicto}. {motivo[:1].upper()}{motivo[1:]}'
 
 
-def valor_paso(r, veredictos, paso, n=None):
+def valor_paso(r, veredictos, paso, n=None, con_doble=True):
     """(clase, segundos, motivo) de un paso de la sesión r.
 
     clase: 'ok'; 'na' si falla o dibuja mal (motivo dice por qué; segundos, si llegó a terminar); 'limite' si no
@@ -1247,7 +1250,29 @@ def valor_paso(r, veredictos, paso, n=None):
         return 'na', ev['s'], 'Página en blanco' + (f'. Avisa: {aviso}' if aviso else '')
     if ev.get('testigo'):
         return 'na', ev['s'], ev['testigo']
+    mal = dobles().get(clave_doble(r), {}).get(str(n)) if paso == 'pagina' and con_doble else None
+    if mal:
+        return 'na', ev['s'], f'{MOTIVO_DOBLE}. {mal}'
     return 'ok', ev['s'], None
+
+
+# La prueba del doble (medir/doble.py, 26-12-2026): el mismo dibujo escrito de otra forma. Lo que solo sale bien escrito de una
+# de las dos no cuenta.
+DOBLES = os.path.join(MEDIR, 'doble.jsonl')
+MOTIVO_DOBLE = 'El mismo dibujo, escrito de otra forma en el PDF, no le sale bien'
+
+
+def clave_doble(r):
+    return r['lector'], r['semilla'], r.get('binario'), r['pdf'], r['sesion']
+
+
+@functools.lru_cache(maxsize=1)
+def dobles():
+    """{clave_doble: {página: None si el doble sale bien, o qué le pasa}}, de la última vez que se probó cada uno."""
+    if not os.path.exists(DOBLES):
+        return {}
+    with open(DOBLES) as f:
+        return {clave_doble(r): r['mal'] for r in map(json.loads, f)}
 
 
 # --------------------------------------------------------------------------------------------- testigos
@@ -1781,6 +1806,10 @@ def comprobar_mezclas(reg):
         faltan = [f'{pdf} ({ses})' for pdf, ses, _ in SESIONES if (l, pdf, ses) not in reg]
         if faltan:
             raise SystemExit(f'{l}: faltan {", ".join(faltan)} con su última semilla; hay que medirlos todos')
+        sin = [f'{r["pdf"]} ({r["sesion"]})' for k, r in reg.items() if k[0] == l and _generar().con_mixto(r['semilla'])
+               and valor_paso(r, {}, 'pagina', r['paginas'][0])[0] == 'ok' and clave_doble(r) not in dobles()]
+        if sin:
+            raise SystemExit(f'{l}: falta la prueba del doble en {", ".join(sin)}: python3 medir/doble.py medir --lectores {l}')
         suyos = {r.get('binario') for k, r in reg.items() if k[0] == l}
         if len(suyos) > 1:
             raise SystemExit(f'{l}: hay monstruos medidos con programas distintos ({", ".join(map(str, suyos))}); hay que '
@@ -2410,7 +2439,7 @@ def limpiar_medidas(args):
     """Las carpetas de MEDICIONES que no usa ningún resultado de los que se publican. Solo las lista, si no se pide
     --borrar: pueden ser de un PR que se está midiendo en su rama."""
     usadas = {(r['lector'], r.get('carpeta')) for r in ultimos().values()}
-    for nombre in ('paginas_corrientes.jsonl', 'internet.jsonl'):
+    for nombre in ('paginas_corrientes.jsonl', 'internet.jsonl', 'doble.jsonl'):
         ruta = os.path.join(MEDIR, nombre)
         if os.path.exists(ruta):
             with open(ruta) as f:
@@ -2434,6 +2463,8 @@ def ronda(args):
     lectores = [l for l in LECTORES if l not in SIN_MEDIR]
     medir(argparse.Namespace(lectores=lectores, pdfs=PDFS, sesiones=None, limite=args.limite))
     subprocess.run([sys.executable, os.path.join(MEDIR, 'referencia.py')], check=True)
+    subprocess.run([sys.executable, os.path.join(MEDIR, 'doble.py'), 'generar'], check=True)
+    subprocess.run([sys.executable, os.path.join(MEDIR, 'doble.py'), 'medir', '--lectores', *lectores], check=True)
     for gen, arnes in (('conforme.py', 'conformidad.py'), ('hostil.py', 'estabilidad.py')):
         subprocess.run([sys.executable, os.path.join(RAIZ, gen), 'todos', '--semilla', str(semilla)], check=True)
         subprocess.run([sys.executable, os.path.join(MEDIR, arnes), 'medir', '--lectores', *lectores], check=True)
