@@ -1045,6 +1045,8 @@
       puntos_nulos: "Milhares de pontos soltos com remate plano e união redonda num só path: não pintam nada.",
       color_inicial: "Cor inicial de cada espaço: preencher após `cs` sem `sc` (Separation, Indexed e DeviceCMYK).",
       bitshift: "Operador `bitshift` numa função de tipo 4, nos dois sentidos.",
+      funcion_mas: "Números com um `+` à frente numa função de tipo 4.",
+      funcion_not: "Operador `not` depois de uma comparação numa função de tipo 4.",
       funcion_grande: "Função de tipo 4 com contas que passam de 2^31.",
       smask_none: "Máscaras suaves seguidas: cada uma substitui a anterior e /SMask /None retira-a.",
       smask_solape: "Dois preenchimentos da mesma cor que se pisam sob uma máscara suave: são dois objetos.",

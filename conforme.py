@@ -2475,6 +2475,30 @@ def funcion_grande():
                   extra_obj={5: _stream(f, b"/FunctionType 4 /Domain [0 1] /Range [0 1 0 1 0 1]")})
 
 
+_MS_COLOR = (170, 60, 200)
+
+
+def funcion_mas():
+    """Números con un `+` delante en una función de tipo 4: la norma los admite (§7.3.3, con `+17` de ejemplo). Poppler, Xpdf
+    y Ghostscript solo esperan una cifra, un punto o un `-`, y pierden la función entera."""
+    f = b"{ +1 sub %s }" % b" ".join((b"+%.4f add" if i == 0 else b"+%.4f") % (v / 255) for i, v in enumerate(_MS_COLOR))
+    return pagina(b"/T cs 1 scn 0 0 200 200 re f", recursos=b"/ColorSpace << /T [/Separation /Tinta /DeviceRGB 5 0 R] >>",
+                  extra_obj={5: _stream(f, b"/FunctionType 4 /Domain [0 1] /Range [0 1 0 1 0 1]")})
+
+
+_NO_BIEN, _NO_MAL = (60, 170, 90), (200, 80, 220)
+
+
+def funcion_not():
+    """`not` detrás de una comparación, en una función de tipo 4 (§7.10.5, tabla 42): con un booleano es la negación lógica.
+    Ghostscript niega los bits, como si fuera un entero, y tanto `true not` como `false not` le salen ciertos."""
+    b, m = ([b"%.4f" % (v / 255) for v in c] for c in (_NO_BIEN, _NO_MAL))
+    f = (b"{ dup 0.5 ge not { %s } { %s } ifelse exch dup 0.5 lt not { %s } { %s } ifelse exch 0.5 gt not { %s } { %s } ifelse }"
+         % (m[0], b[0], b[1], m[1], m[2], b[2]))
+    return pagina(b"/T cs 1 scn 0 0 200 200 re f", recursos=b"/ColorSpace << /T [/Separation /Tinta /DeviceRGB 5 0 R] >>",
+                  extra_obj={5: _stream(f, b"/FunctionType 4 /Domain [0 1] /Range [0 1 0 1 0 1]")})
+
+
 _CZ_PRIMERO, _CZ_ULTIMO = (210, 60, 60), (60, 90, 210)
 
 
@@ -2757,6 +2781,7 @@ _GRUPOS = {
     "glifo_opuesto": ["_GD_FONDO", "_GD_TINTA"], "smask_none": ["_SN_FONDO", "_SN_IZQ", "_SN_DER"],
     "mascara_fina": ["_MF_FONDO", "_MF_IMG"],
     "type3_d0": ["_TD_PROPIO", "_TD_TEXTO", "_TD_FONDO"], "bm_lista": ["_BL_FONDO", "_BL_COLOR"], "fusion_papel": ["_FL_FONDO", "_FL_COLOR"], "bitshift": ["_BS"],
+    "funcion_mas": ["_MS_COLOR"], "funcion_not": ["_NO_BIEN", "_NO_MAL"],
     "funcion_grande": ["_FG"], "contenido_trozos": ["_CZ_PRIMERO", "_CZ_ULTIMO"], "fusion_no_separable": ["_NS_FONDO", "_NS_COLOR"],
     "smask_solape": ["_SS_FONDO", "_SS_COLOR"], "puntos_nulos": ["_PN_FONDO", "_PN_TINTA"],
     "patron_anidado": ["_PA_FONDO", "_PA_HIJO"],
@@ -2831,6 +2856,8 @@ def _malos(nombre):
     if nombre == "bitshift":
         r, g, b = _bs_color()
         return 25, [(r >> 3, g, b), (r, 255, b), (r, g, b >> 2)]
+    if nombre == "funcion_not":         # siempre cierto (Ghostscript), o sin negar
+        return 25, [(_NO_MAL[0], _NO_BIEN[1], _NO_MAL[2]), _NO_MAL]
     if nombre == "fusion_no_separable":     # los cuatro mal, o uno solo tratado como Normal
         bien = [_no_separable(m, _NS_FONDO, _NS_COLOR) for m in _NS_MODOS]
         return 17, [_NS_FONDO, _media(*[_no_separable(m, _NS_COLOR, _NS_FONDO) for m in _NS_MODOS]),
@@ -2967,6 +2994,8 @@ def _pruebas():
         "patron_anidado":   ("estructura", "Un mosaico relleno con otro que tiene huecos: por ellos se ve lo de debajo.", _media(_PA_FONDO, _PA_HIJO), patron_anidado),
         "color_inicial":    ("color", "Color inicial de cada espacio: rellenar tras `cs` sin `sc` (Separation, Indexed y DeviceCMYK).", _ci_objetivo(), color_inicial),
         "bitshift":         ("color", "Operador `bitshift` en una función de tipo 4, en los dos sentidos.", _bs_color(), bitshift),
+        "funcion_mas":      ("color", "Números con un `+` delante en una función de tipo 4.", _MS_COLOR, funcion_mas),
+        "funcion_not":      ("color", "Operador `not` detrás de una comparación en una función de tipo 4.", _NO_BIEN, funcion_not),
         "funcion_grande":   ("color", "Función de tipo 4 con cuentas que pasan de 2^31.", _FG, funcion_grande),
         "indexed_decode":   ("color", "Imagen con paleta y un /Decode que suma tres a cada índice.", _ID_COLOR, indexed_decode),
         "costura_larga":    ("color", "Función de tipo 3 que cose 1.500 tramos.", _CL_COLOR, costura_larga),

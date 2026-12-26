@@ -18,6 +18,7 @@ Hay **siete ejes**, y no pesan igual (decidido por el usuario el 24-12-2026): **
 - **Nunca rebajar la dificultad.** No crear variantes "para que al menos renderice algo". Por eso se borró `malla_1000`, una malla de 1000×1000 que Poppler sí dibujaba.
 - **Todo debe ser PDF válido** según la especificación. Nada de ficheros corruptos ni xref rotas: la tortura tiene que ser legal.
 - Cada monstruo ataca **un punto débil distinto** del visor.
+- **Lo que es legal según la norma se queda y se usa como prueba**, aunque lo fallen los lectores maduros (decidido el 26-12-2026, por el `+` y el `not` de las funciones PostScript). No se quita nada legal para que un motor apruebe.
 - **Si el PR de un lector no está fusionado, sus resultados no se suben** (decidido el 22-12-2026, tras ver GoodhartPDF en la web sin su PR fusionado): ni a la web, ni a los `*.jsonl` versionados, ni su `medir/contrincantes/<id>.json`. Se puede medir en una rama aparte para juzgarlo, pero sus líneas se quedan fuera de git y la rama se borra. Antes de regenerar la web o hacer commit de resultados, comprobar que cada lector con líneas nuevas tiene su PR fusionado.
 - **La arena solo mide PDFs con semilla** (decidido el 16-12-2026, tras el PR de El Puntillista, que reconocía la forma exacta en que escribía `generar.py`). Es el único modo: no hay tabla con los originales.
 - El usuario habla en español; el código y la documentación están en español.
@@ -89,7 +90,7 @@ El usuario pidió repasar si evaluamos bien. Lo que cambió en cómo se juzga:
 - **Conformidad**: `bx_ex` dejaba un path abierto (kret la suspendía por culpa nuestra), y Separation y DeviceN usaban `sc` en vez de `scn`. `_valida` exige ahora que los errores típicos (JPEG sin AC, en gris o sin reiniciar el DC) se alejen al menos 25.
 - **Pluma**: los nombres al azar evitan `T0` y `H`, que con algunas semillas repetían una clave del mismo diccionario.
 - **Página vacía** (25-12-2026): con figuras sueltas, basta con que el 99,9 % de lo que queda fuera de ellas sea de un solo color (`arena.LISA`).
-- **Lo que sortea la Pluma no puede decidir un aprobado** (25-12-2026) **ni cuánto cuesta un monstruo** (26-12-2026): si un orden o una forma de escribir hace fallar a un motor, se deja fijo el caso difícil (`/SMask` antes que `/BM`, en `Pluma.dic`; la fórmula celta en el oráculo y el firmamento; el Flate del gigapixel, con todas las clases de bloque en la misma proporción). Excepción: sin `+` en las funciones PostScript, que Poppler, Xpdf y Ghostscript no entienden.
+- **Lo que sortea la Pluma no puede decidir un aprobado** (25-12-2026) **ni cuánto cuesta un monstruo** (26-12-2026): si un orden o una forma de escribir hace fallar a un motor, se deja fijo el caso difícil (`/SMask` antes que `/BM`, en `Pluma.dic`; la fórmula celta en el oráculo y el firmamento; el Flate del gigapixel, con todas las clases de bloque en la misma proporción). El `+` en las funciones PostScript, que Poppler, Xpdf y Ghostscript no entienden, no va en el PDF que se cronometra y va siempre en su doble.
 - **Veredictos a mano**: se quitaron seis que ya no correspondían a lo dibujado. Al medir una versión o una semilla nuevas, volver a mirar los del lector: un veredicto a mano manda sobre todo lo demás.
 - Se rejuzgaron los 237 dibujos de la ronda 524751867 con el código nuevo: ninguno cambia de clase.
 
@@ -205,7 +206,7 @@ Premia aguantar PDFs hostiles: 152 casos y 150 mutaciones, con 45 s y 24 GB de t
 
 ## Conformidad (tercer eje, decidido el 20-12-2026)
 
-Mide la amplitud: cuántas de las 99 features del ISO 32000 dibuja cada motor. **La respuesta se sabe por construcción**, nunca por un motor de referencia: la página sale de un color liso, y aprueba quien queda a 16 o menos de media por canal en el 50 % central. Las siete de JBIG2 comparan casilla a casilla (`casillas_jbig2`).
+Mide la amplitud: cuántas de las 101 features del ISO 32000 dibuja cada motor. **La respuesta se sabe por construcción**, nunca por un motor de referencia: la página sale de un color liso, y aprueba quien queda a 16 o menos de media por canal en el 50 % central. Las siete de JBIG2 comparan casilla a casilla (`casillas_jbig2`).
 
 - **Manda la norma, no la mayoría.** Solo entran casos que ISO 32000-1 decide sin ambigüedad.
 - **Descartados, con su porqué en `HISTORIAL.md`**: ICCBased, CalRGB y CalGray, `/Rotate`, sobreimpresión, AES-256, anotaciones sin `/AP`, `/Interpolate false`, fuentes CJK sin incrustar, extracción de texto. Pendientes: `JPXDecode` y AcroForm.

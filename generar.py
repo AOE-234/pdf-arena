@@ -554,6 +554,8 @@ class Pluma:
         return [texto[a:b] for a, b in zip([0] + cortes, cortes + [len(texto)])]
 
     # ---- funciones PostScript de tipo 4
+    CON_MAS = ("add", "sub", "mul", "div", "mod", "and", "lt", "le", "gt", "ge", "exch")  # tras un número: puede llevar `+`
+
     def postscript(self, texto, p=0.35):
         """Cambia operadores por otros equivalentes. Nunca deja menos trabajo que el original."""
         t = re.findall(r"[{}]|[^\s{}]+", texto)
@@ -594,11 +596,14 @@ class Pluma:
                 sal += [{"lt": "ge", "ge": "lt", "gt": "le", "le": "gt"}[a], "not"]
                 i += 1
             else:
-                # Los operandos de copy, index y roll tienen que seguir siendo enteros.
-                # Y sin `+` (26-12-2026): es legal, pero Poppler, Xpdf y Ghostscript no lo entienden en una función y
-                # la pierden entera, y que saliera o no lo decidía la semilla.
+                # Los operandos de copy, index y roll tienen que seguir siendo enteros. El `+`, más abajo.
                 sal.append(self.numero(a, False, False) if num.match(a) and "." in a else a)
                 i += 1
+        if self.escritura:
+            # Un `+` delante de un número es legal (§7.3.3), y Poppler, Xpdf y Ghostscript no lo entienden en una función.
+            # Para que no lo decida la semilla: nunca en el PDF que se cronometra y siempre en su doble.
+            sal = ["+" + x if num.match(x) and x[0] not in "+-" and ("." in x or y in self.CON_MAS) else x
+                   for x, y in zip(sal, sal[1:] + [""])]
         return " ".join(sal)
 
 

@@ -1056,6 +1056,8 @@
       puntos_nulos: "同一个 path 里数千个平头、圆角连接的孤立点：什么也不该画。",
       color_inicial: "各颜色空间的初始颜色：`cs` 之后不带 `sc` 直接填充（Separation、Indexed 和 DeviceCMYK）。",
       bitshift: "Type 4 函数中的 `bitshift` 运算符，左右两个方向。",
+      funcion_mas: "Type 4 函数中带前置 `+` 的数字。",
+      funcion_not: "Type 4 函数中跟在比较之后的 `not` 运算符。",
       funcion_grande: "运算超过 2^31 的 Type 4 函数。",
       smask_none: "连续的软蒙版：每个取代前一个，/SMask /None 则将其移除。",
       smask_solape: "软蒙版下两个颜色相同、互相重叠的填充：它们是两个对象。",

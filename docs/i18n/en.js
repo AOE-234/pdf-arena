@@ -1045,6 +1045,8 @@
       puntos_nulos: "Thousands of loose dots with butt caps and round joins in a single path: they paint nothing.",
       color_inicial: "Initial color of each space: fill after `cs` without `sc` (Separation, Indexed and DeviceCMYK).",
       bitshift: "The `bitshift` operator in a type 4 function, both ways.",
+      funcion_mas: "Numbers with a leading `+` in a type 4 function.",
+      funcion_not: "The `not` operator after a comparison in a type 4 function.",
       funcion_grande: "Type 4 function with arithmetic that goes past 2^31.",
       smask_none: "Soft masks in a row: each one replaces the previous one and /SMask /None removes it.",
       smask_solape: "Two overlapping fills of the same color under a soft mask: they are two objects.",

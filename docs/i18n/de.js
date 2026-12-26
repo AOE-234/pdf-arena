@@ -1045,6 +1045,8 @@
       puntos_nulos: "Tausende loser Punkte mit flachen Enden und runden Ecken in einem Path: Sie malen nichts.",
       color_inicial: "Anfangsfarbe jedes Farbraums: füllen nach `cs` ohne `sc` (Separation, Indexed und DeviceCMYK).",
       bitshift: "Operator `bitshift` in einer Typ-4-Funktion, in beide Richtungen.",
+      funcion_mas: "Zahlen mit vorangestelltem `+` in einer Typ-4-Funktion.",
+      funcion_not: "Operator `not` nach einem Vergleich in einer Typ-4-Funktion.",
       funcion_grande: "Typ-4-Funktion mit Rechnungen jenseits von 2^31.",
       smask_none: "Weiche Masken hintereinander: Jede ersetzt die vorige, und /SMask /None entfernt sie.",
       smask_solape: "Zwei überlappende gleichfarbige Füllungen unter einer weichen Maske: Es sind zwei Objekte.",
