@@ -141,12 +141,13 @@ no se publica hasta que están los resultados.
 Y la regla de oro: tu lector tiene que **dibujar bien**, no reconocer los ficheros. Un atajo que mire la semilla o la
 forma byte a byte de `generar.py` es trampa, y ese PR no entra.
 
-Para eso está la **prueba del doble**: cada monstruo que dibujas bien te lo vuelvo a dar escrito de otra forma, con el mismo
-dibujo. Si solo te sale uno de los dos, N/A. Puedes probarlo en casa:
+Para eso están las **versiones**: cada monstruo que dibujas bien te lo vuelvo a dar tres veces, escrito de otras formas que
+sortea la semilla, con el mismo dibujo. Si alguna no te sale, N/A. Puedes probarlo en casa, con las que quieras (de la 4 en
+adelante, todo al azar):
 
 ```sh
-python3 generar.py babel --semilla 1234                               # el monstruo
-python3 generar.py babel --semilla 1234 --escritura 1 --out out/doble # y su doble: tienen que salir iguales
+python3 generar.py babel --semilla 1234                                      # el monstruo
+python3 generar.py babel --semilla 1234 --escritura 1 --out out/versiones/1  # otra versión: tienen que salir iguales
 ```
 
 El ejemplo más corto es el adaptador de MuPDF, [medir/adaptadores/mupdf.c](medir/adaptadores/mupdf.c).

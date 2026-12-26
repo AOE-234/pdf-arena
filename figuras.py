@@ -265,22 +265,62 @@ def _junta(a, b):
         a.setdefault(cat, {}).update(d)
 
 
-def envoltura(pluma, monstruo, pagina):
-    """Cómo se escribe lo que envuelve al monstruo (desde el 26-12-2026): antes era siempre `W* n q 1 1 1 rg ... f Q`, y
-    con buscar eso un lector sabía que el PDF era nuestro (Thorpedf 1.1.0). Cada rasgo tiene dos formas equivalentes, que
-    dibujan lo mismo; el doble del monstruo (Pluma.escritura) lleva siempre la contraria en todos."""
-    r = random.Random(f"{pluma.semilla}:{monstruo}:{pagina}:envoltura")
-    rasgos = ("fuera",        # qué figuras de encima van en el Form: las de EN_FORM o las otras
-              "pinta",        # el fondo blanco se pinta con el mismo path del recorte (`W* f*`) o aparte
-              "al_final",     # el contorno de la página, detrás de los agujeros
-              "grande",       # y saliéndose de la página
-              "gris",         # el blanco, `1 g`
-              "doble_q")      # un `q` más alrededor del monstruo
-    e = {k: r.random() < 0.5 for k in rasgos}
-    # Los dos que hacen perder a algún lector su camino rápido no se sortean: con reloj, siempre la forma difícil (Teseo
-    # pasa de 0,3 a 13 s en el abismo con `doble_q` y de 0,1 a 4 en la malla con `pinta`).
-    e["pinta"] = e["doble_q"] = True
-    return {k: v != bool(pluma.escritura % 2) for k, v in e.items()}
+# Las versiones de un monstruo (26-12-2026): el mismo dibujo, escrito de muchas formas. La 0 es la que se cronometra; las demás
+# (Pluma.escritura) las tiene que dibujar bien también quien quiera el monstruo. Todo es equivalente según la norma.
+ENVOLTURA = ("fuera",        # qué figuras de encima van en el Form: las de EN_FORM o las otras
+             "pinta",        # el fondo blanco se pinta con el mismo path del recorte (`W* f*`) o aparte
+             "al_final",     # el contorno de la página, detrás de los agujeros
+             "grande",       # y saliéndose de la página
+             "gris",         # el blanco, `1 g`
+             "doble_q")      # un `q` más alrededor del monstruo
+RASGOS = ENVOLTURA + (       # y, solo en las versiones:
+    "octogono",              # otro recorte, un octógono en el que cabe la página entera: no recorta nada
+    "estado",                # el estado gráfico, puesto a lo que ya valía, y contenido marcado alrededor
+    "escala",                # una `cm` que duplica y otra que lo deshace
+    "trozos",                # el contenido, en cuarenta streams en vez de cuatro como mucho
+    "ascii85")               # y con /ASCII85Decode encima del Flate
+FORMAS = ("suelto", "form", "grupo")    # el monstruo, en la página, en un Form o en un Form que es grupo de transparencia
+VERSIONES = 3
+
+
+def envoltura(pluma, monstruo, pagina=1):
+    """Los rasgos con que se escribe lo que envuelve al monstruo: antes era siempre `W* n q 1 1 1 rg ... f Q`, y con buscar
+    eso un lector sabía que el PDF era nuestro (Thorpedf 1.1.0).
+
+    La semilla sortea cómo se combinan, pero no cuáles tocan: entre las tres versiones, cada rasgo sale puesto y sin poner, y el
+    monstruo va suelto, en un Form y en un grupo. Así nadie tiene una ronda fácil por suerte. De la 4 en adelante, todo al
+    azar: es para buscar qué hace lento o tumba a un lector (medir/versiones.py buscar)."""
+    v = pluma.escritura
+    if not v:
+        r = random.Random(f"{pluma.semilla}:{monstruo}:{pagina}:envoltura")
+        e = {k: r.random() < 0.5 for k in ENVOLTURA}
+        # Los dos que hacen perder a algún lector su camino rápido no se sortean: con reloj, siempre la forma difícil (Teseo
+        # pasa de 0,3 a 13 s en el abismo con `doble_q` y de 0,1 a 4 en la malla con `pinta`).
+        e["pinta"] = e["doble_q"] = True
+        return {**e, **dict.fromkeys(RASGOS[len(ENVOLTURA):], False), "forma": "suelto"}
+    if v > VERSIONES:
+        r = random.Random(f"{pluma.semilla}:{monstruo}:busca:{v}")
+        return {**{k: r.random() < 0.5 for k in RASGOS}, "forma": r.choice(FORMAS)}
+    r = random.Random(f"{pluma.semilla}:{monstruo}:versiones")
+    una, otra = ({k: r.random() < 0.5 for k in RASGOS} for _ in range(2))
+    formas = r.sample(FORMAS, 3)
+    return {**({k: not x for k, x in una.items()} if v == 2 else una if v == 1 else otra), "forma": formas[v - 1]}
+
+
+def neutros(e, caja):
+    """Lo que ponen delante y detrás del monstruo los rasgos que no cambian nada: (ini, fin)."""
+    (x0, y0, x1, _), ini, fin = caja, [], []
+    if e["octogono"]:
+        lado = x1 - x0
+        v = [(x0 + lado * (0.5 + 1.1 * a), y0 + lado * (0.5 + 1.1 * b))
+             for a, b in ((-1, -0.5), (-0.5, -1), (0.5, -1), (1, -0.5), (1, 0.5), (0.5, 1), (-0.5, 1), (-1, 0.5))]
+        ini.append(" ".join(f"{co.nums(*p)} {'l' if i else 'm'}" for i, p in enumerate(v)) + " h W n")
+    if e["escala"]:
+        ini.append("2 0 0 2 0 0 cm 0.5 0 0 0.5 0 0 cm")
+    if e["estado"]:
+        ini.append("/RelativeColorimetric ri 1 w 0 J 0 j 10 M [] 0 d /Span << /Lang (es) >> BDC BT ET")
+        fin.append("EMC")
+    return " ".join(ini), " ".join(fin)
 
 
 def _reescribir(pdf, ops, e):
@@ -291,7 +331,7 @@ def _reescribir(pdf, ops, e):
     return pdf.pluma.escribir(pdf.pluma.variar(pdf.pluma.operaciones(texto), girar=False))
 
 
-def _envolver(pdf, e, ir, volver, c0, ancho, agujeros, antes, despues):
+def _envolver(pdf, e, ir, volver, c0, ancho, agujeros, antes, despues, caja):
     """Lo que va antes y después del monstruo, según `envoltura`."""
     # Las figuras no se tocan entre sí: el orden da igual, y el Form va en cualquier sitio entre ellas.
     antes, despues = (pdf.pluma.r.sample(x, len(x)) for x in (antes, despues))
@@ -303,10 +343,10 @@ def _envolver(pdf, e, ir, volver, c0, ancho, agujeros, antes, despues):
     blanco = "1 g" if e["gris"] else "1 1 1 rg"
     # Con `pinta`, el color vuelve al del principio (negro en DeviceGray): el monstruo puede contar con él.
     recorte = f"{blanco} {camino} W* f* 0 g" if e["pinta"] else f"{camino} W* n q {blanco} {pagina_re} f Q"
-    mas = e["doble_q"]
+    mas, (ini_n, fin_n) = e["doble_q"], neutros(e, caja)
     ini = _reescribir(pdf, [f"q {ir}{co.nums(*c0)} rg {pagina_re} f", *antes, "Q", f"q {ir}{recorte}{volver}"
-                            + (" q" if mas else "")], e)
-    fin = _reescribir(pdf, [("Q " if mas else "") + f"Q q {ir}", *despues, "Q"], e)
+                            + (" q" if mas else "") + (f" {ini_n}" if ini_n else "")], e)
+    fin = _reescribir(pdf, [(f"{fin_n} " if fin_n else "") + ("Q " if mas else "") + f"Q q {ir}", *despues, "Q"], e)
     return ini + "\n", "\n" + fin + "\n"
 
 
@@ -337,7 +377,7 @@ def escribir(pdf, monstruo, ancho, caja, recursos, pagina=1):
     _junta(rec, {"/XObject": {nombre: f"{fm} 0 R"}})
     volver = f" 1 0 0 1 {co.nums(-x0, -y0)} cm" if ir else ""
     if mixto:
-        ini, fin = _envolver(pdf, e, ir, volver, c0, ancho, agujeros, antes, [*despues, f"{nombre} Do"])
+        ini, fin = _envolver(pdf, e, ir, volver, c0, ancho, agujeros, antes, [*despues, f"{nombre} Do"], caja)
         return ini, fin, mezclar(recursos, rec)
     ini = "\n".join([f"q {ir}{co.nums(*c0)} rg {pagina_re} f", *antes, "Q",
                      # el recorte sigue puesto mientras dibuja el monstruo; el color y la matriz, no

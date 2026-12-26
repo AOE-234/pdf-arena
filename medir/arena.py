@@ -1125,7 +1125,7 @@ TEXTO_LECTORES = """\
 
 **La semilla.** Cada ronda tiene una semilla que no se publica hasta después. Cambia el dibujo de cada monstruo (y su respuesta), los colores y los parámetros de las pruebas de conformidad, los tamaños de los casos de estabilidad y el lado al que se dibuja todo: 992 o 1008 px, nunca 1000, tan cerca que el coste no cambia. Nada se puede precalcular ni reconocer por su huella.
 
-**La prueba del doble.** Cada monstruo que un lector dibuja bien se le vuelve a dar escrito de otra forma: el mismo dibujo, con otros operadores, otro orden, otros nombres y otra envoltura. A un lector de verdad le da igual. Quien reconoce cómo escribimos nosotros los PDFs, en vez de leerlos, dibuja bien uno y mal el otro, y entonces ese monstruo es N/A. El tiempo que cuenta es el del primero.
+**Las mil caras de cada monstruo.** Cada monstruo que un lector dibuja bien se le vuelve a dar tres veces, escrito de otras formas que sortea la semilla: el mismo dibujo, con otros operadores, otro orden, otros nombres, otra envoltura, repartido en más trozos o metido en un formulario o en un grupo. A un lector de verdad le da igual. Quien reconoce cómo escribimos nosotros los PDFs, en vez de leerlos, tropieza con alguna, y entonces ese monstruo es N/A. El tiempo que cuenta es el del original.
 
 **Cómo se mide cada lector.** Cada uno tiene un adaptador en `medir/adaptadores/` que usa su librería directamente. Los lectores se buscan en `lectores/`, fuera de git.
 
@@ -1235,7 +1235,7 @@ def unir(veredicto, motivo):
     return f'{veredicto}. {motivo[:1].upper()}{motivo[1:]}'
 
 
-def valor_paso(r, veredictos, paso, n=None, con_doble=True):
+def valor_paso(r, veredictos, paso, n=None, con_versiones=True):
     """(clase, segundos, motivo) de un paso de la sesión r.
 
     clase: 'ok'; 'na' si falla o dibuja mal (motivo dice por qué; segundos, si llegó a terminar); 'limite' si no
@@ -1261,29 +1261,32 @@ def valor_paso(r, veredictos, paso, n=None, con_doble=True):
         return 'na', ev['s'], 'Página en blanco' + (f'. Avisa: {aviso}' if aviso else '')
     if ev.get('testigo'):
         return 'na', ev['s'], ev['testigo']
-    mal = dobles().get(clave_doble(r), {}).get(str(n)) if paso == 'pagina' and con_doble else None
+    mal = next((m for v in versiones().get(clave_version(r), {}).values() if (m := v['mal'].get(str(n)))), None) \
+        if paso == 'pagina' and con_versiones else None
     if mal:
         return 'na', ev['s'], f'{MOTIVO_DOBLE}. {mal}'
     return 'ok', ev['s'], None
 
 
-# La prueba del doble (medir/doble.py, 26-12-2026): el mismo dibujo escrito de otra forma. Lo que solo sale bien escrito de una
-# de las dos no cuenta.
-DOBLES = os.path.join(MEDIR, 'doble.jsonl')
+# Las versiones de cada monstruo (medir/versiones.py, 26-12-2026): el mismo dibujo escrito de otras formas. Lo que no sale bien
+# en todas no cuenta.
+VERSIONES = os.path.join(MEDIR, 'versiones.jsonl')
 MOTIVO_DOBLE = 'El mismo dibujo, escrito de otra forma en el PDF, no le sale bien'
 
 
-def clave_doble(r):
+def clave_version(r):
     return r['lector'], r['semilla'], r.get('binario'), r['pdf'], r['sesion']
 
 
 @functools.lru_cache(maxsize=1)
-def dobles():
-    """{clave_doble: {página: None si el doble sale bien, o qué le pasa}}, de la última vez que se probó cada uno."""
-    if not os.path.exists(DOBLES):
-        return {}
-    with open(DOBLES) as f:
-        return {clave_doble(r): r['mal'] for r in map(json.loads, f)}
+def versiones():
+    """{clave_version: {versión: su línea}}, de la última vez que se probó cada una."""
+    sal = {}
+    if os.path.exists(VERSIONES):
+        with open(VERSIONES) as f:
+            for r in map(json.loads, f):
+                sal.setdefault(clave_version(r), {})[r['version']] = r
+    return sal
 
 
 # --------------------------------------------------------------------------------------------- testigos
@@ -1813,14 +1816,17 @@ def cargar_veredictos():
 def comprobar_mezclas(reg):
     """Se para si los resultados de un lector vienen de dos programas distintos (serían dos versiones en la misma fila) o
     si le faltan pruebas: solo cuentan las de su última semilla, y con medir una suelta desaparecerían las demás."""
+    _generar()
+    import figuras
     for l in lectores_medidos(reg):
         faltan = [f'{pdf} ({ses})' for pdf, ses, _ in SESIONES if (l, pdf, ses) not in reg]
         if faltan:
             raise SystemExit(f'{l}: faltan {", ".join(faltan)} con su última semilla; hay que medirlos todos')
         sin = [f'{r["pdf"]} ({r["sesion"]})' for k, r in reg.items() if k[0] == l and _generar().con_mixto(r['semilla'])
-               and valor_paso(r, {}, 'pagina', r['paginas'][0])[0] == 'ok' and clave_doble(r) not in dobles()]
+               and valor_paso(r, {}, 'pagina', r['paginas'][0])[0] == 'ok'
+               and len(versiones().get(clave_version(r), {})) < figuras.VERSIONES]
         if sin:
-            raise SystemExit(f'{l}: falta la prueba del doble en {", ".join(sin)}: python3 medir/doble.py medir --lectores {l}')
+            raise SystemExit(f'{l}: faltan sus versiones en {", ".join(sin)}: python3 medir/versiones.py medir --lectores {l}')
         suyos = {r.get('binario') for k, r in reg.items() if k[0] == l}
         if len(suyos) > 1:
             raise SystemExit(f'{l}: hay monstruos medidos con programas distintos ({", ".join(map(str, suyos))}); hay que '
@@ -2450,11 +2456,11 @@ def limpiar_medidas(args):
     """Las carpetas de MEDICIONES que no usa ningún resultado de los que se publican. Solo las lista, si no se pide
     --borrar: pueden ser de un PR que se está midiendo en su rama."""
     usadas = {(r['lector'], r.get('carpeta')) for r in ultimos().values()}
-    for nombre in ('paginas_corrientes.jsonl', 'internet.jsonl', 'doble.jsonl'):
+    for nombre in ('paginas_corrientes.jsonl', 'internet.jsonl', 'versiones.jsonl'):
         ruta = os.path.join(MEDIR, nombre)
         if os.path.exists(ruta):
             with open(ruta) as f:
-                usadas |= {(r['lector'], r.get('carpeta')) for r in map(json.loads, f)}
+                usadas |= {(r['lector'], (r.get('carpeta') or '').split('/')[0]) for r in map(json.loads, f)}  # versiones: x/1
     sobran = [d for d in sorted(glob.glob(os.path.join(MEDICIONES, '*', '*')))
               if tuple(d.split(os.sep)[-2:]) not in usadas]
     for d in sobran:
@@ -2474,8 +2480,8 @@ def ronda(args):
     lectores = [l for l in LECTORES if l not in SIN_MEDIR]
     medir(argparse.Namespace(lectores=lectores, pdfs=PDFS, sesiones=None, limite=args.limite))
     subprocess.run([sys.executable, os.path.join(MEDIR, 'referencia.py')], check=True)
-    subprocess.run([sys.executable, os.path.join(MEDIR, 'doble.py'), 'generar'], check=True)
-    subprocess.run([sys.executable, os.path.join(MEDIR, 'doble.py'), 'medir', '--lectores', *lectores], check=True)
+    subprocess.run([sys.executable, os.path.join(MEDIR, 'versiones.py'), 'generar'], check=True)
+    subprocess.run([sys.executable, os.path.join(MEDIR, 'versiones.py'), 'medir', '--lectores', *lectores], check=True)
     for gen, arnes in (('conforme.py', 'conformidad.py'), ('hostil.py', 'estabilidad.py')):
         subprocess.run([sys.executable, os.path.join(RAIZ, gen), 'todos', '--semilla', str(semilla)], check=True)
         subprocess.run([sys.executable, os.path.join(MEDIR, arnes), 'medir', '--lectores', *lectores], check=True)
