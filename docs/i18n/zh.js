@@ -655,6 +655,7 @@
       goodhartpdf: 'C11 自研引擎，每个怪兽一条快速通道，外加一个兜底的通用解释器',
       emipdf: "C 语言自研引擎，MuPDF 作后备",
       lince: "用 Rust 自研的引擎，只用标准库",
+      orwinkpdf: "用 C++23 自研的引擎，无依赖",
     },
 
     metodo: {
@@ -716,6 +717,7 @@
         '- **ASSCII**（作者 [@LarryWalters_](https://x.com/LarryWalters_)）：一款恶搞阅读器，C 写的，基于 MuPDF 1.28.7，在 `medir/adaptadores/asscii/`。MuPDF 负责解释页面，再由一个自制设备把它转成 80 × 40 个 ASCII 字符，每个字符两种 ANSI 256 色；从头到尾不光栅化。为了参赛，每个字符用它的 8 × 8 字形画出来再放大到 1000 px，所以它所有测试都是 N/A：这是 ASCII 艺术，不是页面的图像。',
         '- **[BloodPDF](https://github.com/ikurotime/blood-pdf)**：用 Blood 0.0.19（MIT）自研引擎，不依赖 MuPDF 或 PDFium；解析器基于 Anomaly 的 `pkg/pdf`（MIT），并加入 RC4/AES-128 加密和限制，唯一依赖是 Anomaly 的 `pkg/image`（MIT，用于 JPEG）。CMake 从固定提交下载源码，并用 Blood 0.0.19（PATH 中的版本或 GitHub 官方二进制，SHA-256 已固定）编译；其 `bloodpdf` 二进制本身就是适配器。它的 CCITT 解码器和曲面片网格移植自 Anacleto（MIT），JPEG 2000 和 JBIG2 解码器移植自 pdf.js（Apache-2.0）。使用所有核心绘制。它为本竞技场的活儿准备了快速路径，其中三条（超过 200,000 段的 path、重复的裁剪和零散的点）没有检查全部条件：出了这里，可能会丢掉一部分图形。未嵌入的 14 种标准字体用其真实度量以方框近似。',
         '- **[lectorJavaPhpero](medir/adaptadores/lectorjavaphpero/README.md)**：自研引擎，不依赖 MuPDF 或 PDFium，也没有任何依赖，由 PHP 和 Java 分工，谁也离不开谁：PHP 打开文档（xref、对象、加密、页面和字体），Java 解释内容并绘制，每个对象、每个字母都通过管道向 PHP 要。测量时两个进程一起算：时间包含启动 Java 虚拟机。绘制时用上所有核心。',
+        '- **[OrwinkPDF](https://github.com/dafmdev/orwinkpdf)** （作者 [dafmdev](https://github.com/dafmdev)）：用 C++23 自研的引擎（MIT），不含 MuPDF 和 PDFium，也没有外部依赖（只用标准库和 POSIX）：解析器、扁平 XRef 表和页面树并行索引、带向量化 PNG 反滤波的增量 Inflate 解压、自写的编解码器（JPEG、CCITT、JBIG2；JPEG 2000 还没有）、RC4/AES 加密、字体（TrueType、CFF、Type 1、Type 3、CID/Type0）、编译成 SSA 寄存器的 PostScript 4 型函数（快速求值器只在有 AVX2 时可用，苹果芯片的 Mac 上没有）、渐变、透明，以及按覆盖面积计算的并行光栅化器。CMake 按适配器里固定的标签下载并编译；它的二进制 `orwinkpdf` 本身就是适配器。',
         '',
       ].join('\n'),
     },
@@ -724,6 +726,7 @@
       "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien": "同一张图，在 PDF 里换个写法就画不对了",
       "Página a medias: el lector avisa de que se le acabó el tiempo": "页面只画了一半：阅读器自己承认时间用完了",
       "Solo dibuja una franja de las mallas, abajo: el resto de la página sale en blanco": "只画出了网格最下面的一条，页面其余部分是空白",
+      "La malla de encima, en modo Hue, sale en grises: se pierden los colores en casi toda la página": "上层网格用的是 Hue 模式，画出来却是灰的：几乎整页都丢了颜色",
       "No sale el fractal: solo están la hoja grande de muestra y las figuras sueltas": "分形没有画出来：只有那片放大的样本叶子和零散图形",
       'se tarda demasiado': '太慢了，等不起',
       'Presupuesto agotado (rasterizado)': '预算耗尽（光栅化）',
@@ -949,6 +952,7 @@
     },
 
     notasEst: {
+      orwinkpdf: "v0.1.1（PR #144）扛住了全部 152 个用例和模糊测试（150/150）；用 ASan 和 UBSan 时，152 个全过，模糊测试 149/150（把无穷大转成整数，render.cpp:720）。审查中另写恶意 PDF 验证：表或 CMap 指到文件之外的字体、霍夫曼码过多或表过多的 JPEG、被截短的 ICC 配置文件，以及索引离谱的 Type 1 字体，都会让它越界访问内存。另外，它偶尔会死在正常的 PDF 上：线程池用来通知的互斥锁可能已经不存在了（base.hpp）。",
       lince: "97afc09（PR #143）扛住了全部 152 个用例和模糊测试（150/150）。审查中发现并已验证：一个极小的 JPEG 2000，头部盒子层层嵌套几千层，会让它栈溢出；单元格互相重叠的平铺图案画 120 次，或者同一个软蒙版用 7,000 次，它几秒内就会要 8 GB 以上的内存。",
       emipdf: "v1.0.0（PR #130）扛住了全部 152 个用例和模糊测试（150/150），在 ASan 和 UBSan 下也一样。审查中发现并已验证：96 个平铺图案连成一串，每个都要穿过 31 层表单，会让它栈溢出而崩溃（tile.c:592 和 741：两个上限单独看都没问题，但会相乘）。竞技场自己的 gigapixel 也会让它崩溃：它的引擎读不了，交给 MuPDF，而后者在打开时崩溃。",
       sioyek: "它会在 ocmd_cadena（十万个链式可选图层）上崩溃。",

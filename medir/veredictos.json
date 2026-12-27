@@ -52,5 +52,6 @@
  "legio:guiones:1": "Pinta las líneas continuas y se pierde el dibujo: con guiones más gruesos sí respeta la proporción de guion y hueco",
  "pdfjs:malla:1": "Mezcla mal las dos mallas cuando el diccionario lleva /SMask antes que /BM: sale una translúcida encima de la otra. El orden de las claves no significa nada en un PDF",
  "corchete:guiones:1": "Pinta las líneas continuas y se pierde el dibujo: con guiones más gruesos sí respeta la proporción de guion y hueco",
- "corchete:malla:1": "Solo dibuja una franja de las mallas, abajo: el resto de la página sale en blanco"
+ "corchete:malla:1": "Solo dibuja una franja de las mallas, abajo: el resto de la página sale en blanco",
+ "orwinkpdf:malla:1": "La malla de encima, en modo Hue, sale en grises: se pierden los colores en casi toda la página"
 }
