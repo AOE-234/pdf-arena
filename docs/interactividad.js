@@ -338,7 +338,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "h1st0ry",
-   "nombre": "H1st0ry 0.1.8",
+   "nombre": "H1st0ry 0.1.10",
    "nota": "motor propio en Rust, sin dependencias",
    "autor": "felipe9962",
    "emoji": null
@@ -2367,20 +2367,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "h1st0ry": {
-   "inter": 0.9584,
+   "inter": 0.9767,
    "ms": {
-    "pasar": 2.48,
-    "abrir": 4.73,
-    "ampliar": 8.04,
-    "scroll": 1.99,
-    "salto": 2.36,
-    "zoom": 5.95,
-    "gigante": 259.62
+    "pasar": 1.81,
+    "abrir": 3.38,
+    "ampliar": 6.31,
+    "scroll": 2.17,
+    "salto": 2.63,
+    "zoom": 4.69,
+    "gigante": 666.45
    },
    "p90": {
-    "pasar": 8.65,
-    "abrir": 15.38,
-    "ampliar": 21.94
+    "pasar": 6.32,
+    "abrir": 13.0,
+    "ampliar": 18.21
    },
    "malas": {
     "pasar": [
@@ -2397,16 +2397,16 @@ window.ARENA_INTERACTIVIDAD = {
     ]
    },
    "notas": {
-    "pasar": 0.9458,
-    "abrir": 0.9472,
-    "ampliar": 0.9407,
-    "scroll": 1.0,
+    "pasar": 0.9869,
+    "abrir": 0.9802,
+    "ampliar": 0.9969,
+    "scroll": 0.9747,
     "salto": 1.0,
     "zoom": 1.0,
-    "gigante": 1.0
+    "gigante": 0.796
    },
-   "abrir": 0.18,
-   "zoom1000": 2.36,
+   "abrir": 0.69,
+   "zoom1000": 2.5,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",

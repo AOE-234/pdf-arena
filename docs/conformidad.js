@@ -802,7 +802,7 @@ window.ARENA_CONFORMIDAD = {
   },
   {
    "id": "h1st0ry",
-   "nombre": "H1st0ry 0.1.8",
+   "nombre": "H1st0ry 0.1.10",
    "nota": "motor propio en Rust, sin dependencias",
    "autor": "felipe9962",
    "emoji": null
