@@ -5,7 +5,7 @@ un Form o de un grupo, en muchos streams... (generar.py --escritura 1, 2 y 3; el
 la diferencia; quien reconoce cómo escribimos nosotros nuestros PDFs, sí. Si alguna no le sale bien, N/A.
 
 Nace de Thorpedf 1.1.0 (PR n.º 118), que buscaba en el PDF cómo empieza nuestra envoltura para elegir su motor bueno. Hay que
-acabar en el doble del límite. La web enseña el tiempo de la más lenta, así que se mide como el original: con el Mac quieto.
+acabar en el límite del original (`arena.limite_version`). La web enseña el tiempo de la más lenta, así que se mide como el original: con el Mac quieto.
 
   python3 medir/versiones.py generar                # las versiones de los PDFs de out/, en out/versiones/<n>/ (~20 min)
   python3 medir/versiones.py medir [--lectores ...] # después de `arena.py medir` y de `referencia.py`
@@ -31,7 +31,6 @@ import figuras  # noqa: E402
 
 VERSIONES_DIR = os.path.join(RAIZ, 'out', 'versiones')
 VERSIONES = range(1, figuras.VERSIONES + 1)
-LIMITE = 2 * arena.LIMITE
 # Lo que se puede alejar un dibujo del otro. Son el mismo: los lectores honrados quedan a menos de 1, y lo que cambia es el
 # suavizado de los bordes o, en el oráculo, el último bit de cada cuenta.
 UMBRAL = 8
@@ -68,7 +67,7 @@ def comparar(r, d, n):
     """Qué le pasa a la versión `d` de la sesión `r` en la página n, o None si sale tan bien como el original."""
     clase, _, motivo = arena.valor_paso(d, {}, 'pagina', n, con_versiones=False)
     if clase == 'limite':
-        return f'No acaba en {LIMITE} segundos'
+        return f'No acaba en {d["limite"]:.0f} segundos'
     if clase != 'ok':
         return motivo
     suyo, otro = arena.dibujo(r, n), arena.dibujo(d, n)
@@ -111,7 +110,7 @@ def medir(args):
 def una_version(lector, r, pdf, nombre, paginas, buenas, v, suya):
     # Cada versión, en su carpeta: los dibujos se llaman igual.
     os.makedirs(os.path.join(arena.ruta_medicion(lector, suya), str(v)), exist_ok=True)
-    d = arena.sesion(lector, pdf, nombre, paginas, LIMITE, os.path.join(suya, str(v)), carpeta(v))
+    d = arena.sesion(lector, pdf, nombre, paginas, arena.limite_version(r['real']), os.path.join(suya, str(v)), carpeta(v))
     if (d['semilla'], d.get('binario')) != (r['semilla'], r.get('binario')):
         raise SystemExit(f'{lector}: el programa o las versiones no son los de su medición (semilla {r["semilla"]}): {pdf}')
     d['version'], d['lejos'] = v, {}
@@ -165,7 +164,7 @@ def buscar(args):
                             str(v), '--out', tmp], check=True, stdout=subprocess.DEVNULL)
             pref = os.path.join(tmp, 'dibujo')
             pdf = os.path.join(tmp, f'singularidad_{args.pdf}.pdf')
-            estado, _, real, _, rss, _ = estabilidad.ejecutar(arena.comando(args.lector, pdf, pref, [1]), LIMITE)
+            estado, _, real, _, rss, _ = estabilidad.ejecutar(arena.comando(args.lector, pdf, pref, [1]), arena.limite_version(r['real']))
             ppm = pref + '_p1.ppm'
             dif = arena.diferencia(ppm, args.pdf, 1, semilla) if os.path.exists(ppm) else None
             e = figuras.envoltura(argparse.Namespace(semilla=semilla, escritura=v), args.pdf)

@@ -1285,8 +1285,22 @@ def versiones():
     if os.path.exists(VERSIONES):
         with open(VERSIONES) as f:
             for r in map(json.loads, f):
-                sal.setdefault(clave_version(r), {})[r['version']] = r
+                sal.setdefault(clave_version(r), {})[r['version']] = version_al_limite(r)
     return sal
+
+
+def limite_version(original):
+    """Los segundos que tiene una versión: los del original o, si ya va justo, el doble de lo que tarda él. Sin eso, a
+    Ghostscript le quitarían la malla 0,2 s de ruido (89,9 el original y 90,1 una versión)."""
+    return max(LIMITE, 2 * original)
+
+
+def version_al_limite(r):
+    """La línea `r` de una versión, juzgada con el límite de hoy aunque se midiera con más margen (hasta el 27-12-2026, 180 s)."""
+    tope = limite_version(r['original'])
+    tarde = [n for n, m in r['mal'].items() if (r['tiempos'].get(n) or 0) > tope or (m or '').startswith('No acaba en')]
+    return {**r, 'mal': {**r['mal'], **{n: f'No acaba en {tope:.0f} segundos' for n in tarde}},
+            'tiempos': {**r['tiempos'], **{n: None for n in tarde}}} if tarde else r
 
 
 def version_a_mostrar(r, n, s, clase):

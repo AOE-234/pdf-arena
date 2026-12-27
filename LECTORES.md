@@ -135,6 +135,25 @@ El usuario preguntó si los cinco primeros hacían trampas o estaban sobreajusta
 - **El ovillo con cada aguja repetida ocho veces** (lo correcto es que no cambie): Centollo, ZigZagPdf y KriptaPDF, el mismo error, 82,2: 1 − exp(−área) sin mirar si se solapan. Teseo, 1,7; PDFinitivo, 3,5.
 - Para comparar: LaminaPDF 90 %, kret 62 %; MuPDF 97 %, PDFium 96 %, Poppler 97 % y PDFKit 94 % (cada uno, juzgado por los otros tres). En los gemelos, MuPDF hace 6 de 12.
 
+## Quién pierde qué al escribir el monstruo de otra forma (27-12-2026)
+
+Ronda de la semilla 344430630 (992 px). Cada monstruo va además en tres versiones; entre paréntesis, los rasgos de la primera que falla (`figuras.RASGOS`). Para repetir una: `python3 generar.py <monstruo> --semilla 344430630 --escritura <n>`. El lector de cada uno es el medido ese día, sin los PRs que entraron después.
+
+- **reader-core 0.5.1, de 16 a 8**: fractal (pasa de 24 GB en la 1 y la 2), abismo (a 25,7 del suyo en la 1 y la 2), helipuerto (la 2, contenido demasiado grande; la 3 pinta los anillos trampa), y babel ×2, oráculo, firmamento y Enigma, al límite en la 3.
+- **ZigZagPdf 0.1.5, de 15 a 12**: abismo (pierde los guiones en la 1, Form, y la 2, grupo), helipuerto (la 1 pierde 8 de las 11 figuras) y cebolla (de 0,3 a 100 s en la 2).
+- **BoquitaPDF 3.2.1, de 16 a 14**: abismo (en blanco en la 2, grupo) y helipuerto (la 1 pierde 8 figuras; la 3, en blanco).
+- **Darkline a8a2d7c, de 16 a 14**: abismo (pierde los guiones en la 1 y la 2) y helipuerto (8 de las 11 figuras, en las tres).
+- **Solstice 0.4.0, de 16 a 14**: abismo (en blanco en la 1 y la 2) y helipuerto (en blanco en la 2 y la 3).
+- **kret, de 15 a 13**: abismo (en blanco en la 3) y cebolla (otra cosa en la 1, al límite en la 2).
+- **Teseo, KriptaPDF y El Puntillista, de 16 a 15**: la cebolla dentro de un grupo o de un Form (2 y 3), de 0,1 s a más de 180 en Teseo y 140 en los otros dos.
+- **Churro 2.2, de 16 a 15**: el Enigma de la 2, de 11 a 154 s.
+- **Sangría 0.1.1, de 16 a 15**: abismo (pierde los guiones en la 1 y la 2). **CobolPDF 0.6.2, de 16 a 15**: helipuerto (8 figuras en la 1). **lectorJavaPhpero 1.0.0, de 15 a 14**: guiones (solo su proporción, en la 1).
+- **BloodPDF 0.1.0, de 11 a 10**: helipuerto (tope de lo descomprimido, en la 2 y la 3).
+- **Poppler y Ghostscript, de 4 a 3**: el infinito, por el `+` delante de los números de las funciones, en las tres.
+- **Sin perder nada, con 16 de 16**: GraimitoPDF, H1st0ry, PelicanoPDF, goPDF, Centollo, Fiuu-Boom, LeyendaPDF, Colibrí y Parrocha.
+
+Estabilidad, casos nuevos en los que caen: `ocmd_cadena` (SumatraPDF, Sioyek, Tinta y GraimitoPDF), `jbig2_citado` (GraimitoPDF), `a85_zetas` (Churro), `forms_cruzados` (reader-core y Solstice), `tt_compuesto_bucle` (PelicanoPDF) y, solo con sanitizers, `objeto_da_la_vuelta` (Quijote) y `jpeg_muestreo` (Thorpedf).
+
 ## Historial de mediciones por lector
 
 - **Ronda del 25-12-2026, semilla 525608750 (1008 px), los 41 lectores: la primera con las figuras sueltas** (el resumen, en HISTORIAL.md). Monstruos bien dibujados, de 16, y lo que cambia frente a la medición anterior de cada uno:
