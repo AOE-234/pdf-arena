@@ -585,7 +585,7 @@ window.ARENA_CONFORMIDAD = {
   },
   {
    "id": "laminapdf",
-   "nombre": "LeyendaPDF 0.8.3",
+   "nombre": "LeyendaPDF 0.8.6",
    "nota": "motor propio en C++20; antes, LaminaPDF",
    "autor": "NachE",
    "emoji": null
@@ -14773,11 +14773,11 @@ window.ARENA_CONFORMIDAD = {
    },
    "filtro_ccitt": {
     "clase": "bien",
-    "dif": 0.5,
+    "dif": 0.3,
     "medio": [
      219,
-     164,
-     163
+     165,
+     164
     ],
     "objetivo": [
      219,
@@ -14801,9 +14801,9 @@ window.ARENA_CONFORMIDAD = {
    },
    "ccitt_g3": {
     "clase": "bien",
-    "dif": 0.2,
+    "dif": 0.3,
     "medio": [
-     219,
+     220,
      172,
      164
     ],
@@ -15081,11 +15081,11 @@ window.ARENA_CONFORMIDAD = {
    },
    "cajas_alfa": {
     "clase": "bien",
-    "dif": 0.3,
+    "dif": 0.7,
     "medio": [
-     72,
-     100,
-     62
+     73,
+     101,
+     63
     ],
     "objetivo": [
      72,
@@ -15095,9 +15095,9 @@ window.ARENA_CONFORMIDAD = {
    },
    "cajas_trazo": {
     "clase": "bien",
-    "dif": 0.7,
+    "dif": 0.3,
     "medio": [
-     185,
+     186,
      95,
      74
     ],
@@ -15127,7 +15127,7 @@ window.ARENA_CONFORMIDAD = {
     "medio": [
      142,
      177,
-     55
+     56
     ],
     "objetivo": [
      142,
@@ -15361,10 +15361,10 @@ window.ARENA_CONFORMIDAD = {
    },
    "trans_alpha": {
     "clase": "bien",
-    "dif": 1.0,
+    "dif": 0.3,
     "medio": [
-     46,
-     180,
+     47,
+     181,
      104
     ],
     "objetivo": [
@@ -15389,11 +15389,11 @@ window.ARENA_CONFORMIDAD = {
    },
    "relleno_trazo": {
     "clase": "bien",
-    "dif": 1.0,
+    "dif": 0.0,
     "medio": [
-     144,
-     150,
-     222
+     145,
+     151,
+     223
     ],
     "objetivo": [
      145,
@@ -15417,11 +15417,11 @@ window.ARENA_CONFORMIDAD = {
    },
    "trans_softmask": {
     "clase": "bien",
-    "dif": 0.0,
+    "dif": 0.3,
     "medio": [
      38,
      139,
-     169
+     170
     ],
     "objetivo": [
      38,
@@ -15431,11 +15431,11 @@ window.ARENA_CONFORMIDAD = {
    },
    "imagen_smask": {
     "clase": "bien",
-    "dif": 0.7,
+    "dif": 0.0,
     "medio": [
-     40,
+     41,
      197,
-     118
+     119
     ],
     "objetivo": [
      41,
@@ -15445,11 +15445,11 @@ window.ARENA_CONFORMIDAD = {
    },
    "imagen_mask_color": {
     "clase": "bien",
-    "dif": 8.1,
+    "dif": 7.9,
     "medio": [
      156,
      193,
-     170
+     171
     ],
     "objetivo": [
      162,
@@ -15459,11 +15459,11 @@ window.ARENA_CONFORMIDAD = {
    },
    "grupo_knockout": {
     "clase": "bien",
-    "dif": 1.3,
+    "dif": 0.0,
     "medio": [
-     54,
-     172,
-     195
+     55,
+     174,
+     196
     ],
     "objetivo": [
      55,
@@ -15501,11 +15501,11 @@ window.ARENA_CONFORMIDAD = {
    },
    "smask_tr": {
     "clase": "bien",
-    "dif": 1.0,
+    "dif": 0.0,
     "medio": [
-     221,
-     146,
-     100
+     222,
+     147,
+     101
     ],
     "objetivo": [
      222,
@@ -15515,7 +15515,7 @@ window.ARENA_CONFORMIDAD = {
    },
    "smask_none": {
     "clase": "bien",
-    "dif": 0.7,
+    "dif": 0.3,
     "medio": [
      168,
      164,
@@ -15529,11 +15529,11 @@ window.ARENA_CONFORMIDAD = {
    },
    "smask_solape": {
     "clase": "bien",
-    "dif": 0.3,
+    "dif": 0.7,
     "medio": [
-     177,
-     213,
-     90
+     178,
+     214,
+     91
     ],
     "objetivo": [
      177,
@@ -15543,7 +15543,7 @@ window.ARENA_CONFORMIDAD = {
    },
    "mascara_fina": {
     "clase": "bien",
-    "dif": 0.2,
+    "dif": 0.3,
     "medio": [
      223,
      73,
@@ -15937,9 +15937,9 @@ window.ARENA_CONFORMIDAD = {
     "clase": "bien",
     "dif": 0.3,
     "medio": [
-     46,
+     47,
      68,
-     138
+     139
     ],
     "objetivo": [
      46,
