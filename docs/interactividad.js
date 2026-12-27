@@ -351,6 +351,13 @@ window.ARENA_INTERACTIVIDAD = {
    "emoji": null
   },
   {
+   "id": "lince",
+   "nombre": "Lince 0.1.0",
+   "nota": "motor propio en Rust, solo biblioteca estándar",
+   "autor": "Guamusti",
+   "emoji": null
+  },
+  {
    "id": "pelicanopdf",
    "nombre": "PelicanoPDF 0.3.0",
    "nota": "deriva de H1st0ry, en Rust; fotos, patrones y JPEG repartidos entre núcleos",
@@ -2455,6 +2462,54 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "abrir": 70.75,
    "zoom1000": 102.38,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
+  },
+  "lince": {
+   "inter": 0.9366,
+   "ms": {
+    "pasar": 1.67,
+    "abrir": 4.15,
+    "ampliar": 8.38,
+    "scroll": 1.33,
+    "salto": 2.57,
+    "zoom": 6.73,
+    "gigante": 4521.18
+   },
+   "p90": {
+    "pasar": 6.5,
+    "abrir": 12.13,
+    "ampliar": 22.26
+   },
+   "malas": {
+    "pasar": [
+     0,
+     575
+    ],
+    "abrir": [
+     0,
+     57
+    ],
+    "ampliar": [
+     0,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 0.9787,
+    "abrir": 0.9873,
+    "ampliar": 0.9536,
+    "scroll": 1.0,
+    "salto": 1.0,
+    "zoom": 1.0,
+    "gigante": 0.3066
+   },
+   "abrir": 1.7,
+   "zoom1000": 2.49,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
