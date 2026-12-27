@@ -669,7 +669,7 @@ window.ARENA_CONFORMIDAD = {
   },
   {
    "id": "centollo",
-   "nombre": "centollo-pdf 1.7.0",
+   "nombre": "centollo-pdf 1.9.0",
    "nota": "motor propio en Rust, rasterizado en CPU",
    "autor": "kudedev",
    "emoji": null
