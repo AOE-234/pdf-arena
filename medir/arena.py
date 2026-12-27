@@ -384,6 +384,13 @@ def compilar(_args):
             cmake, '-S', os.path.join(ADAPT, 'bloodpdf'), '-B', dir_blood, '-DCMAKE_BUILD_TYPE=Release',
             f'-DCMAKE_RUNTIME_OUTPUT_DIRECTORY={BIN}']) + ' && ' + ' '.join(shlex.quote(x) for x in [
             cmake, '--build', dir_blood, '--parallel'])]))
+        # OrwinkPDF: motor propio en C++23 sin dependencias; CMake lo descarga en la etiqueta fijada
+        # y compila su binario `orwinkpdf` (que ya implementa el protocolo de comun.h).
+        dir_orwink = os.path.join(LECT, 'orwinkpdf')
+        trabajos.append(('orwinkpdf', ['sh', '-c', ' && '.join(shlex.join(c) for c in [
+            [cmake, '-S', os.path.join(ADAPT, 'orwinkpdf'), '-B', dir_orwink, '-DCMAKE_BUILD_TYPE=Release',
+             f'-DCMAKE_RUNTIME_OUTPUT_DIRECTORY={BIN}'],
+            [cmake, '--build', dir_orwink, '--parallel']])]))
         if mupdf and os.path.exists(os.path.join(mupdf, 'build/release/libmupdf.a')):
             dir_quijote = os.path.join(LECT, 'quijote')
             trabajos.append(('quijote', ['sh', '-c', ' '.join(shlex.quote(x) for x in [
@@ -1165,6 +1172,7 @@ TEXTO_LECTORES = """\
 - **ASSCII** (de [@LarryWalters_](https://x.com/LarryWalters_)): lector de broma en C, sobre MuPDF 1.28.7, en `medir/adaptadores/asscii/`. MuPDF interpreta la página y un dispositivo propio la convierte en 80 × 40 caracteres ASCII con dos colores ANSI 256 cada uno; nunca la rasteriza. Para la arena, cada carácter se dibuja con su glifo de 8 × 8 y se amplía a 1000 px, así que todas sus pruebas salen N/A: es arte ASCII, no una imagen de la página.
 - **[BloodPDF](https://github.com/ikurotime/blood-pdf)**: motor propio en Blood 0.0.19 (MIT), sin MuPDF ni PDFium; su analizador parte de `pkg/pdf` de Anomaly (MIT), con cifrado RC4/AES-128 y límites añadidos, y la única dependencia es `pkg/image` de Anomaly (MIT) para JPEG. CMake lo descarga de su repositorio en el commit fijado y lo compila con Blood 0.0.19 (el del PATH o el binario oficial de GitHub, con su SHA-256 fijado); su binario `bloodpdf` ya es el adaptador. Sus decodificadores de CCITT y las mallas de parches están portados de Anacleto (MIT), y los de JPEG 2000 y JBIG2, de pdf.js (Apache-2.0). Dibuja con todos los núcleos. Tiene rutas rápidas para los trabajos de la arena, y tres (los paths de más de 200.000 segmentos, los recortes repetidos y los puntos sueltos) no comprueban todas sus condiciones: fuera de aquí pueden perder parte del dibujo. Las 14 fuentes estándar sin incrustar se aproximan con cajas de sus métricas reales.
 - **[lectorJavaPhpero](medir/adaptadores/lectorjavaphpero/README.md)**: motor propio, sin MuPDF ni PDFium y sin dependencias, repartido entre PHP y Java, que se necesitan el uno al otro: PHP abre el documento (xref, objetos, cifrado, páginas y fuentes) y Java interpreta los contenidos y dibuja, pidiéndole a PHP por una tubería cada objeto y cada letra. Se mide con los dos procesos: el tiempo incluye arrancar la máquina virtual de Java. Dibuja con todos los núcleos.
+- **[OrwinkPDF](https://github.com/dafmdev/orwinkpdf)** (de [dafmdev](https://github.com/dafmdev)): motor propio en C++23 (MIT), sin MuPDF ni PDFium y sin dependencias externas (solo librería estándar y POSIX): analizador, tabla XRef plana e indexación paralela de árboles de páginas, descompresor Inflate incremental con desfiltrado PNG vectorial, códecs propios (JPEG, CCITT, JBIG2, JPX), cifrado RC4/AES, fuentes (TrueType, CFF, Type 1, Type 3, CID/Type0), funciones PostScript tipo 4 compiladas a registros SSA, sombreados, transparencia y rasterizador paralelo por área cubierta. CMake lo descarga y compila desde la etiqueta fijada en su adaptador; su binario `orwinkpdf` ya es el adaptador.
 """
 
 TEXTO_DIBUJOS = (
