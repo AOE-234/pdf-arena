@@ -308,7 +308,7 @@ window.ARENA = {
   },
   {
    "id": "solstice",
-   "nombre": "Solstice 0.4.0",
+   "nombre": "Solstice 0.6.1",
    "nota": "motor propio en Rust, sin dependencias",
    "autor": "cavearr",
    "repo": "https://github.com/cavearr/solstice-pdf",
@@ -12574,75 +12574,63 @@ window.ARENA = {
   },
   "solstice:fractal:portada": {
    "clase": "ok",
-   "pagina": 0.21244,
+   "pagina": 0.22195,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000353,
+   "abrir": 0.003542,
    "motivo_abrir": null,
-   "cpu": 1.024,
-   "rss_mb": 439.8,
+   "cpu": 1.088,
+   "rss_mb": 442.2,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.335,
    "imagen": "img/solstice_fractal_p1.37fed7f4.webp",
    "mapa_dif": "img/dif/solstice_fractal_p1_s344430630.74c08ee9.webp",
    "version": {
-    "n": 2,
+    "n": 1,
     "rasgos": [
-     "form",
-     "pinta",
-     "al_final",
-     "gris",
-     "estado",
-     "trozos",
-     "ascii85"
+     "grupo",
+     "fuera",
+     "grande",
+     "doble_q",
+     "octogono",
+     "escala"
     ],
     "semilla": 344430630,
-    "original": 0.205472
+    "original": 0.21446
    }
   },
   "solstice:gigapixel:portada": {
-   "clase": "ok",
-   "pagina": 10.972874,
-   "motivo": null,
+   "clase": "na",
+   "pagina": 11.667129,
+   "motivo": "Dibuja otra cosa: se aleja 16.9 de media de la respuesta calculada (más de 16)",
    "clase_abrir": "ok",
-   "abrir": 0.00865,
+   "abrir": 0.001682,
    "motivo_abrir": null,
-   "cpu": 27.326,
-   "rss_mb": 3218.8,
+   "cpu": 18.949,
+   "rss_mb": 5622.1,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.054,
-   "imagen": "img/solstice_gigapixel_p1.337eccf9.webp",
-   "mapa_dif": "img/dif/solstice_gigapixel_p1_s344430630.3cb2d0e9.webp",
-   "version": {
-    "n": 1,
-    "rasgos": [
-     "suelto",
-     "octogono",
-     "estado",
-     "trozos"
-    ],
-    "semilla": 344430630,
-    "original": 9.973521
-   }
+   "fecha": "2026-12-27",
+   "dif": 16.932,
+   "imagen": "img/solstice_gigapixel_p1.feee3b5e.webp",
+   "mapa_dif": "img/dif/solstice_gigapixel_p1_s344430630.5022f844.webp"
   },
   "solstice:abismo:portada": {
    "clase": "na",
-   "pagina": 0.401158,
+   "pagina": 0.464276,
    "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. Página en blanco",
    "clase_abrir": "ok",
-   "abrir": 0.000627,
+   "abrir": 0.001154,
    "motivo_abrir": null,
-   "cpu": 2.47,
-   "rss_mb": 1169.5,
+   "cpu": 2.692,
+   "rss_mb": 1169.2,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
-   "imagen": "img/solstice_abismo_p1.6560ead2.webp",
+   "imagen": "img/solstice_abismo_p1.fa36e2c1.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -12655,23 +12643,23 @@ window.ARENA = {
      "trozos"
     ],
     "semilla": 344430630,
-    "original": 0.401158
+    "original": 0.464276
    }
   },
   "solstice:malla:portada": {
    "clase": "ok",
-   "pagina": 0.530183,
+   "pagina": 0.641366,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000571,
+   "abrir": 0.001072,
    "motivo_abrir": null,
-   "cpu": 2.544,
-   "rss_mb": 499.9,
+   "cpu": 2.773,
+   "rss_mb": 500.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
-   "imagen": "img/solstice_malla_p1.6ceec304.webp",
+   "imagen": "img/solstice_malla_p1.324ecb21.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -12684,24 +12672,24 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.520147
+    "original": 0.628885
    }
   },
   "solstice:infinito:portada": {
    "clase": "ok",
-   "pagina": 0.212742,
+   "pagina": 0.220644,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.056646,
+   "abrir": 0.068763,
    "motivo_abrir": null,
-   "cpu": 1.216,
-   "rss_mb": 434.4,
+   "cpu": 1.266,
+   "rss_mb": 434.2,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 1.255,
-   "imagen": "img/solstice_infinito_p1.4d58c6bd.webp",
-   "mapa_dif": "img/dif/solstice_infinito_p1_s344430630.a2a2d033.webp",
+   "imagen": "img/solstice_infinito_p1.5a76ef48.webp",
+   "mapa_dif": "img/dif/solstice_infinito_p1_s344430630.c79dd0d0.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -12712,162 +12700,173 @@ window.ARENA = {
      "gris"
     ],
     "semilla": 344430630,
-    "original": 0.198979
+    "original": 0.203012
    }
   },
   "solstice:babel:portada": {
    "clase": "ok",
-   "pagina": 2.882171,
+   "pagina": 2.944885,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000191,
+   "abrir": 0.001085,
    "motivo_abrir": null,
-   "cpu": 24.06,
-   "rss_mb": 54.2,
+   "cpu": 23.449,
+   "rss_mb": 71.3,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.162,
    "imagen": "img/solstice_babel_p1.564d4c4f.webp",
    "mapa_dif": "img/dif/solstice_babel_p1_s344430630.4b92d98d.webp",
    "version": {
-    "n": 0,
+    "n": 1,
     "rasgos": [
      "suelto",
+     "fuera",
      "pinta",
      "al_final",
-     "doble_q"
+     "grande",
+     "gris",
+     "estado",
+     "escala",
+     "trozos"
     ],
     "semilla": 344430630,
-    "original": 2.882171
+    "original": 2.849911
    }
   },
   "solstice:oraculo:portada": {
    "clase": "ok",
-   "pagina": 3.678426,
+   "pagina": 3.675036,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000165,
+   "abrir": 0.001039,
    "motivo_abrir": null,
-   "cpu": 25.417,
-   "rss_mb": 83.2,
+   "cpu": 25.884,
+   "rss_mb": 86.5,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 1.148,
-   "imagen": "img/solstice_oraculo_p1.78d9a33a.webp",
-   "mapa_dif": "img/dif/solstice_oraculo_p1_s344430630.57d77f3e.webp",
+   "imagen": "img/solstice_oraculo_p1.bf0dcefa.webp",
+   "mapa_dif": "img/dif/solstice_oraculo_p1_s344430630.f59327b4.webp",
    "version": {
-    "n": 1,
+    "n": 2,
     "rasgos": [
-     "suelto",
-     "pinta",
-     "grande",
-     "gris",
-     "doble_q",
-     "escala"
-    ],
-    "semilla": 344430630,
-    "original": 3.601736
-   }
-  },
-  "solstice:firmamento:portada": {
-   "clase": "ok",
-   "pagina": 1.332241,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000157,
-   "motivo_abrir": null,
-   "cpu": 0.088,
-   "rss_mb": 116.9,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.065,
-   "imagen": "img/solstice_firmamento_p1.2ce9ce39.webp",
-   "mapa_dif": "img/dif/solstice_firmamento_p1_s344430630.02ca6525.webp",
-   "version": {
-    "n": 0,
-    "rasgos": [
-     "suelto",
-     "pinta",
+     "form",
+     "fuera",
      "al_final",
-     "grande",
-     "doble_q"
-    ],
-    "semilla": 344430630,
-    "original": 1.332241
-   }
-  },
-  "solstice:enigma:portada": {
-   "clase": "ok",
-   "pagina": 3.049684,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000181,
-   "motivo_abrir": null,
-   "cpu": 0.195,
-   "rss_mb": 198.4,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.067,
-   "imagen": "img/solstice_enigma_p1.58c230b1.webp",
-   "mapa_dif": "img/dif/solstice_enigma_p1_s344430630.1e572b47.webp",
-   "version": {
-    "n": 0,
-    "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "grande",
-     "gris",
-     "doble_q"
-    ],
-    "semilla": 344430630,
-    "original": 3.049684
-   }
-  },
-  "solstice:guiones:portada": {
-   "clase": "ok",
-   "pagina": 0.055135,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000223,
-   "motivo_abrir": null,
-   "cpu": 0.071,
-   "rss_mb": 37.5,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.078,
-   "imagen": "img/solstice_guiones_p1.a4de5b9c.webp",
-   "mapa_dif": "img/dif/solstice_guiones_p1_s344430630.988bb879.webp",
-   "version": {
-    "n": 1,
-    "rasgos": [
-     "suelto",
-     "grande",
-     "doble_q",
+     "octogono",
+     "estado",
      "trozos",
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.051428
+    "original": 3.558159
+   }
+  },
+  "solstice:firmamento:portada": {
+   "clase": "ok",
+   "pagina": 1.34035,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001077,
+   "motivo_abrir": null,
+   "cpu": 0.093,
+   "rss_mb": 116.4,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.065,
+   "imagen": "img/solstice_firmamento_p1.2ce9ce39.webp",
+   "mapa_dif": "img/dif/solstice_firmamento_p1_s344430630.02ca6525.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "suelto",
+     "pinta",
+     "al_final",
+     "gris",
+     "octogono",
+     "estado",
+     "escala"
+    ],
+    "semilla": 344430630,
+    "original": 1.289828
+   }
+  },
+  "solstice:enigma:portada": {
+   "clase": "ok",
+   "pagina": 2.108242,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001115,
+   "motivo_abrir": null,
+   "cpu": 0.235,
+   "rss_mb": 215.7,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.067,
+   "imagen": "img/solstice_enigma_p1.3f6a554c.webp",
+   "mapa_dif": "img/dif/solstice_enigma_p1_s344430630.f1108af1.webp",
+   "version": {
+    "n": 0,
+    "rasgos": [
+     "suelto",
+     "pinta",
+     "al_final",
+     "grande",
+     "gris",
+     "doble_q"
+    ],
+    "semilla": 344430630,
+    "original": 2.108242
+   }
+  },
+  "solstice:guiones:portada": {
+   "clase": "ok",
+   "pagina": 0.052084,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001088,
+   "motivo_abrir": null,
+   "cpu": 0.072,
+   "rss_mb": 53.2,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.078,
+   "imagen": "img/solstice_guiones_p1.a4de5b9c.webp",
+   "mapa_dif": "img/dif/solstice_guiones_p1_s344430630.988bb879.webp",
+   "version": {
+    "n": 2,
+    "rasgos": [
+     "form",
+     "fuera",
+     "pinta",
+     "al_final",
+     "gris",
+     "octogono",
+     "estado",
+     "escala"
+    ],
+    "semilla": 344430630,
+    "original": 0.051715
    }
   },
   "solstice:ovillo:portada": {
    "clase": "ok",
-   "pagina": 3.439271,
+   "pagina": 3.290557,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000268,
+   "abrir": 0.001114,
    "motivo_abrir": null,
-   "cpu": 21.889,
-   "rss_mb": 908.0,
+   "cpu": 22.335,
+   "rss_mb": 907.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.261,
    "imagen": "img/solstice_ovillo_p1.241ff7ba.webp",
    "mapa_dif": "img/dif/solstice_ovillo_p1_s344430630.87e94b2a.webp",
@@ -12880,150 +12879,122 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 3.177807
+    "original": 3.253901
    }
   },
   "solstice:cebolla:portada": {
    "clase": "ok",
-   "pagina": 1.299342,
+   "pagina": 1.363351,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000231,
+   "abrir": 0.001077,
    "motivo_abrir": null,
-   "cpu": 1.403,
-   "rss_mb": 218.8,
+   "cpu": 1.491,
+   "rss_mb": 174.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.283,
-   "imagen": "img/solstice_cebolla_p1.7298f14c.webp",
-   "mapa_dif": "img/dif/solstice_cebolla_p1_s344430630.3bcf3e63.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.282,
+   "imagen": "img/solstice_cebolla_p1.27855a46.webp",
+   "mapa_dif": "img/dif/solstice_cebolla_p1_s344430630.fdb55fb7.webp",
    "version": {
-    "n": 3,
+    "n": 1,
     "rasgos": [
-     "form",
-     "pinta",
+     "suelto",
+     "fuera",
      "grande",
      "doble_q",
-     "escala",
-     "trozos",
-     "ascii85"
+     "octogono",
+     "estado"
     ],
     "semilla": 344430630,
-    "original": 1.243914
+    "original": 1.3265
    }
   },
   "solstice:helipuerto:portada": {
    "clase": "na",
-   "pagina": 1.031296,
-   "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. Página en blanco",
+   "pagina": 1.186707,
+   "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. limit exceeded: flate: output limit exceeded",
    "clase_abrir": "ok",
-   "abrir": 0.001051,
+   "abrir": 0.00111,
    "motivo_abrir": null,
-   "cpu": 7.557,
-   "rss_mb": 958.6,
+   "cpu": 8.401,
+   "rss_mb": 948.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.177,
    "imagen": "img/solstice_helipuerto_p1.dabeab39.webp",
    "mapa_dif": "img/dif/solstice_helipuerto_p1_s344430630.70bae782.webp",
    "version": {
-    "n": 2,
+    "n": 1,
     "rasgos": [
-     "form",
-     "pinta",
-     "doble_q",
-     "octogono",
-     "estado",
-     "escala",
-     "trozos"
+     "suelto",
+     "fuera",
+     "al_final",
+     "grande",
+     "gris",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 1.031296
+    "original": 1.186707
    }
   },
   "solstice:infinito:aleatoria": {
-   "clase": "ok",
-   "pagina": 1.159832,
+   "clase": "limite",
+   "pagina": null,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.054554,
+   "abrir": 0.061796,
    "motivo_abrir": null,
-   "cpu": 2.128,
-   "rss_mb": 691.7,
-   "cortado": false,
+   "cpu": 90.19,
+   "rss_mb": 656.5,
+   "cortado": true,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.952,
-   "imagen": "img/solstice_infinito_p982335.2f13465d.webp",
-   "mapa_dif": "img/dif/solstice_infinito_p982335_s344430630.9e18b2ad.webp",
-   "version": {
-    "n": 0,
-    "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "doble_q"
-    ],
-    "semilla": 344430630,
-    "original": 1.159832
-   }
+   "fecha": "2026-12-27",
+   "dif": null,
+   "imagen": null
   },
   "solstice:infinito:honda": {
-   "clase": "ok",
-   "pagina": 1.252262,
+   "clase": "limite",
+   "pagina": null,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.055215,
+   "abrir": 0.058636,
    "motivo_abrir": null,
-   "cpu": 2.781,
-   "rss_mb": 839.5,
-   "cortado": false,
+   "cpu": 90.309,
+   "rss_mb": 655.6,
+   "cortado": true,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.186,
-   "imagen": "img/solstice_infinito_p999999.660449aa.webp",
-   "mapa_dif": "img/dif/solstice_infinito_p999999_s344430630.37d36780.webp",
-   "version": {
-    "n": 0,
-    "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "doble_q"
-    ],
-    "semilla": 344430630,
-    "original": 1.252262
-   }
+   "fecha": "2026-12-27",
+   "dif": null,
+   "imagen": null
   },
   "solstice:babel:zoom": {
    "clase": "ok",
-   "pagina": 3.387407,
+   "pagina": 3.343202,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 9.6e-05,
+   "abrir": 7.7e-05,
    "motivo_abrir": null,
-   "cpu": 26.299,
-   "rss_mb": 58.3,
+   "cpu": 25.44,
+   "rss_mb": 58.0,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.199,
    "imagen": "img/solstice_babel_p2.60a7dd83.webp",
    "mapa_dif": "img/dif/solstice_babel_p2_s344430630.6516c04a.webp",
    "version": {
-    "n": 3,
+    "n": 2,
     "rasgos": [
-     "grupo",
-     "gris",
+     "form",
      "doble_q",
      "octogono",
-     "trozos",
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 3.341713
+    "original": 3.27322
    }
   },
   "corchete:fractal:portada": {

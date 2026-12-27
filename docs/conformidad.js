@@ -739,7 +739,7 @@ window.ARENA_CONFORMIDAD = {
   },
   {
    "id": "solstice",
-   "nombre": "Solstice 0.4.0",
+   "nombre": "Solstice 0.6.1",
    "nota": "motor propio en Rust, sin dependencias",
    "autor": "cavearr",
    "emoji": null
@@ -46203,7 +46203,7 @@ window.ARENA_CONFORMIDAD = {
     "medio": [
      46,
      68,
-     138
+     139
     ],
     "objetivo": [
      46,
