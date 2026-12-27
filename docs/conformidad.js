@@ -690,7 +690,7 @@ window.ARENA_CONFORMIDAD = {
   },
   {
    "id": "gopdf",
-   "nombre": "goPDF 0.1.7",
+   "nombre": "goPDF 0.1.8",
    "nota": "motor propio en Go puro, sin cgo",
    "autor": "antooro",
    "emoji": null

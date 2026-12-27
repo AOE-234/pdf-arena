@@ -245,7 +245,7 @@ window.ARENA = {
   },
   {
    "id": "gopdf",
-   "nombre": "goPDF 0.1.7",
+   "nombre": "goPDF 0.1.8",
    "nota": "motor propio en Go puro, sin cgo",
    "autor": "antooro",
    "repo": "https://github.com/antooro/goPDF",
@@ -9740,45 +9740,44 @@ window.ARENA = {
   },
   "gopdf:fractal:portada": {
    "clase": "ok",
-   "pagina": 0.145604834,
+   "pagina": 0.144453083,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000450833,
+   "abrir": 0.001229042,
    "motivo_abrir": null,
-   "cpu": 0.442,
-   "rss_mb": 261.7,
+   "cpu": 0.446,
+   "rss_mb": 261.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.279,
-   "imagen": "img/gopdf_fractal_p1.02250701.webp",
-   "mapa_dif": "img/dif/gopdf_fractal_p1_s344430630.c53b43ae.webp",
+   "imagen": "img/gopdf_fractal_p1.7854d4be.webp",
+   "mapa_dif": "img/dif/gopdf_fractal_p1_s344430630.99605713.webp",
    "version": {
-    "n": 1,
+    "n": 0,
     "rasgos": [
-     "grupo",
+     "suelto",
      "fuera",
-     "grande",
-     "doble_q",
-     "octogono",
-     "escala"
+     "pinta",
+     "gris",
+     "doble_q"
     ],
     "semilla": 344430630,
-    "original": 0.143067667
+    "original": 0.144453083
    }
   },
   "gopdf:gigapixel:portada": {
    "clase": "ok",
-   "pagina": 41.386759333,
+   "pagina": 42.414513042,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.001281875,
+   "abrir": 0.001427708,
    "motivo_abrir": null,
-   "cpu": 58.145,
-   "rss_mb": 3935.5,
+   "cpu": 57.913,
+   "rss_mb": 3782.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.041,
    "imagen": "img/gopdf_gigapixel_p1.905736f5.webp",
    "mapa_dif": "img/dif/gopdf_gigapixel_p1_s344430630.b46c9d55.webp",
@@ -9794,76 +9793,78 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 12.891907625
+    "original": 12.594831375
    }
   },
   "gopdf:abismo:portada": {
    "clase": "ok",
-   "pagina": 3.919005125,
+   "pagina": 4.343241917,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000106375,
+   "abrir": 0.001031167,
    "motivo_abrir": null,
-   "cpu": 4.84,
-   "rss_mb": 1492.2,
+   "cpu": 23.294,
+   "rss_mb": 6793.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
-   "imagen": "img/gopdf_abismo_p1.82a63ec6.webp",
+   "imagen": "img/gopdf_abismo_p1.81c4b540.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "form",
+     "fuera",
+     "al_final",
+     "grande",
+     "gris",
+     "octogono",
+     "trozos"
+    ],
+    "semilla": 344430630,
+    "original": 0.28396675
+   }
+  },
+  "gopdf:malla:portada": {
+   "clase": "ok",
+   "pagina": 0.292480375,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001085542,
+   "motivo_abrir": null,
+   "cpu": 2.078,
+   "rss_mb": 1109.0,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": null,
+   "imagen": "img/gopdf_malla_p1.738aa36a.webp",
    "version": {
     "n": 2,
     "rasgos": [
      "grupo",
      "pinta",
+     "al_final",
+     "grande",
      "doble_q",
-     "estado",
-     "escala",
-     "ascii85"
+     "estado"
     ],
     "semilla": 344430630,
-    "original": 0.402585625
-   }
-  },
-  "gopdf:malla:portada": {
-   "clase": "ok",
-   "pagina": 0.2783125,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000183792,
-   "motivo_abrir": null,
-   "cpu": 2.134,
-   "rss_mb": 953.8,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": null,
-   "imagen": "img/gopdf_malla_p1.738aa36a.webp",
-   "version": {
-    "n": 0,
-    "rasgos": [
-     "suelto",
-     "fuera",
-     "pinta",
-     "gris",
-     "doble_q"
-    ],
-    "semilla": 344430630,
-    "original": 0.2783125
+    "original": 0.290207417
    }
   },
   "gopdf:infinito:portada": {
    "clase": "ok",
-   "pagina": 0.044112875,
+   "pagina": 0.046382875,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.056261666,
+   "abrir": 0.054809458,
    "motivo_abrir": null,
-   "cpu": 0.282,
-   "rss_mb": 262.6,
+   "cpu": 0.29,
+   "rss_mb": 260.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.717,
    "imagen": "img/gopdf_infinito_p1.a9034d44.webp",
    "mapa_dif": "img/dif/gopdf_infinito_p1_s344430630.aa281a77.webp",
@@ -9876,141 +9877,139 @@ window.ARENA = {
      "doble_q"
     ],
     "semilla": 344430630,
-    "original": 0.044112875
+    "original": 0.046382875
    }
   },
   "gopdf:babel:portada": {
    "clase": "ok",
-   "pagina": 0.062591708,
+   "pagina": 0.047903916,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.00020125,
+   "abrir": 0.001100708,
    "motivo_abrir": null,
-   "cpu": 0.274,
-   "rss_mb": 157.0,
+   "cpu": 0.192,
+   "rss_mb": 134.1,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.337,
    "imagen": "img/gopdf_babel_p1.98166509.webp",
    "mapa_dif": "img/dif/gopdf_babel_p1_s344430630.12cf8d35.webp",
-   "version": {
-    "n": 2,
-    "rasgos": [
-     "form",
-     "doble_q",
-     "octogono",
-     "ascii85"
-    ],
-    "semilla": 344430630,
-    "original": 0.059178292
-   }
-  },
-  "gopdf:oraculo:portada": {
-   "clase": "ok",
-   "pagina": 0.107814042,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000154667,
-   "motivo_abrir": null,
-   "cpu": 0.788,
-   "rss_mb": 82.2,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.044,
-   "imagen": "img/gopdf_oraculo_p1.4c290559.webp",
-   "mapa_dif": "img/dif/gopdf_oraculo_p1_s344430630.d6ca5b04.webp",
-   "version": {
-    "n": 2,
-    "rasgos": [
-     "form",
-     "fuera",
-     "al_final",
-     "octogono",
-     "estado",
-     "trozos",
-     "ascii85"
-    ],
-    "semilla": 344430630,
-    "original": 0.092516542
-   }
-  },
-  "gopdf:firmamento:portada": {
-   "clase": "ok",
-   "pagina": 0.075627042,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000161959,
-   "motivo_abrir": null,
-   "cpu": 0.438,
-   "rss_mb": 95.1,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.046,
-   "imagen": "img/gopdf_firmamento_p1.9283a19a.webp",
-   "mapa_dif": "img/dif/gopdf_firmamento_p1_s344430630.a9330090.webp",
-   "version": {
-    "n": 3,
-    "rasgos": [
-     "grupo",
-     "al_final",
-     "gris",
-     "doble_q",
-     "octogono",
-     "escala",
-     "trozos",
-     "ascii85"
-    ],
-    "semilla": 344430630,
-    "original": 0.065857375
-   }
-  },
-  "gopdf:enigma:portada": {
-   "clase": "ok",
-   "pagina": 1.926598667,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000169458,
-   "motivo_abrir": null,
-   "cpu": 15.677,
-   "rss_mb": 212.4,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.04,
-   "imagen": "img/gopdf_enigma_p1.35be9af1.webp",
-   "mapa_dif": "img/dif/gopdf_enigma_p1_s344430630.7586550f.webp",
    "version": {
     "n": 0,
     "rasgos": [
      "suelto",
      "pinta",
      "al_final",
+     "doble_q"
+    ],
+    "semilla": 344430630,
+    "original": 0.047903916
+   }
+  },
+  "gopdf:oraculo:portada": {
+   "clase": "ok",
+   "pagina": 0.125800417,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.000965167,
+   "motivo_abrir": null,
+   "cpu": 0.789,
+   "rss_mb": 76.1,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 1.044,
+   "imagen": "img/gopdf_oraculo_p1.4c290559.webp",
+   "mapa_dif": "img/dif/gopdf_oraculo_p1_s344430630.d6ca5b04.webp",
+   "version": {
+    "n": 0,
+    "rasgos": [
+     "suelto",
+     "fuera",
+     "pinta",
      "grande",
      "gris",
      "doble_q"
     ],
     "semilla": 344430630,
-    "original": 1.926598667
+    "original": 0.125800417
+   }
+  },
+  "gopdf:firmamento:portada": {
+   "clase": "ok",
+   "pagina": 0.069427042,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001015333,
+   "motivo_abrir": null,
+   "cpu": 0.441,
+   "rss_mb": 138.0,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.046,
+   "imagen": "img/gopdf_firmamento_p1.ebb6008b.webp",
+   "mapa_dif": "img/dif/gopdf_firmamento_p1_s344430630.4c57d99c.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "grupo",
+     "al_final",
+     "gris",
+     "doble_q",
+     "octogono",
+     "escala",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 0.065384292
+   }
+  },
+  "gopdf:enigma:portada": {
+   "clase": "ok",
+   "pagina": 1.9344377499999998,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.000991708,
+   "motivo_abrir": null,
+   "cpu": 14.982,
+   "rss_mb": 245.7,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.04,
+   "imagen": "img/gopdf_enigma_p1.35be9af1.webp",
+   "mapa_dif": "img/dif/gopdf_enigma_p1_s344430630.7586550f.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "form",
+     "doble_q",
+     "estado",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 1.896854958
    }
   },
   "gopdf:guiones:portada": {
    "clase": "ok",
-   "pagina": 0.018582542,
+   "pagina": 0.013551292,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000267375,
+   "abrir": 0.000489083,
    "motivo_abrir": null,
-   "cpu": 0.09,
-   "rss_mb": 64.0,
+   "cpu": 0.091,
+   "rss_mb": 76.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.063,
-   "imagen": "img/gopdf_guiones_p1.50ffc2d2.webp",
-   "mapa_dif": "img/dif/gopdf_guiones_p1_s344430630.542029cf.webp",
+   "imagen": "img/gopdf_guiones_p1.72b4e379.webp",
+   "mapa_dif": "img/dif/gopdf_guiones_p1_s344430630.8ac56a3f.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -10021,24 +10020,24 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.01503275
+    "original": 0.011372875
    }
   },
   "gopdf:ovillo:portada": {
    "clase": "ok",
-   "pagina": 0.659904584,
+   "pagina": 1.780744375,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000104917,
+   "abrir": 0.000457625,
    "motivo_abrir": null,
-   "cpu": 2.935,
-   "rss_mb": 639.9,
+   "cpu": 11.088,
+   "rss_mb": 4253.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.462,
-   "imagen": "img/gopdf_ovillo_p1.c47e41f5.webp",
-   "mapa_dif": "img/dif/gopdf_ovillo_p1_s344430630.11bf4230.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.229,
+   "imagen": "img/gopdf_ovillo_p1.b4353e24.webp",
+   "mapa_dif": "img/dif/gopdf_ovillo_p1_s344430630.fd840bc9.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -10048,54 +10047,54 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.387985791
+    "original": 0.474352958
    }
   },
   "gopdf:cebolla:portada": {
    "clase": "ok",
-   "pagina": 1.082421959,
+   "pagina": 2.131271125,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 7.7834e-05,
+   "abrir": 0.000999167,
    "motivo_abrir": null,
-   "cpu": 5.274,
-   "rss_mb": 564.5,
+   "cpu": 13.902,
+   "rss_mb": 1744.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.142,
    "imagen": "img/gopdf_cebolla_p1.a4b8846a.webp",
    "mapa_dif": "img/dif/gopdf_cebolla_p1_s344430630.c8c500db.webp",
    "version": {
-    "n": 2,
+    "n": 3,
     "rasgos": [
-     "grupo",
+     "form",
      "pinta",
-     "al_final",
-     "gris",
+     "grande",
+     "doble_q",
      "escala",
      "trozos",
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.778350416
+    "original": 0.628189792
    }
   },
   "gopdf:helipuerto:portada": {
    "clase": "ok",
-   "pagina": 6.634725792,
+   "pagina": 18.487103583,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000153959,
+   "abrir": 0.001048042,
    "motivo_abrir": null,
-   "cpu": 8.5,
-   "rss_mb": 3007.3,
+   "cpu": 82.868,
+   "rss_mb": 7448.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.152,
-   "imagen": "img/gopdf_helipuerto_p1.efc77a26.webp",
-   "mapa_dif": "img/dif/gopdf_helipuerto_p1_s344430630.b9e4e770.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.052,
+   "imagen": "img/gopdf_helipuerto_p1.308d4506.webp",
+   "mapa_dif": "img/dif/gopdf_helipuerto_p1_s344430630.1744bbb9.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -10108,21 +10107,21 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.742624709
+    "original": 0.637573541
    }
   },
   "gopdf:infinito:aleatoria": {
    "clase": "ok",
-   "pagina": 0.263224625,
+   "pagina": 0.307951958,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.054233458,
+   "abrir": 0.055023792,
    "motivo_abrir": null,
-   "cpu": 1.331,
-   "rss_mb": 809.3,
+   "cpu": 1.305,
+   "rss_mb": 813.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.466,
    "imagen": "img/gopdf_infinito_p982335.5b30ced1.webp",
    "mapa_dif": "img/dif/gopdf_infinito_p982335_s344430630.5f5574f3.webp",
@@ -10137,62 +10136,65 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.251809083
+    "original": 0.285624916
    }
   },
   "gopdf:infinito:honda": {
    "clase": "ok",
-   "pagina": 0.203953916,
+   "pagina": 0.20931925,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.054115292,
+   "abrir": 0.053906542,
    "motivo_abrir": null,
-   "cpu": 1.221,
-   "rss_mb": 692.6,
+   "cpu": 1.184,
+   "rss_mb": 691.1,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.688,
    "imagen": "img/gopdf_infinito_p999999.73ee8e02.webp",
    "mapa_dif": "img/dif/gopdf_infinito_p999999_s344430630.14635864.webp",
    "version": {
-    "n": 3,
+    "n": 2,
     "rasgos": [
-     "suelto",
-     "fuera",
-     "pinta",
+     "grupo",
+     "al_final",
      "grande",
-     "gris"
+     "gris",
+     "trozos",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.201179917
+    "original": 0.192891334
    }
   },
   "gopdf:babel:zoom": {
    "clase": "ok",
-   "pagina": 0.2504575,
+   "pagina": 0.21801775,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 6.9709e-05,
+   "abrir": 0.000141959,
    "motivo_abrir": null,
-   "cpu": 1.096,
-   "rss_mb": 515.2,
+   "cpu": 0.829,
+   "rss_mb": 452.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.27,
-   "imagen": "img/gopdf_babel_p2.73166179.webp",
-   "mapa_dif": "img/dif/gopdf_babel_p2_s344430630.6446249b.webp",
+   "imagen": "img/gopdf_babel_p2.c5d69289.webp",
+   "mapa_dif": "img/dif/gopdf_babel_p2_s344430630.3f38a7b6.webp",
    "version": {
-    "n": 0,
+    "n": 3,
     "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "doble_q"
+     "grupo",
+     "gris",
+     "doble_q",
+     "octogono",
+     "trozos",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.2504575
+    "original": 0.209643625
    }
   },
   "reader-core:fractal:portada": {
