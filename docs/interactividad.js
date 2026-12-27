@@ -170,7 +170,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "anacleto",
-   "nombre": "Anacleto 0.4.0",
+   "nombre": "Anacleto 0.5.0",
    "nota": "motor propio, desde cero",
    "autor": "vgb95",
    "emoji": null
@@ -1199,20 +1199,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "anacleto": {
-   "inter": 0.5316,
+   "inter": 0.548,
    "ms": {
-    "pasar": 12.34,
-    "abrir": 16.05,
-    "ampliar": 40.38,
-    "scroll": 3.27,
-    "salto": 6.74,
-    "zoom": 13.19,
-    "gigante": 1377.57
+    "pasar": 11.31,
+    "abrir": 14.46,
+    "ampliar": 27.13,
+    "scroll": 2.78,
+    "salto": 6.61,
+    "zoom": 12.21,
+    "gigante": 1327.18
    },
    "p90": {
-    "pasar": 29.11,
-    "abrir": 72.92,
-    "ampliar": 172.19
+    "pasar": 28.72,
+    "abrir": 72.03,
+    "ampliar": 169.16
    },
    "malas": {
     "pasar": [
@@ -1229,16 +1229,16 @@ window.ARENA_INTERACTIVIDAD = {
     ]
    },
    "notas": {
-    "pasar": 0.5897,
-    "abrir": 0.4086,
-    "ampliar": 0.2636,
-    "scroll": 0.8473,
+    "pasar": 0.6,
+    "abrir": 0.4279,
+    "ampliar": 0.2847,
+    "scroll": 0.8977,
     "salto": 1.0,
     "zoom": 1.0,
-    "gigante": 0.6104
+    "gigante": 0.6199
    },
-   "abrir": 2.05,
-   "zoom1000": 6.59,
+   "abrir": 2.11,
+   "zoom1000": 6.61,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",

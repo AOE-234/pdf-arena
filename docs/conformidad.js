@@ -634,7 +634,7 @@ window.ARENA_CONFORMIDAD = {
   },
   {
    "id": "anacleto",
-   "nombre": "Anacleto 0.4.0",
+   "nombre": "Anacleto 0.5.0",
    "nota": "motor propio, desde cero",
    "autor": "vgb95",
    "emoji": null
@@ -24929,7 +24929,7 @@ window.ARENA_CONFORMIDAD = {
    },
    "costura_larga": {
     "clase": "bien",
-    "dif": 0.1,
+    "dif": 0.2,
     "medio": [
      194,
      162,
