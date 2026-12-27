@@ -316,6 +316,13 @@ window.ARENA_INTERACTIVIDAD = {
    "emoji": null
   },
   {
+   "id": "emipdf",
+   "nombre": "emiPDF 1.0.0",
+   "nota": "motor propio en C, con MuPDF de reserva",
+   "autor": "emidevv",
+   "emoji": null
+  },
+  {
    "id": "fiuuboom",
    "nombre": "Fiuu-Boom 0.4.0",
    "nota": "BobMaxxing y gracias Claude por hacer que RPG funcione en Mac",
@@ -2208,6 +2215,54 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "abrir": 2.11,
    "zoom1000": 3.58,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
+  },
+  "emipdf": {
+   "inter": 0.9999,
+   "ms": {
+    "pasar": 1.18,
+    "abrir": 2.38,
+    "ampliar": 4.0,
+    "scroll": 1.11,
+    "salto": 1.86,
+    "zoom": 3.19,
+    "gigante": 241.27
+   },
+   "p90": {
+    "pasar": 4.46,
+    "abrir": 7.39,
+    "ampliar": 15.24
+   },
+   "malas": {
+    "pasar": [
+     0,
+     575
+    ],
+    "abrir": [
+     0,
+     57
+    ],
+    "ampliar": [
+     0,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 0.9997,
+    "abrir": 1.0,
+    "ampliar": 1.0,
+    "scroll": 1.0,
+    "salto": 1.0,
+    "zoom": 1.0,
+    "gigante": 1.0
+   },
+   "abrir": 0.89,
+   "zoom1000": 1.74,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",

@@ -161,6 +161,14 @@ window.ARENA_PARIENTES = {
     "prueba": "https://github.com/ikurotime/blood-pdf/blob/8062fdb0929d217e2cb8e64684f9dde87f600bfd/README.md"
    }
   ],
+  "emipdf": [
+   {
+    "de": "mupdf",
+    "tipo": "motor",
+    "que": "MuPDF pone las fuentes estándar y dibuja lo que él no resuelve",
+    "prueba": "https://github.com/emidevv/emipdf/blob/v1.0.0/NOTICE"
+   }
+  ],
   "pelicanopdf": [
    {
     "de": "h1st0ry",
