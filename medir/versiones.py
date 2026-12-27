@@ -36,6 +36,9 @@ LIMITE = 2 * arena.LIMITE
 # suavizado de los bordes o, en el oráculo, el último bit de cada cuenta.
 UMBRAL = 8
 UMBRALES = {'babel': 16}  # quien toma una muestra por píxel la mueve un poco según se escriba un rectángulo (PDFium, 5,4)
+# Y los guiones, de un tamaño muy por debajo del píxel, se comparan por cuadros de 8x8: con una muestra por píxel (GoodhartPDF)
+# sale el mismo dibujo con otro grano, a 30 de media píxel a píxel y a menos de 5 por cuadros.
+POR_CUADROS = {'guiones'}
 
 
 def carpeta(v):
@@ -75,6 +78,9 @@ def comparar(r, d, n):
     if clase != 'ok':
         return motivo
     a, b = arena.encajar_como(arena.leer_ppm(suyo).astype(np.int16), arena.leer_ppm(otro).astype(np.int16))
+    if d['pdf'] in POR_CUADROS and a.shape == b.shape:
+        a, b = (x[:h, :w].reshape(h // 8, 8, w // 8, 8, 3).mean((1, 3))
+                for x in (a, b) for h, w in [(x.shape[0] // 8 * 8, x.shape[1] // 8 * 8)])
     lejos = float(np.abs(a - b).mean()) if a.shape == b.shape else 255.0
     d['lejos'][str(n)] = round(lejos, 3)
     tope = UMBRALES.get(d['pdf'], UMBRAL)
