@@ -569,6 +569,7 @@
       'anacleto:boquitapdf': "它的并行 Deflate 的一部分",
       'pdfjs:pdfium': "JBIG2 解码器，编译成 WebAssembly",
       'bloodpdf:blood-pdf': "PDF 解析器",
+      'emipdf:mupdf': "MuPDF 提供标准字体，并绘制它搞不定的部分",
     },
     nombres: {
       fractal: '分形',
@@ -652,6 +653,7 @@
       parrocha: 'C++23 自研引擎，零依赖',
       corchete: '带自有标记的 Brainfuck 阅读器，翻译成 C',
       goodhartpdf: 'C11 自研引擎，每个怪兽一条快速通道，外加一个兜底的通用解释器',
+      emipdf: "C 语言自研引擎，MuPDF 作后备",
     },
 
     metodo: {
@@ -705,6 +707,7 @@
         '- **[PelicanoPDF](https://github.com/byneur/pelicanopdf)**（Apache-2.0）：Rust 引擎，没有依赖，**衍生自 felipe9962 的 [H1st0ry PDF](https://github.com/felipe9962/h1st0ry-pdf) 0.1.8**：解析器、解释器、字体、编解码器和光栅化器都是人家的。改动在图像、图案和蒙版的绘制：同时读取每页的字体和照片，边读 JPEG 边做变换，按整列求和来缩小照片，不透明的部分不经混合直接复制，只含一个图形的图案和蒙版就地绘制。Cargo 按 `medir/arena.py` 固定的提交下载；它的 `pelicanopdf` 二进制本身就是适配器。',
         "- **[COBOL PDF](https://github.com/ddmr2811/cobol-pdf)** （作者 ddmr2811）：COBOL 自研引擎（AGPL-3.0），不用 MuPDF、PDFium，也不用任何压缩、图像、字体或加密库。按 `medir/arena.py` 里固定的标签克隆；它的 `terceros/gnucobol.sh` 下载 GnuCOBOL 3.2 和 GMP 6.3.0，核对 SHA-256，并在自己的文件夹里编译。它的二进制 `cobolpdf` 本身就是适配器。重的页面用多个进程分给各个核心；很多兆字节的内容流也由几个进程一起解压和读取。重复间隔只有几个像素以下的图案用平均颜色填充，旋转过的图案取自放大的单元，重复很多次的小组只画一次，再缩小粘贴。连续裁剪而填充又盖满一切时，只画每次裁剪留在外面的部分。如果连续几页以同一个 Form 和同样的状态开头，就从上一页复制这个开头。自带自由字体（Liberation、URW、DejaVu 和 Droid Sans Fallback）以及 Adobe 的 CMap。\n",
         "- **[Sangría](https://github.com/Nsttt/sangria)**（作者 [Nsttt](https://github.com/Nsttt)）：用 [Blood](https://blood-lang.org) 写的自研引擎（MIT），不用 MuPDF 也不用 PDFium，零依赖。按 `medir/arena.py` 里锁定的标签克隆，用官方 Blood（SHA-256 锁定）编译；它的程序 `sangria` 本身就是适配器。解析器、并行 Deflate、字体、编解码器、精确覆盖率光栅化器和透明度都是自己写的。页面只解释一遍，再用所有核心分条绘制。较长的 PostScript（4 型）函数会编译成 ARM64 代码；如果整数轮数特别多，就把各点分给 GPU（Metal）和 CPU 核心；GPU 失败或太慢时，全由核心完成。它的快速路径（连续的点和多边形、连环裁剪、看不见的虚线带、平铺单元、嵌套的组、边解压边读取的巨大内容和图像）会检查数据的某个性质，不满足就走通用路径；`AUDIT.md` 说明了每条路径检查什么、近似到什么程度。没有嵌入字体的文字用 Mac 上同名的字体绘制，没有的话就用 PDFium 附带的 Foxit 字体（BSD），这些字体就内置在程序里；CMYK 则用一张从 PDFium 输出测得的颜色表。\n",
+        "- **[emiPDF](https://github.com/emidevv/emipdf)**（AGPL-3.0）：C11 自研引擎，MuPDF 1.28.7 作后备。读取文件、解压（包括 JPEG、JPEG 2000、JBIG2 和 G4 传真）、读取嵌入字体、解释和绘制都用自己的代码；从 MuPDF 借用标准字体、字形名称表、其余的传真格式、自己的代码拒收的字体和图像、CMYK 到 RGB 的转换、加密用的表，以及自己画不了的页面，在这些页面上它替换了 MuPDF 的 28 个函数。按 `medir/arena.py` 里固定的标签克隆，用 `make` 链接 `lectores/` 里已有的 MuPDF 编译；它的程序 `emipdf` 本身就是适配器。巨大的 Deflate 流从中间开始并行解压，边出边读；用全部核心（最多 32 个线程）按覆盖面积绘制。快速路径会检查数据的某个性质，不满足就回到普通路径，或者把页面交给 MuPDF。页面之间保留文档的字体、图像、表单和背景。一页超过 28 秒（机器繁忙时 40 秒）或 1.75 GB 就报错放弃。不用 GPU，也不生成机器码。\n",
         '- **[Thorpedf](https://github.com/devruso-php-caca/pdf-arena/tree/main/medir/adaptadores/thorpedf)**（[imadp7](https://github.com/imadp7)）：自研 C11 引擎（MIT），不用 MuPDF 也不用 PDFium，只用 zlib。代码在 `medir/adaptadores/thorpedf/`。每类内容各有一个绘制器，按内容大小和页面开头出现的操作符来挑选。',
         '- **[Solstice](https://github.com/cavearr/solstice-pdf)** （作者 [@cavearr](https://x.com/cavearr)）：自研 Rust 引擎（MIT 或 Apache-2.0），不用 MuPDF 也不用 PDFium，没有外部依赖；Cargo 按 `medir/arena.py` 里锁定的标签从它的仓库下载并编译，它的 `solstice` 二进制本身就是适配器。解析器、并行 Deflate 解压、字体引擎和解析式光栅化器都是自己写的；绘制时用上所有核心，在 macOS 上用 GPU（系统自带的 Metal）加速 Type 4 PostScript 函数，没有 GPU 时由 CPU 等价完成。',
         '- **[Corchete](https://github.com/Gmarcoel/corchete)**：用 Brainfuck 写的阅读器，不用 MuPDF 也不用 PDFium：Python 生成器写出程序（3.6 GB），程序读取 PDF、解析颜色、字体和着色并绘制页面，再由自带的翻译器转成 C 运行。它只用八条指令，但并不是纯 Brainfuck：乘法、除法和一部分内存访问写成标记（在普通解释器里什么也不计算的序列），由翻译器替换成 C 运算。仓库包含 Python 生成器、未压缩并分成 71 个可用 SHA-256 校验的块的 Brainfuck，以及宿主。宿主不解析也不改写 PDF：能走经典方式就走经典方式，否则就通过范围协议读取原文件。`construir.sh` 组装并校验这些块、翻译程序并编译引擎和宿主。按 `medir/arena.py` 里固定的 commit 克隆。',
@@ -944,6 +947,7 @@
     },
 
     notasEst: {
+      emipdf: "v1.0.0（PR #130）扛住了全部 152 个用例和模糊测试（150/150），在 ASan 和 UBSan 下也一样。审查中发现并已验证：96 个平铺图案连成一串，每个都要穿过 31 层表单，会让它栈溢出而崩溃（tile.c:592 和 741：两个上限单独看都没问题，但会相乘）。竞技场自己的 gigapixel 也会让它崩溃：它的引擎读不了，交给 MuPDF，而后者在打开时崩溃。",
       sioyek: "它会在 ocmd_cadena（十万个链式可选图层）上崩溃。",
       sumatrapdf: "它会在 ocmd_cadena（十万个链式可选图层）上崩溃。",
       graimitopdf: "v0.1.3（PR 第 126 号）扛住了全部 142 个用例和模糊测试（150/150）。审查中已验证：十万个可选图层连成一串会耗尽它的栈（crates/render/src/layers.rs）；一个 3 KB 的 JBIG2 把同一个 8,192 × 8,192 的符号引用一千次，内存会超过 24 GB，因为每次引用都复制一份（crates/codecs/src/jbig2.rs）。其余的 panic 都会被捕获，以干净的错误结束。自 2026-12-27 起，这两项就是测试用例 ocmd_cadena 和 jbig2_citado：152 个中扛住 150 个。",
