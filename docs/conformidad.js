@@ -1,6 +1,6 @@
 // Generado por medir/conformidad.py web: no editar a mano.
 window.ARENA_CONFORMIDAD = {
- "generado": "2026-12-26",
+ "generado": "2026-12-27",
  "maquina": "Apple M1 Pro, 32 GB",
  "repo": "https://github.com/devruso-php-caca/pdf-arena",
  "limite": 30,
@@ -809,8 +809,8 @@ window.ARENA_CONFORMIDAD = {
   },
   {
    "id": "pelicanopdf",
-   "nombre": "PelicanoPDF 0.2.0",
-   "nota": "deriva de H1st0ry, en Rust; imágenes por filas y texto por trozos",
+   "nombre": "PelicanoPDF 0.3.0",
+   "nota": "deriva de H1st0ry, en Rust; fotos, patrones y JPEG repartidos entre núcleos",
    "autor": "byneur",
    "emoji": null
   },

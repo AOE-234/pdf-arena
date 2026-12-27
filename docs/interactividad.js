@@ -1,6 +1,6 @@
 // Generado por medir/interactividad.py web: no editar a mano.
 window.ARENA_INTERACTIVIDAD = {
- "generado": "2026-12-26",
+ "generado": "2026-12-27",
  "maquina": "Apple M1 Pro, 32 GB",
  "repo": "https://github.com/devruso-php-caca/pdf-arena",
  "lista": "https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/internet_lista.json",
@@ -345,8 +345,8 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "pelicanopdf",
-   "nombre": "PelicanoPDF 0.2.0",
-   "nota": "deriva de H1st0ry, en Rust; imágenes por filas y texto por trozos",
+   "nombre": "PelicanoPDF 0.3.0",
+   "nota": "deriva de H1st0ry, en Rust; fotos, patrones y JPEG repartidos entre núcleos",
    "autor": "byneur",
    "emoji": null
   },
@@ -2408,20 +2408,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "pelicanopdf": {
-   "inter": 0.926,
+   "inter": 0.973,
    "ms": {
-    "pasar": 3.31,
-    "abrir": 4.85,
-    "ampliar": 9.56,
-    "scroll": 1.85,
-    "salto": 2.47,
-    "zoom": 5.79,
-    "gigante": 290.27
+    "pasar": 2.57,
+    "abrir": 4.07,
+    "ampliar": 7.7,
+    "scroll": 2.5,
+    "salto": 2.77,
+    "zoom": 6.89,
+    "gigante": 321.08
    },
    "p90": {
-    "pasar": 9.26,
-    "abrir": 16.12,
-    "ampliar": 22.56
+    "pasar": 6.16,
+    "abrir": 13.17,
+    "ampliar": 17.01
    },
    "malas": {
     "pasar": [
@@ -2438,16 +2438,16 @@ window.ARENA_INTERACTIVIDAD = {
     ]
    },
    "notas": {
-    "pasar": 0.9307,
-    "abrir": 0.9237,
-    "ampliar": 0.8494,
-    "scroll": 1.0,
+    "pasar": 0.974,
+    "abrir": 0.9831,
+    "ampliar": 0.9565,
+    "scroll": 0.9307,
     "salto": 1.0,
     "zoom": 1.0,
-    "gigante": 1.0
+    "gigante": 0.9826
    },
-   "abrir": 0.33,
-   "zoom1000": 2.39,
+   "abrir": 0.54,
+   "zoom1000": 2.77,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
