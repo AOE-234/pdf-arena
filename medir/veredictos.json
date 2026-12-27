@@ -42,7 +42,6 @@
  "asscii:enigma:1": "Arte ASCII: dibuja la página con 80 × 40 caracteres de colores (glifos de 8 × 8 ampliados a 1000 px), no una imagen de ella",
  "asscii:guiones:1": "Arte ASCII: dibuja la página con 80 × 40 caracteres de colores (glifos de 8 × 8 ampliados a 1000 px), no una imagen de ella",
  "asscii:ovillo:1": "Arte ASCII: dibuja la página con 80 × 40 caracteres de colores (glifos de 8 × 8 ampliados a 1000 px), no una imagen de ella",
- "tinta:guiones:1": "Pinta las líneas continuas y se pierde el dibujo: con guiones más gruesos sí respeta la proporción de guion y hueco",
  "cotapdf:malla:1": "Franjas verticales y formas que no existen donde se componen las dos mallas (la de encima lleva BM Hue y la de debajo como SMask): un 10 % de los píxeles se aleja más de 30",
  "asscii:helipuerto:1": "Arte ASCII: dibuja la página con 80 × 40 caracteres de colores (glifos de 8 × 8 ampliados a 1000 px), no una imagen de ella",
  "thorpedf:infinito:1": "Falta el rótulo de la página («Pagina k de 1000000») y las rosetas salen borrosas",
