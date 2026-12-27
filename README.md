@@ -272,13 +272,13 @@ python3 medir/internet.py tabla               # resumen en texto
 <!-- arena:inicio -->
 **Los resultados, prueba a prueba y con filtro de lectores, están en [la web de la arena](https://pdf-arena.com/).**
 
-Última ronda: 44 lectores en un Apple M1 Pro, 32 GB, con la semilla `525608750` (medidos aparte: El Puntillista 5 (KriptaPDF 53b5cea), 425516708, LeyendaPDF 0.8.3, 813616237, kret-pdf-engine 0.1.0 (arena-d2bdff5), 590369198, KriptaPDF The Two Towers 235fad5, 425516708, Churro (con chocolate) 2.2 (PHP 8.6.0), 201816095, Anacleto 0.4.0, 425516708, Darkline a8a2d7c, 813616237, centollo-pdf 1.7.0, 813616237, Teseo 0.1.0, 813616237, goPDF 0.1.7, 201816095, reader-core 0.5.1, 118365184, Solstice 0.4.0, 813616237, Corchete 0.19, 425516708, COBOL PDF 0.6.2, 762639497, Fiuu-Boom 0.3.0, 700404568, GraimitoPDF 0.1.3, 937559943, H1st0ry 0.1.8, 813616237, lectorJavaPhpero 1.0.0, 700404568, PelicanoPDF 0.2.0, 813616237). Cada prueba arranca el lector en un proceso nuevo, abre el PDF y dibuja una página con el lado mayor a 992/1008 px (según la semilla); se corta a los 90 s o si pasa de 24 GB de memoria.
+Última ronda: 44 lectores en un Apple M1 Pro, 32 GB, con la semilla `344430630`. Cada prueba arranca el lector en un proceso nuevo, abre el PDF y dibuja una página con el lado mayor a 1008 px (según la semilla); se corta a los 90 s o si pasa de 24 GB de memoria.
 
 Terminar sin error no es dibujar bien. Lo que devolvió cada lector, prueba a prueba y junto a la respuesta correcta calculada sin ningún lector (`medir/referencia.py`), está en [Lo que dibuja cada uno](https://pdf-arena.com/#dibujos).
 
 **Para repetir las mediciones:**
 
-1. `python3 generar.py todos --semilla 525608750` escribe los PDFs de esta ronda.
+1. `python3 generar.py todos --semilla 344430630` escribe los PDFs de esta ronda.
 2. `python3 medir/arena.py compilar` compila los adaptadores.
 3. `python3 medir/arena.py medir` mide (`--help` para elegir lectores y PDFs) y guarda los resultados en `medir/resultados.jsonl`.
 
@@ -287,6 +287,8 @@ Terminar sin error no es dibujar bien. Lo que devolvió cada lector, prueba a pr
 **Qué se permite.** Cualquier técnica, mientras el dibujo salga bien: hilos, SIMD, JIT (aunque la App Store no lo deje en iOS: aquí se mide en macOS) y GPU, siempre que el adaptador devuelva los píxeles y el tiempo incluya leerlos de vuelta. Que la GPU no dé el mismo resultado byte a byte en otra máquina no importa: todos se miden en la misma, y la Fidelidad y los testigos ya admiten las diferencias de suavizado. Las rutas rápidas valen si comprueban sus condiciones y, si no se cumplen, vuelven al camino normal.
 
 **La semilla.** Cada ronda tiene una semilla que no se publica hasta después. Cambia el dibujo de cada monstruo (y su respuesta), los colores y los parámetros de las pruebas de conformidad, los tamaños de los casos de estabilidad y el lado al que se dibuja todo: 992 o 1008 px, nunca 1000, tan cerca que el coste no cambia. Nada se puede precalcular ni reconocer por su huella.
+
+**Las mil caras de cada monstruo.** Cada monstruo que un lector dibuja bien se le vuelve a dar tres veces, escrito de otras formas que sortea la semilla: el mismo dibujo, con otros operadores, otro orden, otros nombres, otra envoltura, repartido en más trozos o metido en un formulario o en un grupo. A un lector de verdad le da igual. Quien reconoce cómo escribimos nosotros los PDFs, en vez de leerlos, tropieza con alguna, y entonces ese monstruo es N/A. El tiempo que se enseña es el de la más lenta, con su semilla y su combinación, para que cualquiera pueda generarla y arreglar su lector (qué hace cada rasgo, en `figuras.py`).
 
 **Cómo se mide cada lector.** Cada uno tiene un adaptador en `medir/adaptadores/` que usa su librería directamente. Los lectores se buscan en `lectores/`, fuera de git.
 
