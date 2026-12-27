@@ -212,7 +212,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "tinta",
-   "nombre": "tinta 0.4.0",
+   "nombre": "tinta 0.5.0",
    "nota": "visor minimalista en Rust, motor propio y MuPDF",
    "autor": "ivanheral",
    "emoji": null
@@ -1491,28 +1491,28 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "tinta": {
-   "inter": 0.5745,
+   "inter": 0.5222,
    "ms": {
-    "pasar": 4.56,
-    "abrir": 12.73,
-    "ampliar": 28.88,
-    "scroll": 9.01,
-    "salto": 13.93,
-    "zoom": 60.62,
-    "gigante": 19559.79
+    "pasar": 5.69,
+    "abrir": 18.81,
+    "ampliar": 32.08,
+    "scroll": 12.63,
+    "salto": 26.46,
+    "zoom": 96.55,
+    "gigante": 19021.55
    },
    "p90": {
-    "pasar": 26.2,
-    "abrir": 72.79,
-    "ampliar": 163.3
+    "pasar": 27.4,
+    "abrir": 71.4,
+    "ampliar": 148.14
    },
    "malas": {
     "pasar": [
-     0,
+     1,
      575
     ],
     "abrir": [
-     0,
+     1,
      57
     ],
     "ampliar": [
@@ -1521,16 +1521,16 @@ window.ARENA_INTERACTIVIDAD = {
     ]
    },
    "notas": {
-    "pasar": 0.7234,
-    "abrir": 0.5685,
-    "ampliar": 0.4971,
-    "scroll": 0.5324,
-    "salto": 0.9025,
-    "zoom": 0.6017,
+    "pasar": 0.7085,
+    "abrir": 0.5024,
+    "ampliar": 0.4752,
+    "scroll": 0.4275,
+    "salto": 0.7139,
+    "zoom": 0.469,
     "gigante": 0.0
    },
-   "abrir": 2.63,
-   "zoom1000": 13.93,
+   "abrir": 1.61,
+   "zoom1000": 26.02,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",

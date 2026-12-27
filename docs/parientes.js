@@ -126,7 +126,7 @@ window.ARENA_PARIENTES = {
     "de": "mupdf",
     "tipo": "motor",
     "que": "MuPDF para el día a día y un motor propio para lo enorme",
-    "prueba": "https://github.com/ivanheral/tinta/blob/v0.4.0/README.md"
+    "prueba": "https://github.com/ivanheral/tinta/blob/v0.5.0/README.md"
    }
   ],
   "reader-core": [
