@@ -781,7 +781,7 @@ window.ARENA_CONFORMIDAD = {
   },
   {
    "id": "fiuuboom",
-   "nombre": "Fiuu-Boom 0.3.0",
+   "nombre": "Fiuu-Boom 0.4.0",
    "nota": "BobMaxxing y gracias Claude por hacer que RPG funcione en Mac",
    "autor": "javieratomic",
    "emoji": null
