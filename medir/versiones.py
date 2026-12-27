@@ -101,13 +101,7 @@ def medir(args):
             r = reg.get((lector, pdf, nombre))
             if r is None or (args.pdfs and pdf not in args.pdfs):
                 continue
-            buenas = []
-            for n in paginas:
-                clase, _, motivo = arena.valor_paso(r, {}, 'pagina', n, con_versiones=False)
-                img = arena.dibujo(r, n) if clase == 'ok' else None
-                dif = arena.diferencia(img, pdf, n, semilla)
-                if arena.con_referencia(clase, motivo, pdf, dif)[0] == 'ok':
-                    buenas.append(n)
+            buenas = [n for n in paginas if arena.se_parece(r, n)]
             if not buenas:
                 continue
             for v in VERSIONES:

@@ -1830,6 +1830,12 @@ def cargar_veredictos():
     return {k: t for k, t in v.items() if not k.startswith('_')}
 
 
+def se_parece(r, n):
+    """Si la página n de la sesión `r` acaba y se parece a la respuesta: las que no, no necesitan versiones."""
+    clase, _, motivo = valor_paso(r, {}, 'pagina', n, con_versiones=False)
+    return clase == 'ok' and con_referencia(clase, motivo, r['pdf'], diferencia(dibujo(r, n), r['pdf'], n, r['semilla']))[0] == 'ok'
+
+
 def comprobar_mezclas(reg):
     """Se para si los resultados de un lector vienen de dos programas distintos (serían dos versiones en la misma fila) o
     si le faltan pruebas: solo cuentan las de su última semilla, y con medir una suelta desaparecerían las demás."""
@@ -1840,7 +1846,7 @@ def comprobar_mezclas(reg):
         if faltan:
             raise SystemExit(f'{l}: faltan {", ".join(faltan)} con su última semilla; hay que medirlos todos')
         sin = [f'{r["pdf"]} ({r["sesion"]})' for k, r in reg.items() if k[0] == l and _generar().con_mixto(r['semilla'])
-               and valor_paso(r, {}, 'pagina', r['paginas'][0])[0] == 'ok'
+               and any(se_parece(r, n) for n in r['paginas'])
                and len(versiones().get(clave_version(r), {})) < figuras.VERSIONES]
         if sin:
             raise SystemExit(f'{l}: faltan sus versiones en {", ".join(sin)}: python3 medir/versiones.py medir --lectores {l}')
