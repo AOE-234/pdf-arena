@@ -377,6 +377,13 @@ window.ARENA_INTERACTIVIDAD = {
    "nota": "motor propio en Blood, sin dependencias",
    "autor": "Nsttt",
    "emoji": null
+  },
+  {
+   "id": "tizona",
+   "nombre": "Tizona 0.1.2",
+   "nota": "motor en Rust, derivado de GraimitoPDF",
+   "autor": "ect2000",
+   "emoji": null
   }
  ],
  "resultados": {
@@ -2661,6 +2668,54 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "abrir": 1.32,
    "zoom1000": 2.12,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
+  },
+  "tizona": {
+   "inter": 0.9933,
+   "ms": {
+    "pasar": 2.25,
+    "abrir": 4.04,
+    "ampliar": 6.07,
+    "scroll": 1.78,
+    "salto": 2.98,
+    "zoom": 6.7,
+    "gigante": 369.43
+   },
+   "p90": {
+    "pasar": 5.99,
+    "abrir": 12.3,
+    "ampliar": 19.99
+   },
+   "malas": {
+    "pasar": [
+     0,
+     575
+    ],
+    "abrir": [
+     0,
+     57
+    ],
+    "ampliar": [
+     0,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 0.9971,
+    "abrir": 0.9923,
+    "ampliar": 0.9972,
+    "scroll": 1.0,
+    "salto": 1.0,
+    "zoom": 1.0,
+    "gigante": 0.9468
+   },
+   "abrir": 0.81,
+   "zoom1000": 2.98,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",

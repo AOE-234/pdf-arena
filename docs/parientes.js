@@ -176,6 +176,14 @@ window.ARENA_PARIENTES = {
     "que": "Parte de H1st0ry PDF 0.1.8: casi todo el motor; cambian el dibujo de imágenes, patrones y máscaras y el reparto de los JPEG",
     "prueba": "https://github.com/byneur/pelicanopdf/blob/8aff06d0d3f4c95ef18005fd7d140754d6a6bd3f/NOTICE"
    }
+  ],
+  "tizona": [
+   {
+    "de": "graimitopdf",
+    "tipo": "deriva",
+    "que": "casi todo el motor, el de la versión 0.1.4",
+    "prueba": "https://github.com/ect2000/tizona/blob/v0.1.2/NOTICE.md"
+   }
   ]
  }
 };
