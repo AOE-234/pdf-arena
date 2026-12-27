@@ -191,7 +191,7 @@ window.ARENA = {
   },
   {
    "id": "darkline",
-   "nombre": "Darkline a8a2d7c",
+   "nombre": "Darkline 1133152",
    "nota": "su motor, hayro, en Rust",
    "autor": null,
    "repo": "https://github.com/anomalyco/darkline",
@@ -7525,19 +7525,19 @@ window.ARENA = {
   },
   "darkline:fractal:portada": {
    "clase": "ok",
-   "pagina": 0.868243,
+   "pagina": 0.547933,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.001308,
+   "abrir": 0.002719,
    "motivo_abrir": null,
-   "cpu": 0.893,
-   "rss_mb": 225.0,
+   "cpu": 0.595,
+   "rss_mb": 219.1,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.577,
-   "imagen": "img/darkline_fractal_p1.4f7d1829.webp",
-   "mapa_dif": "img/dif/darkline_fractal_p1_s344430630.721adb9c.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.537,
+   "imagen": "img/darkline_fractal_p1.4df0a0ac.webp",
+   "mapa_dif": "img/dif/darkline_fractal_p1_s344430630.6671ca4f.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -7548,48 +7548,51 @@ window.ARENA = {
      "doble_q"
     ],
     "semilla": 344430630,
-    "original": 0.868243
+    "original": 0.547933
    }
   },
   "darkline:gigapixel:portada": {
    "clase": "ok",
-   "pagina": 16.358604,
+   "pagina": 16.615775,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000342,
+   "abrir": 0.001551,
    "motivo_abrir": null,
-   "cpu": 16.271,
-   "rss_mb": 32.0,
+   "cpu": 16.146,
+   "rss_mb": 24.4,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.066,
    "imagen": "img/darkline_gigapixel_p1.4b201249.webp",
    "mapa_dif": "img/dif/darkline_gigapixel_p1_s344430630.5b675f09.webp",
    "version": {
-    "n": 0,
+    "n": 3,
     "rasgos": [
-     "suelto",
-     "pinta",
+     "grupo",
+     "al_final",
+     "grande",
      "gris",
-     "doble_q"
+     "estado",
+     "escala",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 16.358604
+    "original": 16.121664
    }
   },
   "darkline:abismo:portada": {
    "clase": "na",
-   "pagina": 0.294183,
+   "pagina": 0.355596,
    "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. La manzana más grande no sale con sus guiones en su sitio (bien en 0 de 40 tramos): no hace caso del patrón de guiones o deforma los lados",
    "clase_abrir": "ok",
-   "abrir": 0.000349,
+   "abrir": 0.001173,
    "motivo_abrir": null,
-   "cpu": 2.02,
-   "rss_mb": 281.1,
+   "cpu": 2.161,
+   "rss_mb": 283.4,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
    "imagen": "img/darkline_abismo_p1.3caa3ae9.webp",
    "version": {
@@ -7604,51 +7607,52 @@ window.ARENA = {
      "trozos"
     ],
     "semilla": 344430630,
-    "original": 0.294183
+    "original": 0.355596
    }
   },
   "darkline:malla:portada": {
    "clase": "ok",
-   "pagina": 0.915594,
+   "pagina": 1.206221,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000168,
+   "abrir": 0.001261,
    "motivo_abrir": null,
-   "cpu": 3.558,
-   "rss_mb": 148.3,
+   "cpu": 3.799,
+   "rss_mb": 148.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
-   "imagen": "img/darkline_malla_p1.1eb76da5.webp",
+   "imagen": "img/darkline_malla_p1.233c64fc.webp",
    "version": {
-    "n": 0,
+    "n": 2,
     "rasgos": [
-     "suelto",
-     "fuera",
+     "grupo",
      "pinta",
-     "gris",
-     "doble_q"
+     "al_final",
+     "grande",
+     "doble_q",
+     "estado"
     ],
     "semilla": 344430630,
-    "original": 0.915594
+    "original": 1.086288
    }
   },
   "darkline:infinito:portada": {
    "clase": "ok",
-   "pagina": 0.310818,
+   "pagina": 0.195728,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.076202,
+   "abrir": 0.094368,
    "motivo_abrir": null,
-   "cpu": 0.407,
-   "rss_mb": 165.3,
+   "cpu": 0.304,
+   "rss_mb": 164.5,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.536,
-   "imagen": "img/darkline_infinito_p1.917263dd.webp",
-   "mapa_dif": "img/dif/darkline_infinito_p1_s344430630.fcb75b57.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.424,
+   "imagen": "img/darkline_infinito_p1.00f852bd.webp",
+   "mapa_dif": "img/dif/darkline_infinito_p1_s344430630.73e73dfa.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -7658,221 +7662,227 @@ window.ARENA = {
      "doble_q"
     ],
     "semilla": 344430630,
-    "original": 0.310818
+    "original": 0.195728
    }
   },
   "darkline:babel:portada": {
    "clase": "ok",
-   "pagina": 0.23242,
+   "pagina": 0.230611,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000343,
+   "abrir": 0.001191,
    "motivo_abrir": null,
-   "cpu": 0.248,
-   "rss_mb": 20.5,
+   "cpu": 0.262,
+   "rss_mb": 20.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.348,
    "imagen": "img/darkline_babel_p1.730d51a4.webp",
    "mapa_dif": "img/dif/darkline_babel_p1_s344430630.8cc8d907.webp",
    "version": {
-    "n": 0,
-    "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "doble_q"
-    ],
-    "semilla": 344430630,
-    "original": 0.23242
-   }
-  },
-  "darkline:oraculo:portada": {
-   "clase": "ok",
-   "pagina": 0.7035,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000219,
-   "motivo_abrir": null,
-   "cpu": 5.238,
-   "rss_mb": 39.6,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.113,
-   "imagen": "img/darkline_oraculo_p1.c03cab70.webp",
-   "mapa_dif": "img/dif/darkline_oraculo_p1_s344430630.c574d623.webp",
-   "version": {
-    "n": 0,
+    "n": 1,
     "rasgos": [
      "suelto",
      "fuera",
      "pinta",
+     "al_final",
      "grande",
      "gris",
-     "doble_q"
+     "estado",
+     "escala",
+     "trozos"
     ],
     "semilla": 344430630,
-    "original": 0.7035
+    "original": 0.225204
+   }
+  },
+  "darkline:oraculo:portada": {
+   "clase": "ok",
+   "pagina": 0.710746,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001339,
+   "motivo_abrir": null,
+   "cpu": 5.232,
+   "rss_mb": 42.2,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 1.113,
+   "imagen": "img/darkline_oraculo_p1.c03cab70.webp",
+   "mapa_dif": "img/dif/darkline_oraculo_p1_s344430630.c574d623.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "grupo",
+     "al_final",
+     "grande",
+     "gris",
+     "estado",
+     "trozos"
+    ],
+    "semilla": 344430630,
+    "original": 0.656834
    }
   },
   "darkline:firmamento:portada": {
    "clase": "ok",
-   "pagina": 0.277145,
+   "pagina": 0.282353,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000366,
+   "abrir": 0.001182,
    "motivo_abrir": null,
-   "cpu": 1.825,
-   "rss_mb": 42.8,
+   "cpu": 1.85,
+   "rss_mb": 44.4,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.075,
-   "imagen": "img/darkline_firmamento_p1.651f6c69.webp",
-   "mapa_dif": "img/dif/darkline_firmamento_p1_s344430630.be5b465d.webp",
+   "imagen": "img/darkline_firmamento_p1.36bd6cb1.webp",
+   "mapa_dif": "img/dif/darkline_firmamento_p1_s344430630.25e83176.webp",
    "version": {
-    "n": 0,
+    "n": 2,
     "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "grande",
-     "doble_q"
-    ],
-    "semilla": 344430630,
-    "original": 0.277145
-   }
-  },
-  "darkline:enigma:portada": {
-   "clase": "ok",
-   "pagina": 8.506144,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000388,
-   "motivo_abrir": null,
-   "cpu": 62.866,
-   "rss_mb": 56.6,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.073,
-   "imagen": "img/darkline_enigma_p1.20ead82b.webp",
-   "mapa_dif": "img/dif/darkline_enigma_p1_s344430630.8f79e0e1.webp",
-   "version": {
-    "n": 0,
-    "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "grande",
-     "gris",
-     "doble_q"
-    ],
-    "semilla": 344430630,
-    "original": 8.506144
-   }
-  },
-  "darkline:guiones:portada": {
-   "clase": "ok",
-   "pagina": 0.008589,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000316,
-   "motivo_abrir": null,
-   "cpu": 0.048,
-   "rss_mb": 38.7,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.292,
-   "imagen": "img/darkline_guiones_p1.363e3501.webp",
-   "mapa_dif": "img/dif/darkline_guiones_p1_s344430630.9808059a.webp",
-   "version": {
-    "n": 1,
-    "rasgos": [
-     "suelto",
+     "form",
+     "fuera",
      "grande",
      "doble_q",
      "trozos",
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.00805
+    "original": 0.253203
+   }
+  },
+  "darkline:enigma:portada": {
+   "clase": "ok",
+   "pagina": 8.369977,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001428,
+   "motivo_abrir": null,
+   "cpu": 62.92,
+   "rss_mb": 56.1,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.073,
+   "imagen": "img/darkline_enigma_p1.20ead82b.webp",
+   "mapa_dif": "img/dif/darkline_enigma_p1_s344430630.8f79e0e1.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "form",
+     "doble_q",
+     "estado",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 7.854924
+   }
+  },
+  "darkline:guiones:portada": {
+   "clase": "ok",
+   "pagina": 0.008483,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.000637,
+   "motivo_abrir": null,
+   "cpu": 0.062,
+   "rss_mb": 37.6,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.292,
+   "imagen": "img/darkline_guiones_p1.363e3501.webp",
+   "mapa_dif": "img/dif/darkline_guiones_p1_s344430630.9808059a.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "grupo",
+     "fuera",
+     "pinta",
+     "al_final",
+     "doble_q"
+    ],
+    "semilla": 344430630,
+    "original": 0.006916
    }
   },
   "darkline:ovillo:portada": {
    "clase": "ok",
-   "pagina": 6.85286,
+   "pagina": 7.019439,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000249,
+   "abrir": 0.001214,
    "motivo_abrir": null,
-   "cpu": 51.145,
-   "rss_mb": 414.5,
+   "cpu": 51.593,
+   "rss_mb": 409.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.379,
    "imagen": "img/darkline_ovillo_p1.bb3af467.webp",
    "mapa_dif": "img/dif/darkline_ovillo_p1_s344430630.81a8d927.webp",
    "version": {
-    "n": 0,
+    "n": 1,
     "rasgos": [
-     "suelto",
-     "pinta",
-     "doble_q"
+     "form",
+     "gris",
+     "trozos",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 6.85286
+    "original": 6.756548
    }
   },
   "darkline:cebolla:portada": {
    "clase": "ok",
-   "pagina": 3.270656,
+   "pagina": 3.406933,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000283,
+   "abrir": 0.001198,
    "motivo_abrir": null,
-   "cpu": 7.969,
-   "rss_mb": 3265.8,
+   "cpu": 8.339,
+   "rss_mb": 3284.2,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.142,
-   "imagen": "img/darkline_cebolla_p1.aad265b4.webp",
-   "mapa_dif": "img/dif/darkline_cebolla_p1_s344430630.0d5ee333.webp",
+   "imagen": "img/darkline_cebolla_p1.fbfdc936.webp",
+   "mapa_dif": "img/dif/darkline_cebolla_p1_s344430630.52981e07.webp",
    "version": {
-    "n": 3,
+    "n": 2,
     "rasgos": [
-     "form",
+     "grupo",
      "pinta",
-     "grande",
-     "doble_q",
+     "al_final",
+     "gris",
      "escala",
      "trozos",
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 1.021243
+    "original": 1.02131
    }
   },
   "darkline:helipuerto:portada": {
    "clase": "na",
-   "pagina": 2.179133,
+   "pagina": 1.976657,
    "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. Dibuja mal 8 de las 11 figuras sueltas (formas, trazos, texto, una imagen, degradados...) que acompañan al monstruo",
    "clase_abrir": "ok",
-   "abrir": 0.000275,
+   "abrir": 0.00061,
    "motivo_abrir": null,
-   "cpu": 5.666,
-   "rss_mb": 270.4,
+   "cpu": 5.435,
+   "rss_mb": 280.3,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.205,
-   "imagen": "img/darkline_helipuerto_p1.04732338.webp",
-   "mapa_dif": "img/dif/darkline_helipuerto_p1_s344430630.01ff0fb1.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.1,
+   "imagen": "img/darkline_helipuerto_p1.a1d4c7fb.webp",
+   "mapa_dif": "img/dif/darkline_helipuerto_p1_s344430630.638cbe1a.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -7884,75 +7894,78 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 2.179133
+    "original": 1.976657
    }
   },
   "darkline:infinito:aleatoria": {
    "clase": "ok",
-   "pagina": 0.637013,
+   "pagina": 0.626209,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.072868,
+   "abrir": 0.07195,
    "motivo_abrir": null,
-   "cpu": 2.273,
-   "rss_mb": 352.8,
+   "cpu": 2.177,
+   "rss_mb": 353.2,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.556,
-   "imagen": "img/darkline_infinito_p982335.69178e5d.webp",
-   "mapa_dif": "img/dif/darkline_infinito_p982335_s344430630.cddc7727.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.444,
+   "imagen": "img/darkline_infinito_p982335.811f3457.webp",
+   "mapa_dif": "img/dif/darkline_infinito_p982335_s344430630.4766ed3f.webp",
    "version": {
-    "n": 0,
+    "n": 3,
     "rasgos": [
      "suelto",
+     "fuera",
      "pinta",
-     "al_final",
-     "doble_q"
+     "grande",
+     "gris"
     ],
     "semilla": 344430630,
-    "original": 0.637013
+    "original": 0.584283
    }
   },
   "darkline:infinito:honda": {
    "clase": "ok",
-   "pagina": 0.764867,
+   "pagina": 0.624549,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.073485,
+   "abrir": 0.075331,
    "motivo_abrir": null,
-   "cpu": 2.4,
-   "rss_mb": 366.2,
+   "cpu": 2.307,
+   "rss_mb": 366.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.564,
-   "imagen": "img/darkline_infinito_p999999.20783160.webp",
-   "mapa_dif": "img/dif/darkline_infinito_p999999_s344430630.abdda2f0.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.45,
+   "imagen": "img/darkline_infinito_p999999.e613c352.webp",
+   "mapa_dif": "img/dif/darkline_infinito_p999999_s344430630.904dffc9.webp",
    "version": {
-    "n": 0,
+    "n": 2,
     "rasgos": [
-     "suelto",
-     "pinta",
+     "grupo",
      "al_final",
-     "doble_q"
+     "grande",
+     "gris",
+     "trozos",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.764867
+    "original": 0.609284
    }
   },
   "darkline:babel:zoom": {
    "clase": "ok",
-   "pagina": 4.085158,
+   "pagina": 4.093413,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000202,
+   "abrir": 0.001155,
    "motivo_abrir": null,
-   "cpu": 22.164,
-   "rss_mb": 63.5,
+   "cpu": 22.355,
+   "rss_mb": 62.1,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 2.737,
    "imagen": "img/darkline_babel_p2.779865c7.webp",
    "mapa_dif": "img/dif/darkline_babel_p2_s344430630.734d47a6.webp",
@@ -7970,7 +7983,7 @@ window.ARENA = {
      "trozos"
     ],
     "semilla": 344430630,
-    "original": 0.835942
+    "original": 0.827919
    }
   },
   "onlyoffice:fractal:portada": {

@@ -184,7 +184,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "darkline",
-   "nombre": "Darkline a8a2d7c",
+   "nombre": "Darkline 1133152",
    "nota": "su motor, hayro, en Rust",
    "autor": null,
    "emoji": null
@@ -1295,20 +1295,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "darkline": {
-   "inter": 0.942,
+   "inter": 0.9629,
    "ms": {
-    "pasar": 2.71,
-    "abrir": 5.83,
-    "ampliar": 11.08,
-    "scroll": 1.41,
-    "salto": 2.03,
-    "zoom": 5.64,
-    "gigante": 289.51
+    "pasar": 2.34,
+    "abrir": 5.37,
+    "ampliar": 6.23,
+    "scroll": 1.01,
+    "salto": 1.93,
+    "zoom": 4.97,
+    "gigante": 318.77
    },
    "p90": {
-    "pasar": 8.67,
-    "abrir": 17.01,
-    "ampliar": 18.49
+    "pasar": 8.06,
+    "abrir": 16.78,
+    "ampliar": 17.46
    },
    "malas": {
     "pasar": [
@@ -1325,16 +1325,16 @@ window.ARENA_INTERACTIVIDAD = {
     ]
    },
    "notas": {
-    "pasar": 0.9528,
-    "abrir": 0.9271,
-    "ampliar": 0.888,
+    "pasar": 0.9606,
+    "abrir": 0.9361,
+    "ampliar": 0.9588,
     "scroll": 1.0,
     "salto": 1.0,
     "zoom": 1.0,
-    "gigante": 1.0
+    "gigante": 0.9845
    },
-   "abrir": 0.94,
-   "zoom1000": 2.03,
+   "abrir": 1.87,
+   "zoom1000": 1.93,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",

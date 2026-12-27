@@ -648,7 +648,7 @@ window.ARENA_CONFORMIDAD = {
   },
   {
    "id": "darkline",
-   "nombre": "Darkline a8a2d7c",
+   "nombre": "Darkline 1133152",
    "nota": "su motor, hayro, en Rust",
    "autor": null,
    "emoji": null
