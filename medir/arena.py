@@ -121,7 +121,7 @@ FIUUBOOM_TAG = 'v0.3.0'
 # Etiqueta de H1st0ry PDF que se compila (ver compilar), commit ceeb0fb; su binario `h1st0ry` ya es el adaptador.
 H1ST0RY_TAG = 'v0.1.8'
 # Lince: cargo install descarga el adaptador y el motor de la misma revisión.
-LINCE_COMMIT = '759ce95a14d42cd71bfd83679b815d5086b0abbe'
+LINCE_COMMIT = '97afc09811a70a6f3d8a6133c522ba20b1ef1505'
 # Etiqueta de GraimitoPDF que se compila (ver compilar), commit bcb8d74; su binario `graimito` ya es el adaptador.
 GRAIMITO_TAG = 'v0.1.3'
 # Commit de PelicanoPDF que se compila (ver compilar), la 0.2.0; su binario `pelicanopdf` ya es el adaptador.
