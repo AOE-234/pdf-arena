@@ -121,7 +121,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "laminapdf",
-   "nombre": "LeyendaPDF 0.8.3",
+   "nombre": "LeyendaPDF 0.8.6",
    "nota": "motor propio en C++20; antes, LaminaPDF",
    "autor": "NachE",
    "emoji": null
@@ -275,7 +275,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "solstice",
-   "nombre": "Solstice 0.4.0",
+   "nombre": "Solstice 0.6.1",
    "nota": "motor propio en Rust, sin dependencias",
    "autor": "cavearr",
    "emoji": null
@@ -310,7 +310,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "colibri",
-   "nombre": "Colibrí 1.2.2",
+   "nombre": "Colibrí 1.3.0",
    "nota": "motor propio en Rust, sin dependencias",
    "autor": "albumon",
    "emoji": null
@@ -348,6 +348,13 @@ window.ARENA_INTERACTIVIDAD = {
    "nombre": "lectorJavaPhpero 1.0.0",
    "nota": "motor propio a medias: PHP lee el PDF y Java lo dibuja",
    "autor": "2mandos1neurona",
+   "emoji": null
+  },
+  {
+   "id": "lince",
+   "nombre": "Lince 0.1.0",
+   "nota": "motor propio en Rust, solo biblioteca estándar",
+   "autor": "Guamusti",
    "emoji": null
   },
   {
@@ -863,20 +870,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "laminapdf": {
-   "inter": 0.8973,
+   "inter": 0.9253,
    "ms": {
-    "pasar": 2.18,
-    "abrir": 6.04,
-    "ampliar": 12.73,
-    "scroll": 1.74,
-    "salto": 4.12,
-    "zoom": 12.56,
-    "gigante": 1000.54
+    "pasar": 2.1,
+    "abrir": 5.51,
+    "ampliar": 11.07,
+    "scroll": 1.72,
+    "salto": 4.17,
+    "zoom": 11.78,
+    "gigante": 1087.88
    },
    "p90": {
-    "pasar": 7.86,
-    "abrir": 15.5,
-    "ampliar": 30.58
+    "pasar": 5.81,
+    "abrir": 14.7,
+    "ampliar": 27.32
    },
    "malas": {
     "pasar": [
@@ -893,16 +900,16 @@ window.ARENA_INTERACTIVIDAD = {
     ]
    },
    "notas": {
-    "pasar": 0.9767,
-    "abrir": 0.8897,
-    "ampliar": 0.7997,
+    "pasar": 0.9803,
+    "abrir": 0.9226,
+    "ampliar": 0.8808,
     "scroll": 1.0,
     "salto": 1.0,
     "zoom": 1.0,
-    "gigante": 0.6921
+    "gigante": 0.6707
    },
-   "abrir": 2.02,
-   "zoom1000": 4.11,
+   "abrir": 45.03,
+   "zoom1000": 4.17,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
@@ -1927,20 +1934,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "solstice": {
-   "inter": 0.8717,
+   "inter": 0.8975,
    "ms": {
-    "pasar": 2.61,
-    "abrir": 5.95,
-    "ampliar": 12.55,
-    "scroll": 1.21,
-    "salto": 5.88,
-    "zoom": 10.0,
-    "gigante": 403.92
+    "pasar": 1.85,
+    "abrir": 4.98,
+    "ampliar": 10.52,
+    "scroll": 1.55,
+    "salto": 5.83,
+    "zoom": 11.03,
+    "gigante": 415.58
    },
    "p90": {
-    "pasar": 12.51,
-    "abrir": 21.8,
-    "ampliar": 42.71
+    "pasar": 9.3,
+    "abrir": 20.7,
+    "ampliar": 43.77
    },
    "malas": {
     "pasar": [
@@ -1957,16 +1964,16 @@ window.ARENA_INTERACTIVIDAD = {
     ]
    },
    "notas": {
-    "pasar": 0.8836,
-    "abrir": 0.9016,
-    "ampliar": 0.7205,
+    "pasar": 0.9302,
+    "abrir": 0.9269,
+    "ampliar": 0.7539,
     "scroll": 1.0,
     "salto": 1.0,
     "zoom": 1.0,
-    "gigante": 0.924
+    "gigante": 0.9167
    },
-   "abrir": 0.74,
-   "zoom1000": 5.8,
+   "abrir": 1.55,
+   "zoom1000": 5.48,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
@@ -2175,20 +2182,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "colibri": {
-   "inter": 0.8046,
+   "inter": 0.9472,
    "ms": {
-    "pasar": 2.04,
-    "abrir": 4.88,
-    "ampliar": 16.23,
-    "scroll": 2.62,
-    "salto": 3.58,
-    "zoom": 19.0,
-    "gigante": 2488.94
+    "pasar": 2.12,
+    "abrir": 5.17,
+    "ampliar": 8.63,
+    "scroll": 2.65,
+    "salto": 3.83,
+    "zoom": 6.81,
+    "gigante": 695.27
    },
    "p90": {
-    "pasar": 9.18,
-    "abrir": 18.46,
-    "ampliar": 43.27
+    "pasar": 7.33,
+    "abrir": 12.48,
+    "ampliar": 19.2
    },
    "malas": {
     "pasar": [
@@ -2196,25 +2203,25 @@ window.ARENA_INTERACTIVIDAD = {
      575
     ],
     "abrir": [
-     1,
+     0,
      57
     ],
     "ampliar": [
-     1,
+     0,
      60
     ]
    },
    "notas": {
-    "pasar": 0.9041,
-    "abrir": 0.7997,
-    "ampliar": 0.6878,
-    "scroll": 0.9161,
+    "pasar": 0.9545,
+    "abrir": 0.9755,
+    "ampliar": 0.9343,
+    "scroll": 0.9126,
     "salto": 1.0,
-    "zoom": 0.9326,
-    "gigante": 0.4591
+    "zoom": 1.0,
+    "gigante": 0.7851
    },
-   "abrir": 2.11,
-   "zoom1000": 3.58,
+   "abrir": 2.05,
+   "zoom1000": 3.73,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
@@ -2455,6 +2462,54 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "abrir": 70.75,
    "zoom1000": 102.38,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
+  },
+  "lince": {
+   "inter": 0.9366,
+   "ms": {
+    "pasar": 1.67,
+    "abrir": 4.15,
+    "ampliar": 8.38,
+    "scroll": 1.33,
+    "salto": 2.57,
+    "zoom": 6.73,
+    "gigante": 4521.18
+   },
+   "p90": {
+    "pasar": 6.5,
+    "abrir": 12.13,
+    "ampliar": 22.26
+   },
+   "malas": {
+    "pasar": [
+     0,
+     575
+    ],
+    "abrir": [
+     0,
+     57
+    ],
+    "ampliar": [
+     0,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 0.9787,
+    "abrir": 0.9873,
+    "ampliar": 0.9536,
+    "scroll": 1.0,
+    "salto": 1.0,
+    "zoom": 1.0,
+    "gigante": 0.3066
+   },
+   "abrir": 1.7,
+   "zoom1000": 2.49,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
