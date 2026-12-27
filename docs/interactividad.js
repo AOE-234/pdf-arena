@@ -310,7 +310,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "colibri",
-   "nombre": "Colibrí 1.2.2",
+   "nombre": "Colibrí 1.3.0",
    "nota": "motor propio en Rust, sin dependencias",
    "autor": "albumon",
    "emoji": null
@@ -2175,20 +2175,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "colibri": {
-   "inter": 0.8046,
+   "inter": 0.9472,
    "ms": {
-    "pasar": 2.04,
-    "abrir": 4.88,
-    "ampliar": 16.23,
-    "scroll": 2.62,
-    "salto": 3.58,
-    "zoom": 19.0,
-    "gigante": 2488.94
+    "pasar": 2.12,
+    "abrir": 5.17,
+    "ampliar": 8.63,
+    "scroll": 2.65,
+    "salto": 3.83,
+    "zoom": 6.81,
+    "gigante": 695.27
    },
    "p90": {
-    "pasar": 9.18,
-    "abrir": 18.46,
-    "ampliar": 43.27
+    "pasar": 7.33,
+    "abrir": 12.48,
+    "ampliar": 19.2
    },
    "malas": {
     "pasar": [
@@ -2196,25 +2196,25 @@ window.ARENA_INTERACTIVIDAD = {
      575
     ],
     "abrir": [
-     1,
+     0,
      57
     ],
     "ampliar": [
-     1,
+     0,
      60
     ]
    },
    "notas": {
-    "pasar": 0.9041,
-    "abrir": 0.7997,
-    "ampliar": 0.6878,
-    "scroll": 0.9161,
+    "pasar": 0.9545,
+    "abrir": 0.9755,
+    "ampliar": 0.9343,
+    "scroll": 0.9126,
     "salto": 1.0,
-    "zoom": 0.9326,
-    "gigante": 0.4591
+    "zoom": 1.0,
+    "gigante": 0.7851
    },
-   "abrir": 2.11,
-   "zoom1000": 3.58,
+   "abrir": 2.05,
+   "zoom1000": 3.73,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",

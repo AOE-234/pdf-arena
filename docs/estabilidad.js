@@ -1066,7 +1066,7 @@ window.ARENA_ESTABILIDAD = {
   },
   {
    "id": "colibri",
-   "nombre": "Colibrí 1.2.2",
+   "nombre": "Colibrí 1.3.0",
    "nota": "motor propio en Rust, sin dependencias",
    "autor": "albumon",
    "emoji": null,
@@ -51521,105 +51521,105 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.011,
     "stderr": ""
    },
    "arbol_hondo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.067,
+    "real": 0.074,
     "stderr": ""
    },
    "prev_bucle": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.009,
     "stderr": ""
    },
    "xrefstm_bucle": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.009,
     "stderr": ""
    },
    "indice_desborde": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.009,
     "stderr": ""
    },
    "longitud_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.011,
     "stderr": ""
    },
    "objeto_circular": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.015,
     "stderr": ""
    },
    "ancho_gigante": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.009,
     "stderr": ""
    },
    "bomba_flate": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 8.052,
+    "real": 3.594,
     "stderr": ""
    },
    "flate_roto": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.015,
     "stderr": ""
    },
    "ps4_pila": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.013,
     "stderr": ""
    },
    "clip_hondo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.068,
+    "real": 0.065,
     "stderr": ""
    },
    "contenidos_pegados": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.011,
     "stderr": ""
    },
    "nombre_largo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.014,
     "stderr": ""
    },
    "xobject_recursivo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.016,
     "stderr": ""
    },
    "indice_signo": {
@@ -51633,280 +51633,280 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.029,
+    "real": 0.036,
     "stderr": ""
    },
    "funcion_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.011,
+    "real": 0.02,
     "stderr": ""
    },
    "ccitt_gigante": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.002,
+    "real": 0.003,
     "stderr": ""
    },
    "jpeg_sin_huffman": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.013,
     "stderr": ""
    },
    "jpx_componente_vacio": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.015,
     "stderr": ""
    },
    "guion_q": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.04,
+    "real": 0.052,
     "stderr": ""
    },
    "longitud_propia": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.014,
     "stderr": ""
    },
    "xref_negativa": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.013,
     "stderr": ""
    },
    "type3_anidado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.018,
     "stderr": ""
    },
    "contenidos_miles": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.43,
+    "real": 0.453,
     "stderr": ""
    },
    "nombre_hex": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.01,
     "stderr": ""
    },
    "motas_colores": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.296,
+    "real": 0.45,
     "stderr": ""
    },
    "fuente_directa": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.163,
+    "real": 0.169,
     "stderr": ""
    },
    "punto_guion": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.008,
     "stderr": ""
    },
    "smask_recursiva": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.011,
     "stderr": ""
    },
    "union_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.013,
     "stderr": ""
    },
    "ps4_vacia": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.199,
+    "real": 0.209,
     "stderr": ""
    },
    "ps4_negada": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.019,
     "stderr": ""
    },
    "fase_guion": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.011,
     "stderr": ""
    },
    "guion_lejano": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.013,
     "stderr": ""
    },
    "longitud_cadena": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.018,
     "stderr": ""
    },
    "contenido_inflado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.674,
+    "real": 0.13,
     "stderr": ""
    },
    "puntos_grosor": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.209,
+    "real": 0.216,
     "stderr": ""
    },
    "diccionario_ancho": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.048,
+    "real": 0.073,
     "stderr": ""
    },
    "fuentes_alias": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.276,
+    "real": 0.278,
     "stderr": ""
    },
    "jbig2_ciclo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.008,
     "stderr": ""
    },
    "seac_ciclo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.008,
     "stderr": ""
    },
    "cff_sin_operandos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.009,
     "stderr": ""
    },
    "mascara_negativa": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.01,
     "stderr": ""
    },
    "jpx_caja_corta": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.009,
     "stderr": ""
    },
    "glifo_uni": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.011,
     "stderr": ""
    },
    "indexed_ciclo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.01,
     "stderr": ""
    },
    "cadena_repetida": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
+    "real": 0.017,
     "stderr": ""
    },
    "ccitt_tramos_cero": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.01,
     "stderr": ""
    },
    "cff_indice_desordenado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.012,
     "stderr": ""
    },
    "malla_fila_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.013,
     "stderr": ""
    },
    "ps4_cuadrados": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.019,
     "stderr": ""
    },
    "jpx_componentes": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.011,
+    "real": 0.021,
     "stderr": ""
    },
    "funciones_lista": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.011,
     "stderr": ""
    },
    "espacio_propio": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.016,
     "stderr": ""
    },
    "objstm_propio": {
@@ -51920,665 +51920,665 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.013,
+    "real": 0.036,
     "stderr": ""
    },
    "predictor_colores": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.024,
     "stderr": ""
    },
    "guion_nulo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.01,
     "stderr": ""
    },
    "guion_absurdo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.009,
     "stderr": ""
    },
    "xref_salto": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.01,
     "stderr": ""
    },
    "arbol_ciclo_ancho": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.009,
     "stderr": ""
    },
    "capas_ciclo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.009,
     "stderr": ""
    },
    "trailer_miles": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.245,
+    "real": 2.215,
     "stderr": ""
    },
    "ancho_negativo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.014,
     "stderr": ""
    },
    "indexed_hival": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
+    "real": 0.013,
     "stderr": ""
    },
    "form_doble": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.013,
     "stderr": ""
    },
    "guiones_form": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.014,
     "stderr": ""
    },
    "patron_propio": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.017,
     "stderr": ""
    },
    "glifo_compuesto": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.014,
     "stderr": ""
    },
    "inflado_doble": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.737,
+    "real": 0.143,
     "stderr": ""
    },
    "recursos_cadena": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.73,
+    "real": 0.132,
     "stderr": ""
    },
    "bbox_referencias": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.014,
+    "real": 0.02,
     "stderr": ""
    },
    "dominio_ancho": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.018,
     "stderr": ""
    },
    "smask_propia": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.012,
     "stderr": ""
    },
    "type3_propia": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.011,
     "stderr": ""
    },
    "cosida_propia": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.019,
     "stderr": ""
    },
    "exponente_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.027,
     "stderr": ""
    },
    "malla_sin_bits": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.009,
     "stderr": ""
    },
    "lista_honda": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.097,
+    "real": 0.111,
     "stderr": ""
    },
    "xref_ancho_cero": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.009,
     "stderr": ""
    },
    "objstm_n_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.009,
     "stderr": ""
    },
    "predictor_columnas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.01,
     "stderr": ""
    },
    "final_blancos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.01,
     "stderr": ""
    },
    "ancho_menos_uno": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.013,
     "stderr": ""
    },
    "type1_cortada": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.015,
     "stderr": ""
    },
    "subrs_ramas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.015,
     "stderr": ""
    },
    "knockout_anidado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.182,
+    "real": 0.185,
     "stderr": ""
    },
    "icc_alterno": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.011,
+    "real": 0.019,
     "stderr": ""
    },
    "curva_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.013,
     "stderr": ""
    },
    "sc_vacio": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.06,
+    "real": 0.041,
     "stderr": ""
    },
    "tj_diminuto": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.599,
+    "real": 0.444,
     "stderr": ""
    },
    "flujo_repetido": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 5.788,
+    "real": 0.984,
     "stderr": ""
    },
    "jpx_tesela_vacia": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.026,
     "stderr": ""
    },
    "jpx_siz_doble": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.47,
+    "real": 0.565,
     "stderr": ""
    },
    "jpx_bloques": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.661,
+    "real": 1.316,
     "stderr": ""
    },
    "jpx_submuestreo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 24.237,
+    "real": 15.364,
     "stderr": ""
    },
    "jbig2_region_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.003,
+    "real": 0.007,
     "stderr": ""
    },
    "jbig2_simbolos_miles": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.008,
     "stderr": ""
    },
    "tounicode_largo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.009,
     "stderr": ""
    },
    "ps4_copia_doble": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.922,
+    "real": 0.905,
     "stderr": ""
    },
    "sin_endstream": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.083,
+    "real": 0.084,
     "stderr": ""
    },
    "costura_pesada": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 3.656,
+    "real": 3.654,
     "stderr": ""
    },
    "mosaico_capas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.013,
     "stderr": ""
    },
    "mosaico_piezas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.013,
+    "real": 0.02,
     "stderr": ""
    },
    "mosaico_estirado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.761,
+    "real": 0.716,
     "stderr": ""
    },
    "funciones_abanico": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.306,
+    "real": 0.316,
     "stderr": ""
    },
    "jpx_lado_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.014,
     "stderr": ""
    },
    "jpx_teselas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.017,
+    "real": 0.032,
     "stderr": ""
    },
    "jpeg_progresivo_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.844,
+    "real": 1.149,
     "stderr": ""
    },
    "tounicode_rango": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.015,
     "stderr": ""
    },
    "imagen_cruzada": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.042,
+    "real": 0.057,
     "stderr": ""
    },
    "glifos_cadena": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.016,
     "stderr": ""
    },
    "indice_menos_cinco": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.015,
     "stderr": ""
    },
    "mosaico_inmenso": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.085,
+    "real": 0.092,
     "stderr": ""
    },
    "tinta_falla": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.019,
     "stderr": ""
    },
    "cifrado_abanico": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 7.641,
+    "real": 0.003,
     "stderr": ""
    },
    "sin_endobj": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.091,
+    "real": 0.094,
     "stderr": ""
    },
    "form_rejilla": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.629,
+    "real": 0.684,
     "stderr": ""
    },
    "guiones_gruesos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.039,
+    "real": 0.054,
     "stderr": ""
    },
    "resaltado_lista": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.012,
+    "real": 0.023,
     "stderr": ""
    },
    "bbox_repetida": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.996,
+    "real": 2.994,
     "stderr": ""
    },
    "funciones_listas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.015,
     "stderr": ""
    },
    "color_largo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.013,
+    "real": 0.022,
     "stderr": ""
    },
    "guiones_mosaico": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.012,
     "stderr": ""
    },
    "marcas_abiertas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.275,
+    "real": 0.288,
     "stderr": ""
    },
    "jpx_niveles": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.09,
+    "real": 0.084,
     "stderr": ""
    },
    "bbox_nombre": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.665,
+    "real": 2.669,
     "stderr": ""
    },
    "funciones_rangos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.015,
     "stderr": ""
    },
    "icc_repetido": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.024,
+    "real": 0.041,
     "stderr": ""
    },
    "runlength_cuatro": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.767,
+    "real": 2.341,
     "stderr": ""
    },
    "objstm_predictor": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.006,
     "stderr": ""
    },
    "diccionario_hondo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.044,
+    "real": 2.051,
     "stderr": ""
    },
    "ccitt_filas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.003,
+    "real": 0.002,
     "stderr": ""
    },
    "jbig2_exporta_nada": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.008,
     "stderr": ""
    },
    "jbig2_region_lejos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.008,
     "stderr": ""
    },
    "type1_subrs": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.01,
     "stderr": ""
    },
    "tt_prep_bucle": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.011,
     "stderr": ""
    },
    "un_bloque": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.515,
+    "real": 0.527,
     "stderr": ""
    },
    "tinta_dominio": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.012,
     "stderr": ""
    },
    "recortes_disjuntos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.01,
     "stderr": ""
    },
    "tt_compuesto_bucle": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.04,
+    "real": 0.05,
     "stderr": ""
    },
    "forms_cruzados": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
+    "real": 0.016,
     "stderr": ""
    },
    "jpeg_dos_marcos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.011,
     "stderr": ""
    },
    "jpeg_muestreo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.014,
     "stderr": ""
    },
    "a85_zetas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.084,
+    "real": 1.099,
     "stderr": ""
    },
    "predictor_desborda": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.013,
     "stderr": ""
    },
    "objeto_da_la_vuelta": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.011,
     "stderr": ""
    },
    "jbig2_mmr_quieto": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.049,
+    "real": 0.05,
     "stderr": ""
    },
    "ocmd_cadena": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.017,
     "stderr": ""
    },
    "jbig2_citado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.116,
+    "real": 0.126,
     "stderr": ""
    }
   },
@@ -62662,7 +62662,7 @@ window.ARENA_ESTABILIDAD = {
   "thorpedf": "Aguanta el fuzzing (150/150) y 71 de los 74 casos de entonces: en union_enorme, bajo UBSan, convierte a entero una coordenada que no cabe (thp_trazador_2d.c:2268), callado en la versión normal. Aparte, en el corpus de PDFs reales se cae en 36 de las 815 páginas. Anotado en la revisión: ASCII85 con la abreviatura z y los Forms anidados. Bajo UBSan cae además en guion_absurdo, callado en la versión normal. Se cierra además en patron_propio. Con ASan, en jpeg_muestreo (un JPEG con factores de muestreo raros) se sale de un búfer de la pila, callado en la versión normal.",
   "bloodpdf": "Aguanta 70 de los 74 casos de entonces y el fuzzing (150/150). Desborda la pila con un espacio de color y con un JBIG2 que se tienen a sí mismos como base (indexed_ciclo, jbig2_ciclo) y con un mosaico relleno de sí mismo (patron_propio), y se cuelga con un Form que se llama dos veces (form_doble), porque solo corta por profundidad. Se queda sin memoria en type1_subrs.",
   "cobolpdf": "La v0.6.2 (PR n.º 99) aguanta 141 de los 142 casos y el fuzzing (150/150), como la v0.6.1. No siempre dibuja lo mismo: en la v0.6.1, una página de PDFs reales salía sin sus degradados unas 7 veces de cada 1.000, y el autor avisa de que sigue sin resolver. Se cuelga en jbig2_exporta_nada.",
-  "colibri": "La v1.2.2 aguanta los 74 casos de entonces y el fuzzing (150/150). En union_enorme, el caso dirigido a ella, la 1.2.1 partía el arco en infinitos segmentos y reservaba unos 10 GB; la 1.2.2 limita el grosor y acaba en milisegundos. También pone tope a los glifos compuestos y a las cadenas de object streams, anotados en la revisión anterior. Su adaptador sigue abandonando por su cuenta a los 42 s o a los 16 GB, por debajo de los límites de la arena, pero ningún caso ha dependido de eso.",
+  "colibri": "La v1.3.0 (PR n.º 139) aguanta los 152 casos y el fuzzing (150/150), como la 1.2.2. De la revisión, comprobado: si un mismo mosaico se usa a dos escalas en la página, el motor entra en pánico y da la página por perdida, con un error limpio (interp.rs:347); con la celda girada es nuevo de esta versión. Su adaptador sigue abandonando por su cuenta a los 42 s o a los 16 GB, por debajo de los límites de la arena.",
   "emipdf": "La v1.0.0 (PR n.º 130) aguanta los 152 casos y el fuzzing (150/150), también con ASan y UBSan. De la revisión, comprobado: una cadena de 96 patrones de mosaico, cada uno a través de 31 formularios, le desborda la pila y se cae (tile.c:592 y 741: cada tope vale por separado, pero se multiplican). Y se cae también con el gigapixel de la arena: su motor no lo lee, se lo pasa a MuPDF y este se cae al abrirlo.",
   "fiuuboom": "La v0.4.0 (PR n.º 128) aguanta los 152 casos y el fuzzing (150/150), también con ASan y UBSan: arregla la escritura fuera de su memoria de funciones_rangos y la memoria con miles de fuentes verticales. De la revisión, comprobado: una imagen JPEG de 8 × 8 con 300 MB de ceros detrás, que comprimidos son 300 KB, le hace pedir 11 GB (nuevo; jpegpar.rpgle:639).",
   "graimitopdf": "La v0.1.3 (PR n.º 126) aguanta los 142 casos y el fuzzing (150/150). De la revisión, comprobado: cien mil capas opcionales en cadena la dejan sin pila (crates/render/src/layers.rs), y un JBIG2 de 3 KB que cita mil veces el mismo símbolo de 8.192 × 8.192 pasa de 24 GB, porque lo copia en cada cita (crates/codecs/src/jbig2.rs). Los demás pánicos los recoge y salen como un error limpio. Desde el 27-12-2026 son los casos ocmd_cadena y jbig2_citado: aguanta 150 de los 152.",

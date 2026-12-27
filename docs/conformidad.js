@@ -774,7 +774,7 @@ window.ARENA_CONFORMIDAD = {
   },
   {
    "id": "colibri",
-   "nombre": "Colibrí 1.2.2",
+   "nombre": "Colibrí 1.3.0",
    "nota": "motor propio en Rust, sin dependencias",
    "autor": "albumon",
    "emoji": null
@@ -52039,11 +52039,11 @@ window.ARENA_CONFORMIDAD = {
    },
    "jpeg_cmyk": {
     "clase": "bien",
-    "dif": 1.4,
+    "dif": 0.1,
     "medio": [
-     208,
-     208,
-     209
+     207,
+     207,
+     207
     ],
     "objetivo": [
      207,
@@ -52333,11 +52333,11 @@ window.ARENA_CONFORMIDAD = {
    },
    "color_inicial": {
     "clase": "bien",
-    "dif": 6.6,
+    "dif": 3.6,
     "medio": [
-     117,
-     50,
-     99
+     115,
+     47,
+     95
     ],
     "objetivo": [
      111,
@@ -52739,7 +52739,7 @@ window.ARENA_CONFORMIDAD = {
    },
    "mascara_fina": {
     "clase": "bien",
-    "dif": 0.2,
+    "dif": 0.3,
     "medio": [
      223,
      73,
@@ -52766,12 +52766,12 @@ window.ARENA_CONFORMIDAD = {
     ]
    },
    "fusion_papel": {
-    "clase": "mal",
-    "dif": 35.5,
+    "clase": "bien",
+    "dif": 0.3,
     "medio": [
-     96,
-     82,
-     120
+     90,
+     80,
+     218
     ],
     "objetivo": [
      90,
