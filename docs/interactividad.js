@@ -358,6 +358,13 @@ window.ARENA_INTERACTIVIDAD = {
    "emoji": null
   },
   {
+   "id": "orwinkpdf",
+   "nombre": "OrwinkPDF 0.1.1",
+   "nota": "motor propio en C++23, sin dependencias",
+   "autor": "dafmdev",
+   "emoji": null
+  },
+  {
    "id": "pelicanopdf",
    "nombre": "PelicanoPDF 0.3.0",
    "nota": "deriva de H1st0ry, en Rust; fotos, patrones y JPEG repartidos entre núcleos",
@@ -2510,6 +2517,54 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "abrir": 1.7,
    "zoom1000": 2.49,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
+  },
+  "orwinkpdf": {
+   "inter": 0.2909,
+   "ms": {
+    "pasar": 43.8,
+    "abrir": 20.36,
+    "ampliar": 155.6,
+    "scroll": 6.63,
+    "salto": 7.56,
+    "zoom": 96.68,
+    "gigante": 7915.07
+   },
+   "p90": {
+    "pasar": 543.2,
+    "abrir": 190.17,
+    "ampliar": 2348.75
+   },
+   "malas": {
+    "pasar": [
+     52,
+     575
+    ],
+    "abrir": [
+     9,
+     57
+    ],
+    "ampliar": [
+     6,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 0.239,
+    "abrir": 0.2716,
+    "ampliar": 0.0881,
+    "scroll": 0.6277,
+    "salto": 1.0,
+    "zoom": 0.4686,
+    "gigante": 0.1634
+   },
+   "abrir": 1.92,
+   "zoom1000": 7.56,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
